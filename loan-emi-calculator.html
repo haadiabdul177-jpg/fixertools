@@ -149,6 +149,10 @@
 </nav>
 </div>
 </main>
+<div class="emi-sticky" id="emiSticky">
+<span class="emi-sticky__label">Monthly EMI</span>
+<b class="emi-sticky__value" id="emiStickyVal">0.00</b>
+</div>
 <footer>
 <div class="wrap">
 <div class="foot-top">
@@ -177,6 +181,7 @@ function calc(){
   if(P>0&&n>0)emi=r===0?P/n:P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
   const total=emi*n,intr=Math.max(0,total-P),ip=total>0?intr/total*100:0;
   $('#emi').textContent=f2(emi);$('#emiNote').textContent='for '+n+' month'+(n===1?'':'s');
+  $('#emiStickyVal').textContent=f2(emi);
   $('#prin').textContent=f0(P);$('#int').textContent=f0(intr);$('#total').textContent=f0(total);
   $('#ipct').textContent=Math.round(ip)+'%';
   $('#ringI').setAttribute('stroke-dasharray',(ip/100*345.6)+' 345.6');

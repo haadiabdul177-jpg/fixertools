@@ -259,22 +259,12 @@
 </div>
 </section>
 </main>
-<!-- ================= FOOTER ================= -->
-<footer class="site-footer">
-<div class="container foot">
-<a aria-label="FixerTools home" class="logo" href="/">
-<span class="logo-mark"><i class="fa-solid fa-bolt"></i></span>
-<span class="logo-name">Fixer<span>Tools</span></span>
-</a>
-<nav aria-label="Footer" class="foot-links">
-<a href="/about">About</a>
-<a href="/privacy-policy">Privacy Policy</a>
-<a href="/terms-and-conditions">Terms of Service</a>
-<a href="/disclaimer">Disclaimer</a>
-<a href="/cookie-policy">Cookies</a>
-<a href="/contact">Contact</a>
-</nav>
-<p class="copy">&copy; <span id="year">2026</span> FixerTools. All rights reserved.</p>
+<div class="wrap">
+<div class="foot-top">
+<div class="foot-about"><a class="brand" href="/"><span class="brand-mark">⌁</span><span>Fixer<span>Tools</span></span></a><p>Every little tool, one fast place. Free online tools designed to make everyday digital tasks simpler.</p></div>
+<nav aria-label="Footer links" class="foot-links"><a href="/about">About</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms-and-conditions">Terms</a><a href="/disclaimer">Disclaimer</a><a href="/cookie-policy">Cookie Policy</a><a href="/contact">Contact</a></nav>
+</div>
+<div class="copyright"><span>&copy; <span id="year"></span> FixerTools. All rights reserved.</span><span>Free tools. Simple solutions.</span></div>
 </div>
 </footer>
 <script>
@@ -476,8 +466,8 @@
         requestAnimationFrame(frame);
       }
 
-      $('year').textContent = new Date().getFullYear();
-    })();
-  </script>
+$('year').textContent = new Date().getFullYear();
+})();
+</script>
 </body>
 </html>

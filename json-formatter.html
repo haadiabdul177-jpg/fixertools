@@ -160,7 +160,46 @@ function highlight(t){
     return '<span class="'+c+'">'+m+'</span>';
   });
 }
+function scanCommonError(src){
+  // Lightweight scanner that walks the raw source once, tracking string state
+  // (so commas/brackets inside strings are ignored), and pinpoints the most
+  // common structural mistakes with exact line/column positions.
+  let inStr=false, esc=false;
+  for(let i=0;i<src.length;i++){
+    const ch=src[i];
+    if(inStr){
+      if(esc)esc=false;
+      else if(ch==='\\')esc=true;
+      else if(ch==='"')inStr=false;
+      continue;
+    }
+    if(ch==='"'){inStr=true;continue;}
+    if(ch===','){
+      let j=i+1;
+      while(j<src.length&&/\s/.test(src[j]))j++;
+      const pos=(()=>{const pre=src.slice(0,i).split('\n');return {line:pre.length,col:pre[pre.length-1].length+1};})();
+      if(j<src.length&&(src[j]===']'||src[j]==='}')){
+        return {type:'trailing',char:src[j],line:pos.line,col:pos.col};
+      }
+      if(j<src.length&&src[j]===','){
+        return {type:'double',line:pos.line,col:pos.col};
+      }
+    }
+  }
+  return null;
+}
 function errInfo(e,src){
+  // 1) Check for the common mistakes we can pinpoint precisely.
+  const common=scanCommonError(src);
+  if(common){
+    if(common.type==='trailing'){
+      return {msg:'Unexpected trailing comma before '+(common.char==='}'?'the closing brace':'the closing bracket')+'. Remove the comma.',line:common.line,col:common.col};
+    }
+    if(common.type==='double'){
+      return {msg:'Two commas in a row. Remove the extra comma.',line:common.line,col:common.col};
+    }
+  }
+  // 2) Otherwise fall back to the browser parser's message.
   let msg=String(e.message||e),line,col;
   let m=msg.match(/line (\d+) column (\d+)/i);
   if(m){line=+m[1];col=+m[2];}

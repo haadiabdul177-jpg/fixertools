@@ -351,12 +351,13 @@ dlall.addEventListener('click',async function(){
     {name: 'Image to Text Converter', url: '/image-to-text', desc: 'Extract text from images using OCR technology.'},
     {name: 'Image Compressor', url: '/image-compressor', desc: 'Reduce image file size for easier sharing and upload.'},
     {name: 'QR Code Generator', url: '/qr-code-generator', desc: 'Create a QR code from text or a website link.'}
-  };
+  ];
   const relatedContainer = document.createElement('div');
   relatedContainer.className = 'related-tools-section';
-  relatedContainer.innerHTML = '<h3>Related Tools</h3><ul>' + relatedTools.map(t=>`<li><a href="${t.url}" style="color:var(--ink);text-decoration:none;font-weight:600;display:block;padding:8px 0;">${t.name}</a><span style="color:var(--muted);font-size:.85rem;">${t.desc}</span></a>`).join('') + '</ul>';
+  relatedContainer.innerHTML = '<h3>Related Tools</h3><ul>' + relatedTools.map(t=>`<li><a href="${t.url}" style="color:var(--ink);text-decoration:none;font-weight:600;display:block;padding:8px 0;">${t.name}</a><span style="color:var(--muted);font-size:.85rem;">${t.desc}</span></li>`).join('') + '</ul>';
   const main = document.querySelector('main');
-  if(main) main.insertBefore(relatedContainer, document.querySelector('footer'));
+  const footer = document.querySelector('footer');
+  if(main && footer) main.parentNode.insertBefore(relatedContainer, footer);
 })();
 /* ---------- events ---------- */
 input.addEventListener('change',function(){if(input.files.length)addFiles(input.files);input.value=''});
