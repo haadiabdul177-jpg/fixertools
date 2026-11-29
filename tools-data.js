@@ -189,17 +189,6 @@ window.FIXERTOOLS = {
       icon: "📄",
       relatedTools: ["image-compressor", "json-formatter", "qr-code-generator", "word-counter", "case-converter"],
       status: "active"
-    },
-    {
-      id: "image-to-text",
-      name: "Image to Text Converter",
-      url: "/image-to-text",
-      category: "Image Tools",
-      description: "Extract text from images using OCR technology.",
-      keywords: ["image", "text", "OCR", "extract", "converter", "JPG", "PNG", "photo", "screenshot", "free"],
-      icon: "📷",
-      relatedTools: ["bmi-calculator", "percentage-calculator", "word-counter", "case-converter", "pdf-compressor"],
-      status: "active"
     }
   ]
 };

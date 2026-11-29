@@ -89,7 +89,6 @@
 <a class="tool-card" data-category="Converters" href="/volume-converter"><span class="tool-icon">🧪</span><h3>Volume Converter</h3><p>Convert between common volume measurement units.</p><span class="tool-link">Use tool &rarr;</span></a>
 <a class="tool-card" data-category="Image Tools" href="/image-compressor"><span class="tool-icon">🗜️</span><h3>Image Compressor</h3><p>Reduce image file size for easier sharing and upload.</p><span class="tool-link">Use tool &rarr;</span></a>
 <a class="tool-card" data-category="Image Tools" href="/youtube-thumbnail-downloader"><span class="tool-icon">🖼️</span><h3>YouTube Thumbnail Downloader</h3><p>Download YouTube thumbnails in HD quality for free.</p><span class="tool-link">Use tool &rarr;</span></a>
-<a class="tool-card" data-category="Image Tools" href="/image-to-text"><span class="tool-icon">📷</span><h3>Image to Text Converter</h3><p>Extract text from images using OCR technology.</p><span class="tool-link">Use tool &rarr;</span></a>
 <a class="tool-card" data-category="Other Tools" href="/pdf-compressor"><span class="tool-icon">📄</span><h3>PDF Compressor</h3><p>Compress PDF files in the browser without uploading them.</p><span class="tool-link">Use tool &rarr;</span></a>
 </div>
 <div class="empty" id="emptyState">No tools found. Try another search.</div>
@@ -183,7 +182,7 @@
       [['All','All tools']].concat(built.names.filter(n=>TOOLS.some(t=>t.cat===n)).map(n=>[n,n])).forEach(([k,label])=>{
         const b=document.createElement('button');b.type='button';b.className='filter';b.dataset.filter=k;b.textContent=label;
         b.addEventListener('click',()=>setFilter(k));wrap.append(b);});
-      topIn.placeholder='Search '+TOOLS.length+' tools: age, QR, JSON, BMI, Image to Text, PDF...';
+      topIn.placeholder='Search '+TOOLS.length+' tools: age, QR, JSON, BMI, PDF...';
     }else{
       TOOLS=fromPage();   /* data file missing: keep the page working from its own static cards */
       filterButtons().forEach(b=>b.addEventListener('click',()=>setFilter(b.dataset.filter)));
