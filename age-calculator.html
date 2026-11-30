@@ -105,7 +105,7 @@
 </nav>
 <span class="badge"><span class="dot"></span> FREE AGE CALCULATOR</span>
 <h1>Age Calculator <span class="grad">Know your exact age.</span></h1>
-<p class="lead">Enter your date of birth to see your age in years, months and days, plus your next birthday, zodiac sign and birthstone.</p>
+<p class="lead">Enter your date of birth to calculate your precise age in years, months, and days. Also see your next birthday, zodiac sign, birthstone, and total days lived.</p>
 <div aria-hidden="true" class="balloons">
 <span class="balloon b1"></span>
 <span class="balloon b2"></span>
@@ -190,8 +190,17 @@
 <div class="container">
 <h2>How the age calculator works</h2>
 <div class="prose">
-<p>The calculator counts the <strong>full years</strong> between your date of birth and the date you choose, then the <strong>full months</strong> left over, and finally the remaining <strong>days</strong>. By default it uses today's date, so the result is your age right now.</p>
-<p>You can also change the second date to find an age on any day in the past or future, such as a school admission cut-off or a document deadline.</p>
+<p>The calculator determines your age by counting <strong>full years</strong> between your date of birth and the selected end date, then <strong>full months</strong> remaining, and finally the <strong>leftover days</strong>. By default the end date is today, so your age updates automatically each day.</p>
+<p>You can also specify a different end date — for example, to find your age on a school admission cutoff, a visa deadline, or a future birthday.</p>
+<p>The result includes:</p>
+<ul>
+<li>Years, months, and days since your birth</li>
+<li>Total months, weeks, and days you have lived</li>
+<li>Total hours and minutes elapsed</li>
+<li>Your zodiac sign and birthstone</li>
+<li>Your next birthday countdown</li>
+</ul>
+<p>The calculation uses UTC dates so the result is the same regardless of your time zone. If your birthday is 29 February, the calculator treats 28 February as your birthday in non-leap years.</p>
 </div>
 </div>
 </section>
@@ -200,20 +209,29 @@
 <h2>Frequently asked questions</h2>
 <div class="faq">
 <details>
-<summary>How is my age calculated? <i class="fa-solid fa-chevron-down"></i></summary>
-<p>The calculator counts the full years since your date of birth, then the remaining full months, and finally the leftover days up to the date you choose.</p>
+<summary>How is my age calculated?</summary>
+<p>The calculator counts the full years since your date of birth, then the remaining full months, and finally the leftover days up to the date you choose. This ensures the age is precise to the day.</p>
 </details>
 <details>
-<summary>Can I find my age on another date? <i class="fa-solid fa-chevron-down"></i></summary>
-<p>Yes. Change the "Age at the date of" field to any past or future date and the result updates for that day.</p>
+<summary>Can I find my age on another date?</summary>
+<p>Yes. Change the "Age at the date of" field to any past or future date, and the result will update for that specific day, useful for deadlines or anniversaries.</p>
 </details>
 <details>
-<summary>What if I was born on 29 February? <i class="fa-solid fa-chevron-down"></i></summary>
-<p>In years that are not leap years, the calculator treats 28 February as your birthday.</p>
+<summary>What if I was born on 29 February?</summary>
+<p>In non-leap years, the calculator treats February 28th as your birthday for calculation purposes, ensuring continuity across all years.</p>
 </details>
 <details>
-<summary>Are my dates saved or uploaded? <i class="fa-solid fa-chevron-down"></i></summary>
-<p>No. The dates you enter stay in your browser and are not uploaded or stored.</p>
+<summary>Are my dates saved or uploaded?</summary>
+<p>No. All date inputs are processed locally in your browser; your personal dates are never uploaded or stored on our servers.</p>
+</details>
+<details>
+<summary>What is my zodiac sign and birthstone?</summary>
+<p>The calculator automatically determines your zodiac sign and birthstone based on your birth date, providing extra personalized information.</p>
+</details>
+<details>
+<summary>How accurate is the age calculation?</summary>
+<p>The calculation is mathematically precise based on the Gregorian calendar rules for date differences.</p>
+</details>
 </details>
 </div>
 </div>
