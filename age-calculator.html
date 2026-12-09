@@ -74,23 +74,14 @@
   <a href="#main-content" class="skip-link">Skip to main content</a>
 <canvas aria-hidden="true" id="confetti"></canvas>
 <!-- ================= HEADER ================= -->
-<header class="site-header">
-<div class="container nav">
-<a aria-label="FixerTools home" class="logo" href="/">
-<span class="logo-mark"><i class="fa-solid fa-bolt"></i></span>
-<span class="logo-name">Fixer<span>Tools</span></span>
-</a>
-<button aria-controls="navLinks" aria-expanded="false" aria-label="Open menu" class="menu-btn" id="menuBtn" type="button">
-<i class="fa-solid fa-bars"></i>
-</button>
-<nav>
-<ul class="nav-links" id="navLinks">
-<li><a href="/"><i class="fa-solid fa-house"></i> Home</a></li>
-<li><a href="/#tools"><i class="fa-solid fa-table-cells-large"></i> All tools</a></li>
-<li><a href="/about"><i class="fa-solid fa-user"></i> About</a></li>
-<li><a href="/contact"><i class="fa-solid fa-envelope"></i> Contact</a></li>
-</ul>
+<header class="topbar">
+<div class="wrap nav">
+<a aria-label="FixerTools home" class="brand" href="/"><span class="brand-mark">⌁</span><span>Fixer<span>Tools</span></span></a>
+<nav aria-label="Main navigation" class="navlinks" id="navlinks">
+<a href="/#tools">All Tools</a><a href="/#categories">Categories</a><a href="/#why-us">Why FixerTools</a><a href="/about">About</a><a href="/contact">Contact</a>
 </nav>
+<a class="nav-cta" href="/#tools">Explore Tools <span>&rarr;</span></a>
+<button aria-expanded="false" aria-label="Open navigation" class="menu-btn" id="menuBtn">☰</button>
 </div>
 </header>
 <div aria-hidden="true" class="bunting"></div>
@@ -261,21 +252,13 @@
 </section>
 </main>
 <!-- ================= FOOTER ================= -->
-<footer class="site-footer">
-<div class="container foot">
-<a aria-label="FixerTools home" class="logo" href="/">
-<span class="logo-mark"><i class="fa-solid fa-bolt"></i></span>
-<span class="logo-name">Fixer<span>Tools</span></span>
-</a>
-<nav aria-label="Footer" class="foot-links">
-<a href="/about">About</a>
-<a href="/privacy-policy">Privacy Policy</a>
-<a href="/terms-and-conditions">Terms of Service</a>
-<a href="/disclaimer">Disclaimer</a>
-<a href="/cookie-policy">Cookies</a>
-<a href="/contact">Contact</a>
-</nav>
-<p class="copy">&copy; <span id="year">2026</span> FixerTools. All rights reserved.</p>
+<footer>
+<div class="wrap">
+<div class="foot-top">
+<div class="foot-about"><a class="brand" href="/"><span class="brand-mark">⌁</span><span>Fixer<span>Tools</span></span></a><p>Every little tool, one fast place. Free online tools designed to make everyday digital tasks simpler.</p></div>
+<nav aria-label="Footer links" class="foot-links"><a href="/about">About</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms-and-conditions">Terms</a><a href="/disclaimer">Disclaimer</a><a href="/cookie-policy">Cookie Policy</a><a href="/contact">Contact</a></nav>
+</div>
+<div class="copyright"><span>&copy; <span id="year"></span> FixerTools. All rights reserved.</span><span>Free tools. Simple solutions.</span></div>
 </div>
 </footer>
 <script>
@@ -288,14 +271,9 @@
 
       // Mobile menu
       var btn = $('menuBtn');
-      var nav = $('navLinks');
-      function setMenu(open) {
-        nav.classList.toggle('open', open);
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        btn.querySelector('i').className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
-      }
-      btn.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
-      nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+      var nav = $('navlinks');
+      btn.addEventListener('click', function () { var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', String(o)); });
+      nav.addEventListener('click', function (e) { if (e.target.closest('a')) nav.classList.remove('open'); });
 
       // Helpers
       function pad(n) { return n < 10 ? '0' + n : '' + n; }
