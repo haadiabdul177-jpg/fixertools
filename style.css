@@ -1323,26 +1323,27 @@ body[data-page="volume-converter"][data-page="volume-converter"] .inline-style-2
      lines        #e2e8f0  (inputs #cbd5e1)
    ===================================================================== */
 
-html body[data-page][data-page]{--bg:#fff !important;--panel:#fff !important;--panel2:#f8fafc !important;--card:#fff !important;--field:#fff !important;--line:#e2e8f0 !important;--line2:#cbd5e1 !important;--border:#e2e8f0 !important;--text:#0f172a !important;--ink:#0f172a !important;--muted:#64748b !important;--max:1160px !important;--teal:#2563eb !important;--cyan:#2563eb !important;--blue:#2563eb !important;--purple:#7c3aed !important;--a:#2563eb !important;--a2:#3b82f6 !important;--sky:#2563eb !important;--sky2:#1d4ed8 !important;--cy:#2563eb !important;--cy2:#1d4ed8 !important;--f:#2563eb !important;--f2:#1d4ed8 !important;--v:#7c3aed !important;--amber:#2563eb !important;--amber2:#1d4ed8 !important;--coral:#2563eb !important;--sun:#1d4ed8 !important;--lime:#2563eb !important;--lime2:#16a34a !important;--g:#2563eb !important;--gold:#2563eb !important;--ok:#16a34a !important;--err:#dc2626 !important;--warn:#d97706 !important}
-html body[data-page="loan-emi-calculator"]{--coral:#f97316 !important}
-html body[data-page="password-generator"]{--pink:#db2777 !important}
-html body[data-page]{background:#fff !important;background-image:none !important;color:#0f172a !important;color-scheme:light !important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-html body[data-page] ::placeholder{color:#94a3b8 !important}
-html body[data-page] :focus-visible{outline:2px solid #2563eb !important}
-html body[data-page] input[type=range],html body[data-page] input[type=checkbox],html body[data-page] input[type=radio]{accent-color:#2563eb !important}
-html body[data-page] select option{background:#fff !important;color:#0f172a !important}
-html body[data-page] ::selection{background:#dbeafe !important;color:#0f172a !important}
-html body[data-page] .topbar,html body[data-page] .site-header{background:rgba(255,255,255,.92) !important;border-bottom:1px solid #e2e8f0 !important}
-html body[data-page] .brand,html body[data-page] .logo-name{color:#0f172a !important}
-html body[data-page] .brand-mark,html body[data-page] .logo-mark{background:#2563eb !important;color:#fff !important;box-shadow:0 6px 16px rgba(37,99,235,.28) !important}
-html body[data-page] .brand span span,html body[data-page] .logo-name span{color:#2563eb !important}
-html body[data-page] .navlinks,html body[data-page] .navlinks a,html body[data-page] .nav-links a{color:#475569 !important}
-html body[data-page] .navlinks a:hover,html body[data-page] .navlinks a.on{color:#2563eb !important}
-html body[data-page] .nav-links a:hover{background:#f1f5f9 !important;color:#0f172a !important}
-html body[data-page] .nav-links a i{color:#2563eb !important}
-html body[data-page] .navlinks,html body[data-page] .nav-links{background:#fff !important;border-bottom-color:#e2e8f0 !important}
-html body[data-page] .menu-btn{background:#fff !important;border:1px solid #cbd5e1 !important;color:#0f172a !important}
-html body[data-page] .menu-btn:hover{border-color:#2563eb !important;color:#2563eb !important}
+html body[data-page][data-page]{--bg:#fff;--panel:#fff;--panel2:#f8fafc;--card:#fff;--field:#fff;--line:#e2e8f0;--line2:#cbd5e1;--border:#e2e8f0;--text:#0f172a;--ink:#0f172a;--muted:#64748b;--max:1160px}
+html body[data-page="loan-emi-calculator"]{--coral:#f97316}
+html body[data-page="age-calculator"]{--pink:#2563eb}
+html body[data-page="bmi-calculator"]{--coral:#f97316}
+html body[data-page]{background:#fff;background-image:none;color:#0f172a;color-scheme:light;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+html body[data-page] ::placeholder{color:#94a3b8}
+html body[data-page] :focus-visible{outline:2px solid #2563eb}
+html body[data-page] input[type=range],html body[data-page] input[type=checkbox],html body[data-page] input[type=radio]{accent-color:#2563eb}
+html body[data-page] select option{background:#fff;color:#0f172a}
+html body[data-page] ::selection{background:#dbeafe;color:#0f172a}
+html body[data-page] .topbar,html body[data-page] .site-header{background:rgba(255,255,255,.92);border-bottom:1px solid #e2e8f0}
+html body[data-page] .brand,html body[data-page] .logo-name{color:#0f172a}
+html body[data-page] .brand-mark,html body[data-page] .logo-mark{background:#2563eb;color:#fff;box-shadow:0 6px 16px rgba(37,99,235,.28)}
+html body[data-page] .brand span span,html body[data-page] .logo-name span{color:#2563eb}
+html body[data-page] .navlinks,html body[data-page] .navlinks a,html body[data-page] .nav-links a{color:#475569}
+html body[data-page] .navlinks a:hover,html body[data-page] .navlinks a.on{color:#2563eb}
+html body[data-page] .nav-links a:hover{background:#f1f5f9;color:#0f172a}
+html body[data-page] .nav-links a i{color:#2563eb}
+html body[data-page] .navlinks,html body[data-page] .nav-links{background:#fff;border-bottom-color:#e2e8f0}
+html body[data-page] .menu-btn{background:#fff;border:1px solid #cbd5e1;color:#0f172a}
+html body[data-page] .menu-btn:hover{border-color:#2563eb;color:#2563eb}
 html body[data-page] .btn{background:#fff !important;background-image:none !important;color:#0f172a !important;border:1px solid #cbd5e1 !important;box-shadow:none !important}
 html body[data-page] .btn:hover:not(:disabled){border-color:#2563eb !important;color:#2563eb !important;background:#f8fafc !important}
 html body[data-page] .btn.on{border-color:#2563eb !important;color:#1d4ed8 !important;background:#eff6ff !important}
