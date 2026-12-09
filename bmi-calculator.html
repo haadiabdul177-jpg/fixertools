@@ -286,7 +286,8 @@
   $('calcForm').addEventListener('submit',function(e){
     e.preventDefault();
     var bmi;
-    if(unit==='metric'){
+    var isMetric = unit==='metric';
+    if(isMetric){
       var cm=+hCm.value, kg=+wKg.value;
       if(!cm||!kg)return;
       bmi=bmiMetric(kg,cm);
@@ -308,14 +309,14 @@
       el.classList.toggle('active',el.getAttribute('data-cat')===cat);
     });
     var needle=$('needle');
-    var results=$('results');
+    var resultsEl=$('results');
     var tOf=function(b){return Math.min(180,Math.max(0,(b-10)*180/30))};
     needle.style.transform='rotate(0deg)';
-    results.hidden=false;
+    resultsEl.hidden=false;
     void needle.getBoundingClientRect();
     needle.style.transform='rotate('+tOf(bmi)+'deg)';
     var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    results.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});
+    resultsEl.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});
     var hM=isMetric?+hCm.value:(+hFt.value*12+ +hIn.value)*2.54;
     var lowKg=18.5*(hM/100)*(hM/100);
     var highKg=24.9*(hM/100)*(hM/100);
@@ -326,10 +327,8 @@
     }
     $('rHeight').textContent=isMetric?hCm.value+' cm':hFt.value+"' "+hIn.value+'"';
     $('rWeight').textContent=isMetric?wKg.value+' kg':wLb.value+' lb';
-    var results=$('results');
-    results.hidden=false;
+    resultsEl.hidden=false;
     var needle=$('needle');
-    var results=$('results');
     needle.style.transform='rotate(0deg)';
     void needle.getBoundingClientRect();
     needle.style.transform='rotate('+tOf(bmi)+'deg)';
@@ -337,9 +336,20 @@
   $('reset').addEventListener('click',function(){
     showUnit('metric');
     hCm.value='';wKg.value='';hFt.value='';hIn.value='';wLb.value='';
-    results.hidden=true;
+    resultsEl.hidden=true;
     hCm.focus();
   });
+  // Mobile menu
+  var btn = $('menuBtn');
+  var nav = $('navlinks');
+  function side(on){document.body.classList.toggle('side-open',on);nav.setAttribute('aria-hidden',String(!on));mb.setAttribute('aria-expanded',String(on));if(!on)mb.focus();}
+  var mb=$('menuBtn');
+  var sb=$('sidebar');
+  function side(on){document.body.classList.toggle('side-open',on);sb.setAttribute('aria-hidden',String(!on));mb.setAttribute('aria-expanded',String(on));if(!on)mb.focus();}
+  mb.addEventListener('click',function(){side(true)});$('sideClose').addEventListener('click',function(){side(false)});$('overlay').addEventListener('click',function(){side(false)});
+  sb.addEventListener('click',function(e){if(e.target.closest('a'))side(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('side-open'))side(false)});
+
   $('year').textContent=new Date().getFullYear();
 })();
 </script>

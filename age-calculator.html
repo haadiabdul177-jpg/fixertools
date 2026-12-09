@@ -108,16 +108,18 @@
 <label for="dob">Date of birth</label>
 <div class="input">
 <i class="fa-solid fa-cake-candles"></i>
-<input id="dob" min="1900-01-01" required="" type="date"/>
+<input id="dob" min="1900-01-01" required="" type="date" placeholder="YYYY-MM-DD"/>
 </div>
+<p class="hint">Format: YYYY-MM-DD (e.g., 1990-05-15)</p>
 </div>
 <div class="field">
 <label for="toDate">Age at the date of</label>
 <div class="input">
 <i class="fa-regular fa-calendar"></i>
-<input id="toDate" min="1900-01-01" type="date"/>
+<input id="toDate" min="1900-01-01" type="date" placeholder="YYYY-MM-DD"/>
 </div>
 <button class="link-btn" id="todayBtn" type="button">Use today's date</button>
+<p class="hint">Format: YYYY-MM-DD (defaults to today)</p>
 </div>
 <p class="error" id="err" role="alert"></p>
 <div class="btns">
