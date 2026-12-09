@@ -21,51 +21,47 @@
 <meta content="https://fixertools.online/logo.png" property="og:image"/>
 <meta content="https://fixertools.online/logo.png" name="twitter:image"/>
 
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
 <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebApplication",
-        "name": "Age Calculator",
-        "url": "https://fixertools.online/age-calculator",
-        "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Any",
-        "description": "Calculate your exact age in years, months and days from your date of birth.",
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How is my age calculated?",
-            "acceptedAnswer": { "@type": "Answer", "text": "The calculator counts the full years since your date of birth, then the remaining full months, and finally the leftover days up to the date you choose." }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I find my age on another date?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Change the 'Age at the date of' field to any past or future date and the result updates for that day." }
-          },
-          {
-            "@type": "Question",
-            "name": "What if I was born on 29 February?",
-            "acceptedAnswer": { "@type": "Answer", "text": "In years that are not leap years, the calculator treats 28 February as your birthday." }
-          },
-          {
-            "@type": "Question",
-            "name": "Are my dates saved or uploaded?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. The dates you enter stay in your browser and are not uploaded or stored." }
-          }
-        ]
-      }
-    ]
-  }
-  </script>
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Age Calculator",
+      "url": "https://fixertools.online/age-calculator",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "description": "Calculate your exact age in years, months and days from your date of birth.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is my age calculated?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The calculator counts the full years since your date of birth, then the remaining full months, and finally the leftover days up to the date you choose." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I find my age on another date?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Change the 'Age at the date of' field to any past or future date and the result updates for that day." }
+        },
+        {
+          "@type": "Question",
+          "name": "What if I was born on 29 February?",
+          "acceptedAnswer": { "@type": "Answer", "text": "In years that are not leap years, the calculator treats 28 February as your birthday." }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my dates saved or uploaded?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The dates you enter stay in your browser and are not uploaded or stored." }
+        }
+      ]
+    }
+  ]
+}
+</script>
 
 <script src="./tools-data.js" defer></script>
 <script src="./tools.js" defer></script>
@@ -74,23 +70,14 @@
   <a href="#main-content" class="skip-link">Skip to main content</a>
 <canvas aria-hidden="true" id="confetti"></canvas>
 <!-- ================= HEADER ================= -->
-<header class="site-header">
-<div class="container nav">
-<a aria-label="FixerTools home" class="logo" href="/">
-<span class="logo-mark"><i class="fa-solid fa-bolt"></i></span>
-<span class="logo-name">Fixer<span>Tools</span></span>
-</a>
-<button aria-controls="navLinks" aria-expanded="false" aria-label="Open menu" class="menu-btn" id="menuBtn" type="button">
-<i class="fa-solid fa-bars"></i>
-</button>
-<nav>
-<ul class="nav-links" id="navLinks">
-<li><a href="/"><i class="fa-solid fa-house"></i> Home</a></li>
-<li><a href="/#tools"><i class="fa-solid fa-table-cells-large"></i> All tools</a></li>
-<li><a href="/about"><i class="fa-solid fa-user"></i> About</a></li>
-<li><a href="/contact"><i class="fa-solid fa-envelope"></i> Contact</a></li>
-</ul>
+<header class="topbar">
+<div class="wrap nav">
+<a aria-label="FixerTools home" class="brand" href="/"><span class="brand-mark">⌁</span><span>Fixer<span>Tools</span></span></a>
+<nav aria-label="Main navigation" class="navlinks" id="navlinks">
+<a href="/#tools">All Tools</a><a href="/#categories">Categories</a><a href="/#why-us">Why FixerTools</a><a href="/about">About</a><a href="/contact">Contact</a>
 </nav>
+<a class="nav-cta" href="/#tools">Explore Tools <span>&rarr;</span></a>
+<button aria-expanded="false" aria-label="Open navigation" class="menu-btn" id="menuBtn">☰</button>
 </div>
 </header>
 <div aria-hidden="true" class="bunting"></div>
@@ -100,11 +87,11 @@
 <div class="container hero-grid">
 <div>
 <nav aria-label="Breadcrumb" class="crumbs">
-<a href="/">Home</a><i class="fa-solid fa-chevron-right"></i>
-<a href="/#tools">Calculators</a><i class="fa-solid fa-chevron-right"></i>
-<span>Age Calculator</span>
+<a href="/">Home</a><i>&rsaquo;</i>
+<a href="/#tools">Calculators</a><i>&rsaquo;</i>
+<b>Age Calculator</b>
 </nav>
-<span class="badge"><span class="dot"></span> FREE AGE CALCULATOR</span>
+<span class="badge"><i></i>Free age calculator</span>
 <h1>Age Calculator <span class="grad">Know your exact age.</span></h1>
 <p class="lead">Enter your date of birth to see your age in years, months and days, plus your next birthday, zodiac sign and birthstone.</p>
 <div aria-hidden="true" class="balloons">
@@ -261,224 +248,227 @@
 </section>
 </main>
 <!-- ================= FOOTER ================= -->
-<footer class="site-footer">
-<div class="container foot">
-<a aria-label="FixerTools home" class="logo" href="/">
-<span class="logo-mark"><i class="fa-solid fa-bolt"></i></span>
-<span class="logo-name">Fixer<span>Tools</span></span>
-</a>
-<nav aria-label="Footer" class="foot-links">
-<a href="/about">About</a>
-<a href="/privacy-policy">Privacy Policy</a>
-<a href="/terms-and-conditions">Terms of Service</a>
-<a href="/disclaimer">Disclaimer</a>
-<a href="/cookie-policy">Cookies</a>
-<a href="/contact">Contact</a>
-</nav>
-<p class="copy">&copy; <span id="year">2026</span> FixerTools. All rights reserved.</p>
+<footer>
+<div class="wrap">
+<div class="foot-top">
+<div class="foot-about"><a class="brand" href="/"><span class="brand-mark">⌁</span><span>Fixer<span>Tools</span></span></a><p>Every little tool, one fast place. Free online tools designed to make everyday digital tasks simpler.</p></div>
+<nav aria-label="Footer links" class="foot-links"><a href="/about">About</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms-and-conditions">Terms</a><a href="/disclaimer">Disclaimer</a><a href="/cookie-policy">Cookie Policy</a><a href="/contact">Contact</a></nav>
+</div>
+<div class="copyright"><span>&copy; <span id="year"></span> FixerTools. All rights reserved.</span><span>Free tools. Simple solutions.</span></div>
 </div>
 </footer>
+<div class="overlay" id="overlay"></div>
+<aside aria-hidden="true" aria-label="Sidebar menu" class="sidebar" id="sidebar">
+<div class="side-head"><a class="brand" href="/"><span class="brand-mark">⌁</span><span>Fixer<span>Tools</span></span></a><button aria-label="Close menu" class="menu-btn" id="sideClose">✕</button></div>
+<div class="side-body">
+<div class="side-label">Menu</div>
+<nav class="side-links"><a href="/#tools">All Tools</a><a href="/#categories">Categories</a><a href="/#why-us">Why FixerTools</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
+<div class="side-label">Legal</div>
+<nav class="side-links"><a href="/privacy-policy">Privacy Policy</a><a href="/terms-and-conditions">Terms &amp; Conditions</a><a href="/disclaimer">Disclaimer</a><a href="/cookie-policy">Cookie Policy</a></nav>
+</div>
+</aside>
 <script>
-    (function () {
-      var $ = function (id) { return document.getElementById(id); };
-      var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var DAY = 86400000;
-      var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-      var WEEKDAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+(function(){
+  var $ = function(i){return document.getElementById(i)};
+  var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var DAY = 86400000;
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var WEEKDAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 
-      // Mobile menu
-      var btn = $('menuBtn');
-      var nav = $('navLinks');
-      function setMenu(open) {
-        nav.classList.toggle('open', open);
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        btn.querySelector('i').className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
-      }
-      btn.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
-      nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  // Mobile menu
+  var btn = $('menuBtn');
+  var nav = $('navlinks');
+  function side(on){document.body.classList.toggle('side-open',on);nav.setAttribute('aria-hidden',String(!on));mb.setAttribute('aria-expanded',String(on));if(!on)mb.focus();}
+  var mb=$('menuBtn');
+  var sb=$('sidebar');
+  function side(on){document.body.classList.toggle('side-open',on);sb.setAttribute('aria-hidden',String(!on));mb.setAttribute('aria-expanded',String(on));if(!on)mb.focus();}
+  mb.addEventListener('click',function(){side(true)});$('sideClose').addEventListener('click',function(){side(false)});$('overlay').addEventListener('click',function(){side(false)});
+  sb.addEventListener('click',function(e){if(e.target.closest('a'))side(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('side-open'))side(false)});
 
-      // Helpers
-      function pad(n) { return n < 10 ? '0' + n : '' + n; }
-      function todayStr() {
-        var d = new Date();
-        return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-      }
-      function parse(s) { var p = s.split('-'); return { y: +p[0], m: +p[1], d: +p[2] }; }
-      function utc(o) { return Date.UTC(o.y, o.m - 1, o.d); }
-      function dim(y, m0) { return new Date(Date.UTC(y, m0 + 1, 0)).getUTCDate(); }
-      function fmt(ms) {
-        var d = new Date(ms);
-        return d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
-      }
-      function dayName(ms) { return WEEKDAYS[new Date(ms).getUTCDay()]; }
-      function num(n) { return Number(n).toLocaleString('en-US'); }
-      function bdayMs(y, dob) { return Date.UTC(y, dob.m - 1, Math.min(dob.d, dim(y, dob.m - 1))); }
+  // Helpers
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  function parse(s) { var p = s.split('-'); return { y: +p[0], m: +p[1], d: +p[2] }; }
+  function utc(o) { return Date.UTC(o.y, o.m - 1, o.d); }
+  function dim(y, m0) { return new Date(Date.UTC(y, m0 + 1, 0)).getUTCDate(); }
+  function fmt(ms) {
+    var d = new Date(ms);
+    return d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+  }
+  function dayName(ms) { return WEEKDAYS[new Date(ms).getUTCDay()]; }
+  function num(n) { return Number(n).toLocaleString('en-US'); }
+  function bdayMs(y, dob) { return Date.UTC(y, dob.m - 1, Math.min(dob.d, dim(y, dob.m - 1))); }
 
-      // Zodiac: [sign before the cut-off day, sign from the cut-off day, cut-off day]
-      var ZODIAC = [
-        ['Capricorn', 'Aquarius', 20], ['Aquarius', 'Pisces', 19], ['Pisces', 'Aries', 21],
-        ['Aries', 'Taurus', 20], ['Taurus', 'Gemini', 21], ['Gemini', 'Cancer', 21],
-        ['Cancer', 'Leo', 23], ['Leo', 'Virgo', 23], ['Virgo', 'Libra', 23],
-        ['Libra', 'Scorpio', 23], ['Scorpio', 'Sagittarius', 22], ['Sagittarius', 'Capricorn', 22]
-      ];
-      var STONES = ['Garnet','Amethyst','Aquamarine','Diamond','Emerald','Pearl','Ruby','Peridot','Sapphire','Opal','Topaz','Turquoise'];
-      function zodiac(m, d) {
-        var z = ZODIAC[m - 1];
-        return d < z[2] ? z[0] : z[1];
-      }
+  // Zodiac: [sign before the cut-off day, sign from the cut-off day, cut-off day]
+  var ZODIAC = [
+    ['Capricorn', 'Aquarius', 20], ['Aquarius', 'Pisces', 19], ['Pisces', 'Aries', 21],
+    ['Aries', 'Taurus', 20], ['Taurus', 'Gemini', 21], ['Gemini', 'Cancer', 21],
+    ['Cancer', 'Leo', 23], ['Leo', 'Virgo', 23], ['Virgo', 'Libra', 23],
+    ['Libra', 'Scorpio', 23], ['Scorpio', 'Sagittarius', 22], ['Sagittarius', 'Capricorn', 22]
+  ];
+  var STONES = ['Garnet','Amethyst','Aquamarine','Diamond','Emerald','Pearl','Ruby','Peridot','Sapphire','Opal','Topaz','Turquoise'];
+  function zodiac(m, d) {
+    var z = ZODIAC[m - 1];
+    return d < z[2] ? z[0] : z[1];
+  }
 
-      // Setup form
-      var dob = $('dob');
-      var toDate = $('toDate');
-      var err = $('err');
-      var results = $('results');
-      dob.max = todayStr();
+  // Setup form
+  var dob = $('dob');
+  var toDate = $('toDate');
+  var err = $('err');
+  var results = $('results');
+  dob.max = todayStr();
+  toDate.value = todayStr();
+
+  $('todayBtn').addEventListener('click', function () { toDate.value = todayStr(); });
+
+  $('ageForm').addEventListener('reset', function () {
+    setTimeout(function () {
       toDate.value = todayStr();
+      err.textContent = '';
+      results.hidden = true;
+    }, 0);
+  });
 
-      $('todayBtn').addEventListener('click', function () { toDate.value = todayStr(); });
+  $('ageForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    err.textContent = '';
 
-      $('ageForm').addEventListener('reset', function () {
-        setTimeout(function () {
-          toDate.value = todayStr();
-          err.textContent = '';
-          results.hidden = true;
-        }, 0);
+    if (!dob.value) { err.textContent = 'Please enter your date of birth.'; dob.focus(); return; }
+    var toVal = toDate.value || todayStr();
+    var a = parse(dob.value);
+    var b = parse(toVal);
+    var dobMs = utc(a);
+    var toMs = utc(b);
+
+    if (a.y < 1900 || a.y > 9999 || isNaN(dobMs) || isNaN(toMs)) {
+      err.textContent = 'Please enter valid dates.';
+      return;
+    }
+    if (dobMs > toMs) {
+      err.textContent = 'Date of birth must be on or before the second date.';
+      return;
+    }
+
+    // Years, months, days
+    var m = (b.y - a.y) * 12 + (b.m - a.m);
+    if (b.d < Math.min(a.d, dim(b.y, b.m - 1))) m--;
+    var ay = a.y + Math.floor((a.m - 1 + m) / 12);
+    var am = (a.m - 1 + m) % 12;
+    var anchor = Date.UTC(ay, am, Math.min(a.d, dim(ay, am)));
+    var days = Math.round((toMs - anchor) / DAY);
+    var years = Math.floor(m / 12);
+    var months = m % 12;
+
+    // Totals
+    var totalDays = Math.round((toMs - dobMs) / DAY);
+
+    // Next birthday
+    var nbY = b.y;
+    var nbMs = bdayMs(nbY, a);
+    var isBirthday = (nbMs === toMs && years > 0);
+    if (nbMs < toMs || (nbMs === toMs && years === 0)) {
+      nbY++;
+      nbMs = bdayMs(nbY, a);
+    }
+    var untilDays = Math.round((nbMs - toMs) / DAY);
+    var turning = nbY - a.y;
+    var prevMs = Math.max(bdayMs(nbY - 1, a), dobMs);
+    var pct = isBirthday ? 100 : Math.round(((toMs - prevMs) / (nbMs - prevMs)) * 100);
+    pct = Math.max(0, Math.min(100, pct));
+    var isToday = (toVal === todayStr());
+
+    // Render: age
+    $('ageTitle').textContent = isBirthday ? 'Happy Birthday!' : (isToday ? 'Your age today' : 'Age on ' + fmt(toMs));
+    $('rYears').textContent = num(years);
+    $('rMonths').textContent = num(months);
+    $('rDays').textContent = num(days);
+    $('ageSub').textContent = 'Born on ' + dayName(dobMs) + ', ' + fmt(dobMs);
+
+    // Render: totals
+    $('sMonths').textContent = num(m);
+    $('sWeeks').textContent = num(Math.floor(totalDays / 7));
+    $('sDays').textContent = num(totalDays);
+    $('sHours').textContent = num(totalDays * 24);
+    $('sMinutes').textContent = num(totalDays * 1440);
+    $('sWeekday').textContent = dayName(dobMs);
+
+    // Render: next birthday
+    if (isBirthday) {
+      $('nbTitle').textContent = 'Today is the day';
+      $('nbBig').innerHTML = 'You turn ' + num(years) + ' <small>today</small>';
+      $('nbText').textContent = 'Enjoy your ' + dayName(toMs) + ', ' + fmt(toMs) + '.';
+    } else {
+      $('nbTitle').textContent = 'Next birthday';
+      $('nbBig').innerHTML = num(untilDays) + ' <small>' + (untilDays === 1 ? 'day to go' : 'days to go') + '</small>';
+      $('nbText').textContent = 'You turn ' + num(turning) + ' on ' + dayName(nbMs) + ', ' + fmt(nbMs) + '.';
+    }
+    $('nbBar').style.width = pct + '%';
+    $('nbPct').textContent = pct + '%';
+
+    // Render: zodiac + birthstone
+    $('zSign').textContent = zodiac(a.m, a.d);
+    $('zStone').textContent = STONES[a.m - 1];
+
+    results.hidden = false;
+    results.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' });
+    burst(isBirthday ? 220 : 110);
+  });
+
+  // Confetti (runs only after the person presses Calculate)
+  function burst(count) {
+    if (rm) return;
+    var c = $('confetti');
+    var ctx = c.getContext('2d');
+    c.width = window.innerWidth;
+    c.height = window.innerHeight;
+    var colors = ['#ff5fa2', '#ffc83d', '#22e6d0', '#8b5cf6', '#3b82f6', '#ffffff'];
+    var ps = [];
+    for (var i = 0; i < count; i++) {
+      ps.push({
+        x: c.width / 2 + (Math.random() - 0.5) * c.width * 0.5,
+        y: c.height * 0.4,
+        vx: (Math.random() - 0.5) * 14,
+        vy: -Math.random() * 14 - 4,
+        w: 6 + Math.random() * 6,
+        h: 4 + Math.random() * 6,
+        r: Math.random() * 6.28,
+        vr: (Math.random() - 0.5) * 0.4,
+        c: colors[i % colors.length]
       });
-
-      $('ageForm').addEventListener('submit', function (e) {
-        e.preventDefault();
-        err.textContent = '';
-
-        if (!dob.value) { err.textContent = 'Please enter your date of birth.'; dob.focus(); return; }
-        var toVal = toDate.value || todayStr();
-        var a = parse(dob.value);
-        var b = parse(toVal);
-        var dobMs = utc(a);
-        var toMs = utc(b);
-
-        if (a.y < 1900 || a.y > 9999 || isNaN(dobMs) || isNaN(toMs)) {
-          err.textContent = 'Please enter valid dates.';
-          return;
-        }
-        if (dobMs > toMs) {
-          err.textContent = 'Date of birth must be on or before the second date.';
-          return;
-        }
-
-        // Years, months, days
-        var m = (b.y - a.y) * 12 + (b.m - a.m);
-        if (b.d < Math.min(a.d, dim(b.y, b.m - 1))) m--;
-        var ay = a.y + Math.floor((a.m - 1 + m) / 12);
-        var am = (a.m - 1 + m) % 12;
-        var anchor = Date.UTC(ay, am, Math.min(a.d, dim(ay, am)));
-        var days = Math.round((toMs - anchor) / DAY);
-        var years = Math.floor(m / 12);
-        var months = m % 12;
-
-        // Totals
-        var totalDays = Math.round((toMs - dobMs) / DAY);
-
-        // Next birthday
-        var nbY = b.y;
-        var nbMs = bdayMs(nbY, a);
-        var isBirthday = (nbMs === toMs && years > 0);
-        if (nbMs < toMs || (nbMs === toMs && years === 0)) {
-          nbY++;
-          nbMs = bdayMs(nbY, a);
-        }
-        var untilDays = Math.round((nbMs - toMs) / DAY);
-        var turning = nbY - a.y;
-        var prevMs = Math.max(bdayMs(nbY - 1, a), dobMs);
-        var pct = isBirthday ? 100 : Math.round(((toMs - prevMs) / (nbMs - prevMs)) * 100);
-        pct = Math.max(0, Math.min(100, pct));
-        var isToday = (toVal === todayStr());
-
-        // Render: age
-        $('ageTitle').textContent = isBirthday ? 'Happy Birthday!' : (isToday ? 'Your age today' : 'Age on ' + fmt(toMs));
-        $('rYears').textContent = num(years);
-        $('rMonths').textContent = num(months);
-        $('rDays').textContent = num(days);
-        $('ageSub').textContent = 'Born on ' + dayName(dobMs) + ', ' + fmt(dobMs);
-
-        // Render: totals
-        $('sMonths').textContent = num(m);
-        $('sWeeks').textContent = num(Math.floor(totalDays / 7));
-        $('sDays').textContent = num(totalDays);
-        $('sHours').textContent = num(totalDays * 24);
-        $('sMinutes').textContent = num(totalDays * 1440);
-        $('sWeekday').textContent = dayName(dobMs);
-
-        // Render: next birthday
-        if (isBirthday) {
-          $('nbTitle').textContent = 'Today is the day';
-          $('nbBig').innerHTML = 'You turn ' + num(years) + ' <small>today</small>';
-          $('nbText').textContent = 'Enjoy your ' + dayName(toMs) + ', ' + fmt(toMs) + '.';
-        } else {
-          $('nbTitle').textContent = 'Next birthday';
-          $('nbBig').innerHTML = num(untilDays) + ' <small>' + (untilDays === 1 ? 'day to go' : 'days to go') + '</small>';
-          $('nbText').textContent = 'You turn ' + num(turning) + ' on ' + dayName(nbMs) + ', ' + fmt(nbMs) + '.';
-        }
-        $('nbBar').style.width = pct + '%';
-        $('nbPct').textContent = pct + '%';
-
-        // Render: zodiac + birthstone
-        $('zSign').textContent = zodiac(a.m, a.d);
-        $('zStone').textContent = STONES[a.m - 1];
-
-        results.hidden = false;
-        results.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' });
-        burst(isBirthday ? 220 : 110);
-      });
-
-      // Confetti (runs only after the person presses Calculate)
-      function burst(count) {
-        if (rm) return;
-        var c = $('confetti');
-        var ctx = c.getContext('2d');
-        c.width = window.innerWidth;
-        c.height = window.innerHeight;
-        var colors = ['#ff5fa2', '#ffc83d', '#22e6d0', '#8b5cf6', '#3b82f6', '#ffffff'];
-        var ps = [];
-        for (var i = 0; i < count; i++) {
-          ps.push({
-            x: c.width / 2 + (Math.random() - 0.5) * c.width * 0.5,
-            y: c.height * 0.4,
-            vx: (Math.random() - 0.5) * 14,
-            vy: -Math.random() * 14 - 4,
-            w: 6 + Math.random() * 6,
-            h: 4 + Math.random() * 6,
-            r: Math.random() * 6.28,
-            vr: (Math.random() - 0.5) * 0.4,
-            c: colors[i % colors.length]
-          });
-        }
-        var start = performance.now();
-        function frame(t) {
-          var e = t - start;
-          ctx.clearRect(0, 0, c.width, c.height);
-          for (var k = 0; k < ps.length; k++) {
-            var p = ps[k];
-            p.vy += 0.35;
-            p.vx *= 0.99;
-            p.x += p.vx;
-            p.y += p.vy;
-            p.r += p.vr;
-            ctx.save();
-            ctx.translate(p.x, p.y);
-            ctx.rotate(p.r);
-            ctx.globalAlpha = Math.max(0, 1 - e / 3000);
-            ctx.fillStyle = p.c;
-            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-            ctx.restore();
-          }
-          if (e < 3000) { requestAnimationFrame(frame); }
-          else { ctx.clearRect(0, 0, c.width, c.height); }
-        }
-        requestAnimationFrame(frame);
+    }
+    var start = performance.now();
+    function frame(t) {
+      var e = t - start;
+      ctx.clearRect(0, 0, c.width, c.height);
+      for (var k = 0; k < ps.length; k++) {
+        var p = ps[k];
+        p.vy += 0.35;
+        p.vx *= 0.99;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.r += p.vr;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.r);
+        ctx.globalAlpha = Math.max(0, 1 - e / 3000);
+        ctx.fillStyle = p.c;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
       }
+      if (e < 3000) { requestAnimationFrame(frame); }
+      else { ctx.clearRect(0, 0, c.width, c.height); }
+    }
+    requestAnimationFrame(frame);
+  }
 
-      $('year').textContent = new Date().getFullYear();
-    })();
-  </script>
+  $('year').textContent = new Date().getFullYear();
+})();
+</script>
+<script data-cfasync="false" src="https://bauval.org/14/aab1a3cf789fd215a772fd0605ecce65"></script>
 </body>
 </html>

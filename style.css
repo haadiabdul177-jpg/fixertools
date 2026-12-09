@@ -352,15 +352,6 @@ body[data-page="password-generator"] .wrap{width:min(var(--max),calc(100% - 40px
 body[data-page="password-generator"] :focus-visible{outline:2px solid var(--amber2);outline-offset:2px}
 
 /* header — identical to homepage */
-body[data-page="password-generator"] .topbar{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center;position:relative;z-index:5;background:rgba(8,13,27,.82);backdrop-filter:blur(14px)}
-body[data-page="password-generator"] .nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
-body[data-page="password-generator"] .brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:850;letter-spacing:-.8px}
-body[data-page="password-generator"] .brand-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--teal),#48a8e9);display:grid;place-items:center;color:#07131d;font-size:21px;box-shadow:0 6px 22px #4de4ce35}
-body[data-page="password-generator"] .brand span span{color:var(--teal)}
-body[data-page="password-generator"] .navlinks{display:flex;align-items:center;gap:30px;color:#c3cce0;font-size:14px}body[data-page="password-generator"] .navlinks a:hover{color:var(--teal)}
-body[data-page="password-generator"] .nav-cta{background:linear-gradient(100deg,var(--teal),#7ad9f5);color:#07131d;font-weight:800;border-radius:10px;padding:11px 17px;display:inline-flex;gap:8px;box-shadow:0 8px 26px #4de4ce20}
-body[data-page="password-generator"] .menu-btn{display:none;background:none;border:1px solid var(--line);color:#fff;border-radius:9px;padding:8px 11px;cursor:pointer}
-
 /* page */
 body[data-page="password-generator"] .narrow{width:min(780px,calc(100% - 40px));margin:auto}
 body[data-page="password-generator"] .crumbs{padding:26px 0 0;font-size:14px;color:var(--muted)}body[data-page="password-generator"] .crumbs a:hover{color:var(--amber2)}body[data-page="password-generator"] .crumbs b{font-weight:500;color:#dbe3f5}body[data-page="password-generator"] .crumbs i{margin:0 8px;font-style:normal;opacity:.6}
@@ -434,15 +425,6 @@ body[data-page="word-counter"] .wrap{width:min(var(--max),calc(100% - 40px));mar
 body[data-page="word-counter"] :focus-visible{outline:2px solid var(--sky2);outline-offset:2px}
 
 /* header — identical to homepage */
-body[data-page="word-counter"] .topbar{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center;position:relative;z-index:5;background:rgba(8,13,27,.82);backdrop-filter:blur(14px)}
-body[data-page="word-counter"] .nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
-body[data-page="word-counter"] .brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:850;letter-spacing:-.8px}
-body[data-page="word-counter"] .brand-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--teal),#48a8e9);display:grid;place-items:center;color:#07131d;font-size:21px;box-shadow:0 6px 22px #4de4ce35}
-body[data-page="word-counter"] .brand span span{color:var(--teal)}
-body[data-page="word-counter"] .navlinks{display:flex;align-items:center;gap:30px;color:#c3cce0;font-size:14px}body[data-page="word-counter"] .navlinks a:hover{color:var(--teal)}
-body[data-page="word-counter"] .nav-cta{background:linear-gradient(100deg,var(--teal),#7ad9f5);color:#07131d;font-weight:800;border-radius:10px;padding:11px 17px;display:inline-flex;gap:8px;box-shadow:0 8px 26px #4de4ce20}
-body[data-page="word-counter"] .menu-btn{display:none;background:none;border:1px solid var(--line);color:#fff;border-radius:9px;padding:8px 11px;cursor:pointer}
-
 /* page */
 body[data-page="word-counter"] .narrow{width:min(860px,calc(100% - 40px));margin:auto}
 body[data-page="word-counter"] .crumbs{padding:26px 0 0;font-size:14px;color:var(--muted)}body[data-page="word-counter"] .crumbs a:hover{color:var(--sky2)}body[data-page="word-counter"] .crumbs b{font-weight:500;color:#dbe3f5}body[data-page="word-counter"] .crumbs i{margin:0 8px;font-style:normal;opacity:.6}
@@ -516,15 +498,6 @@ body[data-page="case-converter"] .wrap{width:min(var(--max),calc(100% - 40px));m
 body[data-page="case-converter"] :focus-visible{outline:2px solid var(--f2);outline-offset:2px}
 
 /* header — identical to homepage */
-body[data-page="case-converter"] .topbar{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center;position:relative;z-index:5;background:rgba(8,13,27,.82);backdrop-filter:blur(14px)}
-body[data-page="case-converter"] .nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
-body[data-page="case-converter"] .brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:850;letter-spacing:-.8px}
-body[data-page="case-converter"] .brand-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--teal),#48a8e9);display:grid;place-items:center;color:#07131d;font-size:21px;box-shadow:0 6px 22px #4de4ce35}
-body[data-page="case-converter"] .brand span span{color:var(--teal)}
-body[data-page="case-converter"] .navlinks{display:flex;align-items:center;gap:30px;color:#c3cce0;font-size:14px}body[data-page="case-converter"] .navlinks a:hover{color:var(--teal)}
-body[data-page="case-converter"] .nav-cta{background:linear-gradient(100deg,var(--teal),#7ad9f5);color:#07131d;font-weight:800;border-radius:10px;padding:11px 17px;display:inline-flex;gap:8px;box-shadow:0 8px 26px #4de4ce20}
-body[data-page="case-converter"] .menu-btn{display:none;background:none;border:1px solid var(--line);color:#fff;border-radius:9px;padding:8px 11px;cursor:pointer}
-
 /* page */
 body[data-page="case-converter"] .narrow{width:min(860px,calc(100% - 40px));margin:auto}
 body[data-page="case-converter"] .hero{position:relative;overflow:hidden}
@@ -593,15 +566,6 @@ body[data-page="gst-calculator"] .wrap{width:min(var(--max),calc(100% - 40px));m
 body[data-page="gst-calculator"] :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
 /* header — identical to homepage */
-body[data-page="gst-calculator"] .topbar{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center;position:relative;z-index:5;background:rgba(8,13,27,.82);backdrop-filter:blur(14px)}
-body[data-page="gst-calculator"] .nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
-body[data-page="gst-calculator"] .brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:850;letter-spacing:-.8px}
-body[data-page="gst-calculator"] .brand-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--teal),#48a8e9);display:grid;place-items:center;color:#07131d;font-size:21px;box-shadow:0 6px 22px #4de4ce35}
-body[data-page="gst-calculator"] .brand span span{color:var(--teal)}
-body[data-page="gst-calculator"] .navlinks{display:flex;align-items:center;gap:30px;color:#c3cce0;font-size:14px}body[data-page="gst-calculator"] .navlinks a:hover{color:var(--teal)}
-body[data-page="gst-calculator"] .nav-cta{background:linear-gradient(100deg,var(--teal),#7ad9f5);color:#07131d;font-weight:800;border-radius:10px;padding:11px 17px;display:inline-flex;gap:8px;box-shadow:0 8px 26px #4de4ce20}
-body[data-page="gst-calculator"] .menu-btn{display:none;background:none;border:1px solid var(--line);color:#fff;border-radius:9px;padding:8px 11px;cursor:pointer}
-
 /* page */
 body[data-page="gst-calculator"] .crumbs{padding:26px 0 0;font-size:14px;color:var(--muted)}body[data-page="gst-calculator"] .crumbs a:hover{color:var(--g)}body[data-page="gst-calculator"] .crumbs b{font-weight:500;color:#dbe3f5}body[data-page="gst-calculator"] .crumbs i{margin:0 8px;font-style:normal;opacity:.6}
 body[data-page="gst-calculator"] .badge{display:inline-flex;align-items:center;gap:9px;margin-top:22px;border:1px solid #f5c04a55;background:#f5c04a12;color:var(--gold);border-radius:30px;padding:7px 13px;font-size:12px;font-weight:750;letter-spacing:.6px}
@@ -1498,15 +1462,6 @@ body[data-page="json-formatter"] .wrap{width:min(var(--max),calc(100% - 40px));m
 body[data-page="json-formatter"] :focus-visible{outline:2px solid var(--cy2);outline-offset:2px}
 
 /* header — identical to homepage */
-body[data-page="json-formatter"] .topbar{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center;position:relative;z-index:5;background:rgba(8,13,27,.82);backdrop-filter:blur(14px)}
-body[data-page="json-formatter"] .nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
-body[data-page="json-formatter"] .brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:850;letter-spacing:-.8px}
-body[data-page="json-formatter"] .brand-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--teal),#48a8e9);display:grid;place-items:center;color:#07131d;font-size:21px;box-shadow:0 6px 22px #4de4ce35}
-body[data-page="json-formatter"] .brand span span{color:var(--teal)}
-body[data-page="json-formatter"] .navlinks{display:flex;align-items:center;gap:30px;color:#c3cce0;font-size:14px}body[data-page="json-formatter"] .navlinks a:hover{color:var(--teal)}
-body[data-page="json-formatter"] .nav-cta{background:linear-gradient(100deg,var(--teal),#7ad9f5);color:#07131d;font-weight:800;border-radius:10px;padding:11px 17px;display:inline-flex;gap:8px;box-shadow:0 8px 26px #4de4ce20}
-body[data-page="json-formatter"] .menu-btn{display:none;background:none;border:1px solid var(--line);color:#fff;border-radius:9px;padding:8px 11px;cursor:pointer}
-
 /* page */
 body[data-page="json-formatter"] .narrow{width:min(980px,calc(100% - 40px));margin:auto}
 body[data-page="json-formatter"] .hero{position:relative;overflow:hidden}
@@ -2311,15 +2266,6 @@ body[data-page="qr-code-generator"] .wrap{width:min(var(--max),calc(100% - 40px)
 body[data-page="qr-code-generator"] :focus-visible{outline:2px solid var(--a2);outline-offset:2px}
 
 /* header — identical to homepage */
-body[data-page="qr-code-generator"] .topbar{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center;position:relative;z-index:5;background:rgba(8,13,27,.82);backdrop-filter:blur(14px)}
-body[data-page="qr-code-generator"] .nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
-body[data-page="qr-code-generator"] .brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:850;letter-spacing:-.8px}
-body[data-page="qr-code-generator"] .brand-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--teal),#48a8e9);display:grid;place-items:center;color:#07131d;font-size:21px;box-shadow:0 6px 22px #4de4ce35}
-body[data-page="qr-code-generator"] .brand span span{color:var(--teal)}
-body[data-page="qr-code-generator"] .navlinks{display:flex;align-items:center;gap:30px;color:#c3cce0;font-size:14px}body[data-page="qr-code-generator"] .navlinks a:hover{color:var(--teal)}
-body[data-page="qr-code-generator"] .nav-cta{background:linear-gradient(100deg,var(--teal),#7ad9f5);color:#07131d;font-weight:800;border-radius:10px;padding:11px 17px;display:inline-flex;gap:8px;box-shadow:0 8px 26px #4de4ce20}
-body[data-page="qr-code-generator"] .menu-btn{display:none;background:none;border:1px solid var(--line);color:#fff;border-radius:9px;padding:8px 11px;cursor:pointer}
-
 /* page */
 body[data-page="qr-code-generator"] .crumbs{padding:26px 0 0;font-size:14px;color:var(--muted)}body[data-page="qr-code-generator"] .crumbs a:hover{color:var(--a2)}body[data-page="qr-code-generator"] .crumbs b{font-weight:500;color:#dbe3f5}body[data-page="qr-code-generator"] .crumbs i{margin:0 8px;font-style:normal;opacity:.6}
 body[data-page="qr-code-generator"] .badge{display:inline-flex;align-items:center;gap:9px;margin-top:22px;border:1px solid #8b83ff55;background:#8b83ff14;color:#b9b4ff;border-radius:30px;padding:7px 13px;font-size:12px;font-weight:750;letter-spacing:.6px}
@@ -2633,15 +2579,6 @@ body[data-page="percentage-calculator"] .wrap{width:min(var(--max),calc(100% - 4
 body[data-page="percentage-calculator"] :focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 
 /* header — identical to homepage */
-body[data-page="percentage-calculator"] .topbar{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center;position:relative;z-index:5;background:rgba(8,13,27,.82);backdrop-filter:blur(14px)}
-body[data-page="percentage-calculator"] .nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
-body[data-page="percentage-calculator"] .brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:850;letter-spacing:-.8px}
-body[data-page="percentage-calculator"] .brand-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--teal),#48a8e9);display:grid;place-items:center;color:#07131d;font-size:21px;box-shadow:0 6px 22px #4de4ce35}
-body[data-page="percentage-calculator"] .brand span span{color:var(--teal)}
-body[data-page="percentage-calculator"] .navlinks{display:flex;align-items:center;gap:30px;color:#c3cce0;font-size:14px}body[data-page="percentage-calculator"] .navlinks a:hover{color:var(--teal)}
-body[data-page="percentage-calculator"] .nav-cta{background:linear-gradient(100deg,var(--teal),#7ad9f5);color:#07131d;font-weight:800;border-radius:10px;padding:11px 17px;display:inline-flex;gap:8px;box-shadow:0 8px 26px #4de4ce20}
-body[data-page="percentage-calculator"] .menu-btn{display:none;background:none;border:1px solid var(--line);color:#fff;border-radius:9px;padding:8px 11px;cursor:pointer}
-
 /* page */
 body[data-page="percentage-calculator"] .narrow{width:min(760px,calc(100% - 40px));margin:auto}
 body[data-page="percentage-calculator"] .crumbs{padding:26px 0 0;font-size:14px;color:var(--muted)}body[data-page="percentage-calculator"] .crumbs a:hover{color:var(--lime)}body[data-page="percentage-calculator"] .crumbs b{font-weight:500;color:#dbe3f5}body[data-page="percentage-calculator"] .crumbs i{margin:0 8px;font-style:normal;opacity:.6}
@@ -3337,3 +3274,144 @@ body[data-page="youtube-thumbnail-downloader"] .steps li{font-size:14px}
   outline: 2px solid #fff;
   outline-offset: 2px;
 }
+
+/* ==========================================================
+   UNIFIED GLOBAL HEADER (.topbar) - Based on Word Counter Design
+   Used by ALL pages for consistent header across the site
+   ========================================================== */
+.topbar {
+  height: 78px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: rgba(8, 13, 27, 0.82);
+  backdrop-filter: blur(14px);
+}
+
+.wrap.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 850;
+  letter-spacing: -0.8px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--teal), #48a8e9);
+  display: grid;
+  place-items: center;
+  color: #07131d;
+  font-size: 21px;
+  box-shadow: 0 6px 22px #4de4ce35;
+}
+
+.brand span span {
+  color: var(--teal);
+}
+
+.navlinks {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  color: #c3cce0;
+  font-size: 14px;
+}
+
+.navlinks a:hover {
+  color: var(--teal);
+}
+
+.nav-cta {
+  background: linear-gradient(100deg, var(--teal), #7ad9f5);
+  color: #07131d;
+  font-weight: 800;
+  border-radius: 10px;
+  padding: 11px 17px;
+  display: inline-flex;
+  gap: 8px;
+  box-shadow: 0 8px 26px #4de4ce20;
+  text-decoration: none;
+}
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: 1px solid var(--line);
+  color: #fff;
+  border-radius: 9px;
+  padding: 8px 11px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+/* Mobile header */
+@media (max-width: 650px) {
+  .topbar {
+    height: 68px;
+  }
+  .menu-btn {
+    display: block;
+  }
+  .nav-cta,
+  .navlinks {
+    display: none;
+  }
+  .navlinks.open {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 17px;
+    position: absolute;
+    top: 67px;
+    left: 0;
+    right: 0;
+    background: #0c1425;
+    border-bottom: 1px solid var(--line);
+    padding: 18px 22px;
+  }
+  .navlinks.open a {
+    color: #fff;
+    font-size: 15px;
+  }
+  .nav-cta {
+    display: none;
+  }
+}
+
+/* Skip link for accessibility */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--brand);
+  color: #fff;
+  padding: 8px 16px;
+  z-index: 10000;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 0 0 8px 0;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 0;
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+

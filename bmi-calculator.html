@@ -21,153 +21,105 @@
 <meta content="https://fixertools.online/logo.png" property="og:image"/>
 <meta content="https://fixertools.online/logo.png" name="twitter:image"/>
 
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
 <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebApplication",
-        "name": "BMI Calculator",
-        "url": "https://fixertools.online/bmi-calculator",
-        "applicationCategory": "HealthApplication",
-        "operatingSystem": "Any",
-        "description": "Calculate your body mass index from your height and weight in metric or imperial units.",
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What is BMI?",
-            "acceptedAnswer": { "@type": "Answer", "text": "BMI (body mass index) is a number that compares your weight to your height. It is a quick screening measure, not a diagnosis." }
-          },
-          {
-            "@type": "Question",
-            "name": "How is BMI calculated?",
-            "acceptedAnswer": { "@type": "Answer", "text": "BMI equals your weight in kilograms divided by your height in metres squared. With pounds and inches, the calculator converts them to kilograms and metres first." }
-          },
-          {
-            "@type": "Question",
-            "name": "What is a healthy BMI for adults?",
-            "acceptedAnswer": { "@type": "Answer", "text": "For adults, a BMI from 18.5 to 24.9 is usually considered the healthy range. Below 18.5 is underweight, 25 to 29.9 is overweight and 30 or more is obese." }
-          },
-          {
-            "@type": "Question",
-            "name": "Is BMI accurate for everyone?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. BMI does not measure body fat or muscle, so it can be misleading for athletes, older adults and pregnant women. It is also not meant for children and teenagers, who use growth charts instead." }
-          },
-          {
-            "@type": "Question",
-            "name": "Are my numbers saved or uploaded?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. Your height and weight stay in your browser and are not uploaded or stored." }
-          }
-        ]
-      }
-    ]
-  }
-  </script>
-
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "BMI Calculator",
+      "url": "https://fixertools.online/bmi-calculator",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Any",
+      "description": "Free BMI calculator for adults. Enter height and weight in metric or imperial units to see your BMI, category and a healthy weight range.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is BMI?",
+          "acceptedAnswer": { "@type": "Answer", "text": "BMI (Body Mass Index) is a measure of body fat based on height and weight. It helps assess whether you are underweight, normal weight, overweight, or obese." }
+        },
+        {
+          "@type": "Question",
+          "name": "How is BMI calculated?",
+          "acceptedAnswer": { "@type": "Answer", "text": "BMI = weight (kg) / height (m)². For imperial units: BMI = 703 × weight (lb) / height (in)²." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a healthy BMI for adults?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A BMI between 18.5 and 24.9 is generally considered healthy for adults." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is BMI accurate for everyone?",
+          "acceptedAnswer": { "@type": "Answer", "text": "BMI is a useful screening tool but can be misleading for athletes, older adults, and pregnant women. It is not intended for children and teenagers." }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <script src="./tools-data.js" defer></script>
 <script src="./tools.js" defer></script>
 <link href="./style.css" rel="stylesheet"/></head>
 <body data-page="bmi-calculator">
   <a href="#main-content" class="skip-link">Skip to main content</a>
-<!-- ================= HEADER ================= -->
-<header class="site-header">
-<div class="container nav">
-<a aria-label="FixerTools home" class="logo" href="/">
-<span class="logo-mark"><i class="fa-solid fa-bolt"></i></span>
-<span class="logo-name">Fixer<span>Tools</span></span>
-</a>
-<button aria-controls="navLinks" aria-expanded="false" aria-label="Open menu" class="menu-btn" id="menuBtn" type="button">
-<i class="fa-solid fa-bars"></i>
-</button>
-<nav>
-<ul class="nav-links" id="navLinks">
-<li><a href="/"><i class="fa-solid fa-house"></i> Home</a></li>
-<li><a href="/#tools"><i class="fa-solid fa-table-cells-large"></i> All tools</a></li>
-<li><a href="/about"><i class="fa-solid fa-user"></i> About</a></li>
-<li><a href="/contact"><i class="fa-solid fa-envelope"></i> Contact</a></li>
-</ul>
+<header class="topbar">
+<div class="wrap nav">
+<a aria-label="FixerTools home" class="brand" href="/"><span class="brand-mark">⌁</span><span>Fixer<span>Tools</span></span></a>
+<nav aria-label="Main navigation" class="navlinks" id="navlinks">
+<a href="/#tools">All Tools</a><a href="/#categories">Categories</a><a href="/#why-us">Why FixerTools</a><a href="/about">About</a><a href="/contact">Contact</a>
 </nav>
+<a class="nav-cta" href="/#tools">Explore Tools <span>&rarr;</span></a>
+<button aria-expanded="false" aria-label="Open navigation" class="menu-btn" id="menuBtn">☰</button>
 </div>
 </header>
-<div aria-hidden="true" class="ecg"></div>
 <main id="main-content">
 <!-- ================= HERO + CALCULATOR ================= -->
 <section class="hero">
 <div class="container hero-grid">
 <div>
 <nav aria-label="Breadcrumb" class="crumbs">
-<a href="/">Home</a><i class="fa-solid fa-chevron-right"></i>
-<a href="/#tools">Calculators</a><i class="fa-solid fa-chevron-right"></i>
-<span>BMI Calculator</span>
+<a href="/">Home</a><i>&rsaquo;</i>
+<a href="/#tools">Calculators</a><i>&rsaquo;</i>
+<b>BMI Calculator</b>
 </nav>
-<span class="badge"><span class="dot"></span> FREE BMI CALCULATOR</span>
+<span class="badge"><i></i>Free BMI calculator</span>
 <h1>BMI Calculator <span class="grad">Check your body mass index.</span></h1>
 <p class="lead">Enter your height and weight to see your BMI, the category it falls in, and a healthy weight range for your height. Works in metric and imperial units.</p>
-<div aria-hidden="true" class="pulse-wrap">
-<span class="ring"></span><span class="ring"></span>
-<span class="core"><i class="fa-solid fa-heart-pulse"></i></span>
-</div>
 </div>
 <div class="calc-card">
 <h2>Calculate your BMI</h2>
 <p>For adults aged 18 and over.</p>
-<div aria-label="Units" class="seg" role="group">
-<button aria-pressed="true" class="on" id="uMetric" type="button">Metric (cm, kg)</button>
-<button aria-pressed="false" id="uImp" type="button">Imperial (ft, lb)</button>
+<div class="seg">
+<button type="button" class="on" data-unit="metric">Metric (cm, kg)</button>
+<button type="button" data-unit="imperial">Imperial (ft, lb)</button>
 </div>
-<form id="bmiForm" novalidate="">
-<div id="metricFields">
-<div class="field">
-<label for="hCm">Height</label>
-<div class="input">
-<input id="hCm" inputmode="decimal" min="0" placeholder="e.g. 170" step="any" type="number"/>
-<span class="unit">cm</span>
+<div class="fld">
+<label class="lab" for="hCm">Height <span>cm</span></label>
+<div class="amt"><input id="hCm" min="50" max="250" placeholder="e.g. 170" type="number"/><b>cm</b></div>
 </div>
+<div class="fld">
+<label class="lab" for="wKg">Weight <span>kg</span></label>
+<div class="amt"><input id="wKg" min="10" max="300" placeholder="e.g. 65" type="number"/><b>kg</b></div>
 </div>
-<div class="field">
-<label for="wKg">Weight</label>
-<div class="input">
-<input id="wKg" inputmode="decimal" min="0" placeholder="e.g. 65" step="any" type="number"/>
-<span class="unit">kg</span>
+<div class="fld">
+<label class="lab" for="hFt">Height <span>ft</span></label>
+<div class="amt"><input id="hFt" min="2" max="8" placeholder="e.g. 5" type="number"/><b>ft</b></div>
 </div>
+<div class="fld">
+<label class="lab" for="hIn">Height <span>in</span></label>
+<div class="amt"><input id="hIn" min="0" max="11" placeholder="e.g. 7" type="number"/><b>in</b></div>
 </div>
+<div class="fld">
+<label class="lab" for="wLb">Weight <span>lb</span></label>
+<div class="amt"><input id="wLb" min="20" max="600" placeholder="e.g. 150" type="number"/><b>lb</b></div>
 </div>
-<div hidden="" id="impFields">
-<div class="field">
-<label for="hFt">Height</label>
-<div class="row2">
-<div class="input">
-<input id="hFt" inputmode="numeric" min="0" placeholder="e.g. 5" step="1" type="number"/>
-<span class="unit">ft</span>
-</div>
-<div class="input">
-<input id="hIn" inputmode="decimal" min="0" placeholder="e.g. 7" step="any" type="number"/>
-<span class="unit">in</span>
-</div>
-</div>
-</div>
-<div class="field">
-<label for="wLb">Weight</label>
-<div class="input">
-<input id="wLb" inputmode="decimal" min="0" placeholder="e.g. 150" step="any" type="number"/>
-<span class="unit">lb</span>
-</div>
-</div>
-</div>
-<p class="error" id="err" role="alert"></p>
-<div class="btns">
-<button class="btn btn-primary" type="submit"><i class="fa-solid fa-heart-pulse"></i> Calculate BMI</button>
-<button class="btn btn-ghost" type="reset">Reset</button>
-</div>
-</form>
+<button class="btn main" type="submit">Calculate BMI</button>
+<button class="btn ghost" type="reset">Reset</button>
 </div>
 </div>
 </section>
@@ -175,36 +127,32 @@
 <section aria-live="polite" class="results" hidden="" id="results">
 <div class="container">
 <div class="gauge-card">
+<div class="gauge-head">
 <h2>Your BMI</h2>
-<svg aria-label="BMI gauge" class="gauge" role="img" viewbox="0 0 200 124">
-<g id="segs"></g>
-<text text-anchor="middle" x="22" y="118">10</text>
-<text text-anchor="middle" x="100" y="46">25</text>
-<text text-anchor="middle" x="178" y="118">40+</text>
-<g id="needle">
-<line stroke="#ffffff" stroke-linecap="round" stroke-width="3" x1="100" x2="28" y1="100" y2="100"></line>
-<circle cx="100" cy="100" fill="#ffffff" r="7"></circle>
-</g>
-</svg>
-<div class="bmi-val" id="bmiVal">0.0</div>
-<span class="pill" id="bmiCat">-</span>
 <p class="bmi-msg" id="bmiMsg"></p>
 </div>
-<div class="legend" id="legend">
-<div class="lg inline-style-1" data-cat="under"><i></i><strong>Underweight</strong><span>Below 18.5</span></div>
-<div class="lg inline-style-2" data-cat="normal"><i></i><strong>Normal</strong><span>18.5 to 24.9</span></div>
-<div class="lg inline-style-3" data-cat="over"><i></i><strong>Overweight</strong><span>25 to 29.9</span></div>
-<div class="lg inline-style-4" data-cat="obese"><i></i><strong>Obese</strong><span>30 and above</span></div>
+<div class="gauge">
+<svg viewBox="0 0 200 100" aria-hidden="true"><path fill="none" stroke="#e2e8f0" stroke-width="18" d="M20,80 A80,80 0 0,1 180,80"/><path id="needle" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round" d="M100,80 L100,10"/><text x="20" y="96" font-size="11" fill="#64748b">18.5</text><text x="100" y="96" font-size="11" fill="#64748b" text-anchor="middle">25</text><text x="180" y="96" font-size="11" fill="#64748b" text-anchor="end">30</text></svg>
+<div class="pulse-wrap"><div class="core" id="bmiCore"></div><div class="ring" id="bmiRing"></div></div>
+</div>
+<div class="legend">
+<div class="lg" data-cat="under"><span></span><span>Underweight &lt;18.5</span></div>
+<div class="lg active" data-cat="normal"><span></span><span>Normal 18.5&ndash;24.9</span></div>
+<div class="lg" data-cat="over"><span></span><span>Overweight 25&ndash;29.9</span></div>
+<div class="lg" data-cat="obese"><span></span><span>Obese &ge;30</span></div>
+</div>
 </div>
 <div class="stats">
-<div class="stat"><span>Healthy weight for your height</span><strong id="rRange">-</strong></div>
-<div class="stat"><span>Your height</span><strong id="rHeight">-</strong></div>
-<div class="stat"><span>Your weight</span><strong id="rWeight">-</strong></div>
+<div class="stat"><span>Your BMI</span><b id="bmiVal">0</b></div>
+<div class="stat"><span>Category</span><b id="bmiCat">-</b></div>
 </div>
-<div class="disclaimer">
-<i class="fa-solid fa-circle-info"></i>
-<p>BMI is a general screening tool, not a medical diagnosis. It does not measure body fat or muscle. For advice about your health, please talk to a doctor. See our <a href="/disclaimer">disclaimer</a>.</p>
+<div class="ranges">
+<h3>Healthy weight for your height</h3>
+<p id="rRange"></p>
+<p id="rHeight"></p>
+<p id="rWeight"></p>
 </div>
+<div class="disclaimer"><i class="fa-solid fa-circle-info"></i> BMI is a screening tool, not a diagnostic. Consult a healthcare professional for personalized advice.</div>
 </div>
 </section>
 <!-- ================= INFO ================= -->
@@ -212,8 +160,8 @@
 <div class="container">
 <h2>How BMI is calculated</h2>
 <div class="prose">
-<p>BMI equals your <strong>weight in kilograms</strong> divided by your <strong>height in metres, squared</strong>. If you use feet, inches and pounds, the calculator converts them first, so you get the same result either way.</p>
-<p>For adults, a BMI from <strong>18.5 to 24.9</strong> is usually considered the healthy range. The healthy weight shown for your height is the weight that gives a BMI between those two numbers.</p>
+<p>BMI equals your weight in kilograms divided by your height in metres, squared. If you use feet, inches and pounds, the calculator converts them first, so you get the same result either way.</p>
+<p>For adults, a BMI from 18.5 to 24.9 is usually considered the healthy range. The healthy weight shown for your height is the weight that gives a BMI between those two numbers.</p>
 <p>BMI works best as a quick starting point. It can be misleading for athletes, older adults and pregnant women, and it is not meant for children and teenagers, who use growth charts instead.</p>
 </div>
 </div>
@@ -224,23 +172,19 @@
 <div class="faq">
 <details>
 <summary>What is BMI? <i class="fa-solid fa-chevron-down"></i></summary>
-<p>BMI (body mass index) is a number that compares your weight to your height. It is a quick screening measure, not a diagnosis.</p>
+<p>BMI (Body Mass Index) is a measure of body fat based on height and weight. It helps assess whether you are underweight, normal weight, overweight, or obese.</p>
 </details>
 <details>
 <summary>How is BMI calculated? <i class="fa-solid fa-chevron-down"></i></summary>
-<p>BMI equals your weight in kilograms divided by your height in metres squared. With pounds and inches, the calculator converts them to kilograms and metres first.</p>
+<p>Metric: BMI = weight (kg) / height (m)². Imperial: BMI = 703 × weight (lb) / height (in)².</p>
 </details>
 <details>
 <summary>What is a healthy BMI for adults? <i class="fa-solid fa-chevron-down"></i></summary>
-<p>For adults, a BMI from 18.5 to 24.9 is usually considered the healthy range. Below 18.5 is underweight, 25 to 29.9 is overweight and 30 or more is obese.</p>
+<p>A BMI between 18.5 and 24.9 is generally considered healthy for adults.</p>
 </details>
 <details>
 <summary>Is BMI accurate for everyone? <i class="fa-solid fa-chevron-down"></i></summary>
-<p>No. BMI does not measure body fat or muscle, so it can be misleading for athletes, older adults and pregnant women. It is also not meant for children and teenagers, who use growth charts instead.</p>
-</details>
-<details>
-<summary>Are my numbers saved or uploaded? <i class="fa-solid fa-chevron-down"></i></summary>
-<p>No. Your height and weight stay in your browser and are not uploaded or stored.</p>
+<p>BMI is a useful screening tool but can be misleading for athletes, older adults, and pregnant women. It is not intended for children and teenagers.</p>
 </details>
 </div>
 </div>
@@ -287,178 +231,113 @@
 </section>
 </main>
 <!-- ================= FOOTER ================= -->
-<footer class="site-footer">
-<div class="container foot">
-<a aria-label="FixerTools home" class="logo" href="/">
-<span class="logo-mark"><i class="fa-solid fa-bolt"></i></span>
-<span class="logo-name">Fixer<span>Tools</span></span>
-</a>
-<nav aria-label="Footer" class="foot-links">
-<a href="/about">About</a>
-<a href="/privacy-policy">Privacy Policy</a>
-<a href="/terms-and-conditions">Terms of Service</a>
-<a href="/disclaimer">Disclaimer</a>
-<a href="/cookie-policy">Cookies</a>
-<a href="/contact">Contact</a>
-</nav>
-<p class="copy">&copy; <span id="year">2026</span> FixerTools. All rights reserved.</p>
+<footer>
+<div class="wrap">
+<div class="foot-top">
+<div class="foot-about"><a class="brand" href="/"><span class="brand-mark">⌁</span><span>Fixer<span>Tools</span></span></a><p>Every little tool, one fast place. Free online tools designed to make everyday digital tasks simpler.</p></div>
+<nav aria-label="Footer links" class="foot-links"><a href="/about">About</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms-and-conditions">Terms</a><a href="/disclaimer">Disclaimer</a><a href="/cookie-policy">Cookie Policy</a><a href="/contact">Contact</a></nav>
+</div>
+<div class="copyright"><span>&copy; <span id="year"></span> FixerTools. All rights reserved.</span><span>Free tools. Simple solutions.</span></div>
 </div>
 </footer>
+<div class="overlay" id="overlay"></div>
+<aside aria-hidden="true" aria-label="Sidebar menu" class="sidebar" id="sidebar">
+<div class="side-head"><a class="brand" href="/"><span class="brand-mark">⌁</span><span>Fixer<span>Tools</span></span></a><button aria-label="Close menu" class="menu-btn" id="sideClose">✕</button></div>
+<div class="side-body">
+<div class="side-label">Menu</div>
+<nav class="side-links"><a href="/#tools">All Tools</a><a href="/#categories">Categories</a><a href="/#why-us">Why FixerTools</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
+<div class="side-label">Legal</div>
+<nav class="side-links"><a href="/privacy-policy">Privacy Policy</a><a href="/terms-and-conditions">Terms &amp; Conditions</a><a href="/disclaimer">Disclaimer</a><a href="/cookie-policy">Cookie Policy</a></nav>
+</div>
+</aside>
 <script>
-    (function () {
-      var $ = function (id) { return document.getElementById(id); };
-
-      // Mobile menu
-      var btn = $('menuBtn');
-      var nav = $('navLinks');
-      function setMenu(open) {
-        nav.classList.toggle('open', open);
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        btn.querySelector('i').className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
-      }
-      btn.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
-      nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
-
-      // Gauge segments (BMI 10 to 40 mapped onto a half circle)
-      var NS = 'http://www.w3.org/2000/svg';
-      var CX = 100, CY = 100, R = 78;
-      function pt(t) {
-        var th = Math.PI * (1 - t);
-        return [CX + R * Math.cos(th), CY - R * Math.sin(th)];
-      }
-      function arc(t1, t2) {
-        var a = pt(t1), b = pt(t2);
-        return 'M' + a[0].toFixed(2) + ' ' + a[1].toFixed(2) +
-               ' A' + R + ' ' + R + ' 0 0 1 ' + b[0].toFixed(2) + ' ' + b[1].toFixed(2);
-      }
-      function tOf(bmi) { return (Math.max(10, Math.min(40, bmi)) - 10) / 30; }
-      var segs = [
-        [0, tOf(18.5), '#38bdf8'],
-        [tOf(18.5), tOf(25), '#22e6a8'],
-        [tOf(25), tOf(30), '#ffc83d'],
-        [tOf(30), 1, '#ff7a59']
-      ];
-      var g = $('segs');
-      segs.forEach(function (s) {
-        var p = document.createElementNS(NS, 'path');
-        p.setAttribute('d', arc(s[0] + 0.004, s[1] - 0.004));
-        p.setAttribute('fill', 'none');
-        p.setAttribute('stroke', s[2]);
-        p.setAttribute('stroke-width', '16');
-        g.appendChild(p);
-      });
-
-      // Units
-      var unit = 'metric';
-      var uMetric = $('uMetric'), uImp = $('uImp');
-      var metricFields = $('metricFields'), impFields = $('impFields');
-      var err = $('err'), results = $('results');
-
-      function setUnit(u) {
-        unit = u;
-        uMetric.classList.toggle('on', u === 'metric');
-        uImp.classList.toggle('on', u === 'imperial');
-        uMetric.setAttribute('aria-pressed', u === 'metric' ? 'true' : 'false');
-        uImp.setAttribute('aria-pressed', u === 'imperial' ? 'true' : 'false');
-        metricFields.hidden = (u !== 'metric');
-        impFields.hidden = (u !== 'imperial');
-        err.textContent = '';
-        results.hidden = true;
-      }
-      uMetric.addEventListener('click', function () { setUnit('metric'); });
-      uImp.addEventListener('click', function () { setUnit('imperial'); });
-
-      $('bmiForm').addEventListener('reset', function () {
-        err.textContent = '';
-        results.hidden = true;
-      });
-
-      function val(id) {
-        var v = $(id).value;
-        return v === '' ? NaN : Number(v);
-      }
-      function r1(n) { return (Math.round(n * 10) / 10).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }
-      function clean(n) { return String(Math.round(n * 100) / 100); }
-
-      var CATS = {
-        under:  { name: 'Underweight', color: '#38bdf8', msg: 'Your BMI is below the usual healthy range for adults. A doctor or dietitian can help you understand what is right for you.' },
-        normal: { name: 'Normal',      color: '#22e6a8', msg: 'Your BMI is in the usual healthy range for adults.' },
-        over:   { name: 'Overweight',  color: '#ffc83d', msg: 'Your BMI is above the usual healthy range. BMI does not show muscle or body fat, so a doctor can give you the full picture.' },
-        obese:  { name: 'Obese',       color: '#ff7a59', msg: 'Your BMI is well above the usual healthy range. A doctor can help you understand your health and your options.' }
-      };
-
-      $('bmiForm').addEventListener('submit', function (e) {
-        e.preventDefault();
-        err.textContent = '';
-
-        var meters, kg, heightText, weightText;
-
-        if (unit === 'metric') {
-          var cm = val('hCm');
-          var w = val('wKg');
-          if (!(cm >= 50 && cm <= 272)) { err.textContent = 'Please enter a height between 50 and 272 cm.'; $('hCm').focus(); return; }
-          if (!(w >= 10 && w <= 500)) { err.textContent = 'Please enter a weight between 10 and 500 kg.'; $('wKg').focus(); return; }
-          meters = cm / 100;
-          kg = w;
-          heightText = clean(cm) + ' cm';
-          weightText = clean(w) + ' kg';
-        } else {
-          var ft = $('hFt').value === '' ? 0 : Number($('hFt').value);
-          var inch = $('hIn').value === '' ? 0 : Number($('hIn').value);
-          var lb = val('wLb');
-          var totalIn = ft * 12 + inch;
-          if (!(ft >= 0) || !(inch >= 0) || !(totalIn >= 20 && totalIn <= 107)) {
-            err.textContent = 'Please enter a valid height, between 1 ft 8 in and 8 ft 11 in.';
-            $('hFt').focus();
-            return;
-          }
-          if (!(lb >= 22 && lb <= 1100)) { err.textContent = 'Please enter a weight between 22 and 1100 lb.'; $('wLb').focus(); return; }
-          meters = totalIn * 0.0254;
-          kg = lb * 0.45359237;
-          heightText = clean(ft) + ' ft ' + clean(inch) + ' in';
-          weightText = clean(lb) + ' lb';
-        }
-
-        var bmi = kg / (meters * meters);
-        var shown = Math.round(bmi * 10) / 10;
-        var key = shown < 18.5 ? 'under' : (shown < 25 ? 'normal' : (shown < 30 ? 'over' : 'obese'));
-        var cat = CATS[key];
-
-        $('bmiVal').textContent = shown.toFixed(1);
-        var pill = $('bmiCat');
-        pill.textContent = cat.name;
-        pill.style.color = cat.color;
-        pill.style.background = 'rgba(255,255,255,0.06)';
-        $('bmiMsg').textContent = cat.msg;
-
-        document.querySelectorAll('#legend .lg').forEach(function (el) {
-          el.classList.toggle('active', el.getAttribute('data-cat') === key);
-        });
-
-        // Healthy weight range for this height (BMI 18.5 to 24.9)
-        var lowKg = 18.5 * meters * meters;
-        var highKg = 24.9 * meters * meters;
-        if (unit === 'metric') {
-          $('rRange').textContent = r1(lowKg) + ' to ' + r1(highKg) + ' kg';
-        } else {
-          $('rRange').textContent = r1(lowKg * 2.2046226218) + ' to ' + r1(highKg * 2.2046226218) + ' lb';
-        }
-        $('rHeight').textContent = heightText;
-        $('rWeight').textContent = weightText;
-
-        // Show results, then sweep the needle
-        var needle = $('needle');
-        needle.style.transform = 'rotate(0deg)';
-        results.hidden = false;
-        void needle.getBoundingClientRect();
-        needle.style.transform = 'rotate(' + (tOf(bmi) * 180).toFixed(1) + 'deg)';
-
-        var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        results.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' });
-      });
-
-      $('year').textContent = new Date().getFullYear();
-    })();
-  </script>
+(function(){
+  var $ = function(i){return document.getElementById(i)};
+  var hCm=$('hCm'),wKg=$('wKg'),hFt=$('hFt'),hIn=$('hIn'),wLb=$('wLb');
+  var segBtns=document.querySelectorAll('.seg button');
+  var unit='metric';
+  function showUnit(u){
+    unit=u;
+    var isMetric=u==='metric';
+    hCm.style.display=isMetric?'block':'none';
+    wKg.style.display=isMetric?'block':'none';
+    hFt.style.display=isMetric?'none':'block';
+    hIn.style.display=isMetric?'none':'block';
+    wLb.style.display=isMetric?'none':'block';
+    segBtns.forEach(function(b){b.classList.toggle('on',b.dataset.unit===u)});
+  }
+  segBtns.forEach(function(b){b.addEventListener('click',function(){showUnit(b.dataset.unit)})});
+  function fmt(x){return x.toFixed(1)};
+  var CATS={
+    under:{name:'Underweight',color:'#f43f5e',msg:'You are underweight. Consider a balanced diet to gain healthy weight.'},
+    normal:{name:'Normal',color:'#22c55e',msg:'Your weight is in the healthy range. Keep it up!'},
+    over:{name:'Overweight',color:'#f59e0b',msg:'You are overweight. Consider a balanced diet and regular exercise.'},
+    obese:{name:'Obese',color:'#ef4444',msg:'You are in the obese range. Please consult a healthcare professional.'}
+  };
+  var WEEKDAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function bmiMetric(kg,cm){var m=cm/100;return kg/(m*m)};
+  function bmiImperial(lb,in){return 703*lb/(in*in)};
+  function bmiCat(bmi){return bmi<18.5?'under':bmi<25?'normal':bmi<30?'over':'obese'};
+  function fmt(x){return x.toFixed(1)};
+  function r1(x){return Math.round(x*10)/10};
+  function num(n){return n.toLocaleString()};
+  $('calcForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var bmi;
+    if(unit==='metric'){
+      var cm=+hCm.value, kg=+wKg.value;
+      if(!cm||!kg)return;
+      bmi=bmiMetric(kg,cm);
+    }else{
+      var ft=+hFt.value, in_=+hIn.value, lb=+wLb.value;
+      if(!ft||!in_||!lb)return;
+      var totalIn=ft*12+in_;
+      bmi=bmiImperial(lb,totalIn);
+    }
+    var cat=bmiCat(bmi);
+    var C=CATS[cat];
+    $('bmiVal').textContent=fmt(bmi);
+    var pill=$('bmiCat');
+    pill.textContent=C.name;
+    pill.style.color=C.color;
+    pill.style.background='rgba(255,255,255,0.06)';
+    $('bmiMsg').textContent=C.msg;
+    document.querySelectorAll('#legend .lg').forEach(function(el){
+      el.classList.toggle('active',el.getAttribute('data-cat')===cat);
+    });
+    var needle=$('needle');
+    var tOf=function(b){return Math.min(180,Math.max(0,(b-10)*180/30))};
+    needle.style.transform='rotate(0deg)';
+    results.hidden=false;
+    void needle.getBoundingClientRect();
+    needle.style.transform='rotate('+tOf(bmi)+'deg)';
+    var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    results.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});
+    var hM=isMetric?+hCm.value:(+hFt.value*12+ +hIn.value)*2.54;
+    var lowKg=18.5*(hM/100)*(hM/100);
+    var highKg=24.9*(hM/100)*(hM/100);
+    if(isMetric){
+      $('rRange').textContent=r1(lowKg)+' to '+r1(highKg)+' kg';
+    }else{
+      $('rRange').textContent=r1(lowKg*2.20462)+' to '+r1(highKg*2.20462)+' lb';
+    }
+    $('rHeight').textContent=isMetric?hCm.value+' cm':hFt.value+"' "+hIn.value+'"';
+    $('rWeight').textContent=isMetric?wKg.value+' kg':wLb.value+' lb';
+    var results=$('results');
+    results.hidden=false;
+    var needle=$('needle');
+    needle.style.transform='rotate(0deg)';
+    void needle.getBoundingClientRect();
+    needle.style.transform='rotate('+tOf(bmi)+'deg)';
+  });
+  $('reset').addEventListener('click',function(){
+    showUnit('metric');
+    hCm.value='';wKg.value='';hFt.value='';hIn.value='';wLb.value='';
+    results.hidden=true;
+    hCm.focus();
+  });
+  $('year').textContent=new Date().getFullYear();
+})();
+</script>
 </body>
 </html>
