@@ -78,23 +78,37 @@
 <body data-page="bmi-calculator">
   <a href="#main-content" class="skip-link">Skip to main content</a>
 <!-- ================= HEADER ================= -->
-<header class="topbar">
-<div class="wrap nav">
-<a aria-label="FixerTools home" class="brand" href="/"><span class="brand-mark">⌁</span><span>Fixer<span>Tools</span></span></a>
-<nav aria-label="Main navigation" class="navlinks" id="navlinks">
-<a href="/#tools">All Tools</a><a href="/#categories">Categories</a><a href="/#why-us">Why FixerTools</a><a href="/about">About</a><a href="/contact">Contact</a>
+<header class="site-header">
+<div class="container nav">
+<a aria-label="FixerTools home" class="logo" href="/">
+<span class="logo-mark"><i class="fa-solid fa-bolt"></i></span>
+<span class="logo-name">Fixer<span>Tools</span></span>
+</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="Open menu" class="menu-btn" id="menuBtn" type="button">
+<i class="fa-solid fa-bars"></i>
+</button>
+<nav>
+<ul class="nav-links" id="navLinks">
+<li><a href="/"><i class="fa-solid fa-house"></i> Home</a></li>
+<li><a href="/#tools"><i class="fa-solid fa-table-cells-large"></i> All tools</a></li>
+<li><a href="/about"><i class="fa-solid fa-user"></i> About</a></li>
+<li><a href="/contact"><i class="fa-solid fa-envelope"></i> Contact</a></li>
+</ul>
 </nav>
-<a class="nav-cta" href="/#tools">Explore Tools <span>&rarr;</span></a>
-<button aria-expanded="false" aria-label="Open navigation" class="menu-btn" id="menuBtn">☰</button>
 </div>
 </header>
-<main class="narrow" id="main-content">
+<div aria-hidden="true" class="ecg"></div>
+<main id="main-content">
 <!-- ================= HERO + CALCULATOR ================= -->
 <section class="hero">
 <div class="container hero-grid">
 <div>
-<div class="crumbs"><a href="/">Home</a><i>&rsaquo;</i><a href="/#tools">Calculators</a><i>&rsaquo;</i><b>BMI Calculator</b></div>
-<span class="badge"><i></i>Free BMI calculator</span>
+<nav aria-label="Breadcrumb" class="crumbs">
+<a href="/">Home</a><i class="fa-solid fa-chevron-right"></i>
+<a href="/#tools">Calculators</a><i class="fa-solid fa-chevron-right"></i>
+<span>BMI Calculator</span>
+</nav>
+<span class="badge"><span class="dot"></span> FREE BMI CALCULATOR</span>
 <h1>BMI Calculator <span class="grad">Check your body mass index.</span></h1>
 <p class="lead">Enter your height and weight to see your BMI, the category it falls in, and a healthy weight range for your height. Works in metric and imperial units.</p>
 <div aria-hidden="true" class="pulse-wrap">
@@ -273,13 +287,21 @@
 </section>
 </main>
 <!-- ================= FOOTER ================= -->
-<footer>
-<div class="wrap">
-<div class="foot-top">
-<div class="foot-about"><a class="brand" href="/"><span class="brand-mark">⌁</span><span>Fixer<span>Tools</span></span></a><p>Every little tool, one fast place. Free online tools designed to make everyday digital tasks simpler.</p></div>
-<nav aria-label="Footer links" class="foot-links"><a href="/about">About</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms-and-conditions">Terms</a><a href="/disclaimer">Disclaimer</a><a href="/cookie-policy">Cookie Policy</a><a href="/contact">Contact</a></nav>
-</div>
-<div class="copyright"><span>&copy; <span id="year"></span> FixerTools. All rights reserved.</span><span>Free tools. Simple solutions.</span></div>
+<footer class="site-footer">
+<div class="container foot">
+<a aria-label="FixerTools home" class="logo" href="/">
+<span class="logo-mark"><i class="fa-solid fa-bolt"></i></span>
+<span class="logo-name">Fixer<span>Tools</span></span>
+</a>
+<nav aria-label="Footer" class="foot-links">
+<a href="/about">About</a>
+<a href="/privacy-policy">Privacy Policy</a>
+<a href="/terms-and-conditions">Terms of Service</a>
+<a href="/disclaimer">Disclaimer</a>
+<a href="/cookie-policy">Cookies</a>
+<a href="/contact">Contact</a>
+</nav>
+<p class="copy">&copy; <span id="year">2026</span> FixerTools. All rights reserved.</p>
 </div>
 </footer>
 <script>
@@ -288,9 +310,14 @@
 
       // Mobile menu
       var btn = $('menuBtn');
-      var nav = $('navlinks');
-      btn.addEventListener('click', function () { var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', String(o)); });
-      nav.addEventListener('click', function (e) { if (e.target.closest('a')) nav.classList.remove('open'); });
+      var nav = $('navLinks');
+      function setMenu(open) {
+        nav.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.querySelector('i').className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+      }
+      btn.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+      nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
 
       // Gauge segments (BMI 10 to 40 mapped onto a half circle)
       var NS = 'http://www.w3.org/2000/svg';
