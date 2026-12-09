@@ -3337,3 +3337,132 @@ body[data-page="youtube-thumbnail-downloader"] .steps li{font-size:14px}
   outline: 2px solid #fff;
   outline-offset: 2px;
 }
+
+/* ==========================================================
+   GLOBAL RESPONSIVE & UI/UX IMPROVEMENTS
+   Applied site-wide. Preserves existing theme and branding.
+   ========================================================== */
+
+/* ---- Smooth, consistent transitions ---- */
+*, *::before, *::after { transition-timing-function: cubic-bezier(.2,.8,.2,1); }
+a, button, input, select, textarea, details, summary, .tool-card, .chip, .filter, .panel, .card {
+  transition: transform .18s, background .18s, color .18s, border-color .18s, box-shadow .18s, opacity .18s;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---- Focus visibility (accessibility) ---- */
+:focus-visible { outline: 2.5px solid var(--brand, #087f8c); outline-offset: 2px; border-radius: 4px; }
+:focus:not(:focus-visible) { outline: none; }
+
+/* ---- Mobile touch targets (min 44px) ---- */
+button, a, .chip, .filter, input, select, textarea, summary, [role="button"] {
+  min-height: 44px;
+}
+@media (min-width: 769px) {
+  button, a, .chip, .filter { min-height: auto; }
+}
+
+/* ---- Responsive images & media ---- */
+img, svg, video, canvas, iframe { max-width: 100%; height: auto; display: block; }
+img { border-radius: 8px; }
+
+/* ---- Consistent container padding on small screens ---- */
+@media (max-width: 480px) {
+  .wrap { width: min(100% - 20px, 1160px); }
+  section.blk { padding: 32px 0; }
+  .panel, .card { padding: 16px; border-radius: 14px; }
+  .hero { padding: 28px 18px; border-radius: 18px; }
+  .hero h1 { font-size: 2rem; letter-spacing: -1.2px; }
+  h2.t, .section-head h2 { font-size: 1.2rem; }
+  .tool-card { min-height: auto; padding: 16px; }
+  .tool-card h3 { font-size: .95rem; }
+  .tool-card p { font-size: .82rem; }
+}
+
+/* ---- Modern card hover lift ---- */
+.tool-card, .card, .panel, .sum, .stat {
+  will-change: transform;
+}
+.tool-card:hover, .card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(16,36,59,.1);
+}
+
+/* ---- Smooth fade-in for page content ---- */
+main, .wrap { animation: ftFadeIn .4s ease-out; }
+@keyframes ftFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  main, .wrap { animation: none; }
+}
+
+/* ---- Improved button styling ---- */
+button, .primary, .secondary, .nav-cta {
+  cursor: pointer;
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+button:active, .primary:active, .secondary:active {
+  transform: scale(.97);
+}
+
+/* ---- Better form input consistency ---- */
+input, select, textarea {
+  font-family: inherit;
+  font-size: 1rem;
+  -webkit-appearance: none;
+  appearance: none;
+}
+input[type="text"], input[type="number"], input[type="email"], input[type="tel"], input[type="date"], input[type="search"], select, textarea {
+  min-height: 44px;
+  padding: 12px 14px;
+  border: 1.5px solid #dce5ed;
+  border-radius: 12px;
+  background: #f9fbfd;
+  color: var(--ink, #14263d);
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+input[type="text"]:focus, input[type="number"]:focus, input[type="email"]:focus, input[type="tel"]:focus, input[type="date"]:focus, input[type="search"]:focus, select:focus, textarea:focus {
+  border-color: #45aaa0;
+  box-shadow: 0 0 0 3px rgba(54,169,154,.15);
+}
+
+/* ---- Consistent spacing utilities ---- */
+@media (max-width: 640px) {
+  .two, .contact-grid, .legal-wrap, .tool-ui, .form-grid, .grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+  .hero-actions { flex-direction: column; gap: 10px; }
+  .hero-actions a { width: 100%; text-align: center; }
+  .filters { flex-wrap: wrap; }
+  .chip { font-size: .82rem; padding: 6px 12px; }
+}
+
+/* ---- Print-friendly ---- */
+@media print {
+  header, footer, .sidebar, .overlay, .menu-btn, .skip-link, .nav-cta { display: none !important; }
+  main { padding: 0; }
+  body { background: #fff; color: #000; }
+}
+
+/* ---- Dark mode foundation ---- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-soft: #334155;
+    --ink: #e2e8f0;
+    --muted: #94a3b8;
+    --line: #334155;
+    --navy: #f1f5f9;
+    --shadow: 0 16px 44px rgba(0,0,0,.3);
+  }
+}
+
