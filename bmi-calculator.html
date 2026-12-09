@@ -276,7 +276,7 @@
   };
   var WEEKDAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   function bmiMetric(kg,cm){var m=cm/100;return kg/(m*m)};
-  function bmiImperial(lb,in){return 703*lb/(in*in)};
+  function bmiImperial(lb,in_){return 703*lb/(in_*in_)};
   function bmiCat(bmi){return bmi<18.5?'under':bmi<25?'normal':bmi<30?'over':'obese'};
   function fmt(x){return x.toFixed(1)};
   function r1(x){return Math.round(x*10)/10};
@@ -291,7 +291,7 @@
     }else{
       var ft=+hFt.value, in_=+hIn.value, lb=+wLb.value;
       if(!ft||!in_||!lb)return;
-      var totalIn=ft*12+in_;
+      var totalIn=ft*12+ in_;
       bmi=bmiImperial(lb,totalIn);
     }
     var cat=bmiCat(bmi);
