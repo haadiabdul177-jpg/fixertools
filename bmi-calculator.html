@@ -308,6 +308,7 @@
       el.classList.toggle('active',el.getAttribute('data-cat')===cat);
     });
     var needle=$('needle');
+    var results=$('results');
     var tOf=function(b){return Math.min(180,Math.max(0,(b-10)*180/30))};
     needle.style.transform='rotate(0deg)';
     results.hidden=false;
@@ -328,6 +329,7 @@
     var results=$('results');
     results.hidden=false;
     var needle=$('needle');
+    var results=$('results');
     needle.style.transform='rotate(0deg)';
     void needle.getBoundingClientRect();
     needle.style.transform='rotate('+tOf(bmi)+'deg)';
