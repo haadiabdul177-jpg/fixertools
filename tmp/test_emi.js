@@ -6,7 +6,7 @@ function calc(){
   var P=D.amount,r=D.rate/100/12,n=D.term*12;
   var emi=P*r*(Math.pow(1+r,n))/(Math.pow(1+r,n)-1);
   var total=emi*n,intr=total-P;
-  return {P,R:d.R,n:d.n,emi:d.emi,total:d.total,intr:d.intr};
+  return {P:P, R:D.rate, n:n, emi:emi, total:total, intr:intr};
 }
 // Test
 var result = calc();

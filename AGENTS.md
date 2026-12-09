@@ -41,11 +41,10 @@ The "garbage" warnings are cosmetic noise — ignore them.
 ## Local preview
 Open `index.html` directly, or use the preview tool. No dev server required.
 
-## Tool inventory (15 tools, 6 categories)
+## Tool inventory (14 tools, 6 categories)
 Calculators: age, percentage, bmi, loan-emi, gst · Text: word-counter, case-converter ·
 Developer: password-generator, qr-code-generator, json-formatter · Converters: volume-converter ·
-Image: image-compressor, youtube-thumbnail-downloader, image-to-text · Other: pdf-compressor.
-`image-to-text` uses Tesseract.js from a CDN (loaded on demand, not on initial page load).
+Image: image-compressor, youtube-thumbnail-downloader · Other: pdf-compressor.
 
 ## Next steps
 1. Push to GitHub with real credentials, let Cloudflare Pages deploy.

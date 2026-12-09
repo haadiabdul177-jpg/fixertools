@@ -3317,3 +3317,23 @@ body[data-page="youtube-thumbnail-downloader"] .steps{grid-template-columns:repe
 body[data-page="youtube-thumbnail-downloader"] .steps li{font-size:14px}
 @media(max-width:1000px){body[data-page="youtube-thumbnail-downloader"] .steps{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){body[data-page="youtube-thumbnail-downloader"] .steps{grid-template-columns:1fr}body[data-page="youtube-thumbnail-downloader"] .ytd-form .primary,body[data-page="youtube-thumbnail-downloader"] .ytd-form .secondary{flex:1 1 100%}body[data-page="youtube-thumbnail-downloader"] .ytd-grid{grid-template-columns:1fr}}
+
+/* ---------- Skip to content (accessibility) ---------- */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--brand, #0f6f8a);
+  color: #fff;
+  padding: 8px 16px;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 0 0 10px 0;
+  z-index: 10000;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 0;
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
