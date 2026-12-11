@@ -128,6 +128,28 @@ window.FIXERTOOLS = {
       status: "active"
     },
 
+    {
+      id: "loan-emi-calculator",
+      name: "Loan EMI Calculator",
+      url: "/loan-emi-calculator",
+      category: "Calculators",
+      description: "Estimate monthly loan payments, total interest and repayment cost.",
+      keywords: ["loan", "emi", "monthly payment", "interest", "principal", "repayment", "finance"],
+      icon: "💳",
+      relatedTools: ["percentage-calculator", "gst-calculator", "discount-calculator", "age-calculator"],
+      status: "active"
+    },
+    {
+      id: "gst-calculator",
+      name: "GST Calculator",
+      url: "/gst-calculator",
+      category: "Calculators",
+      description: "Calculate GST amounts and prices with or without tax.",
+      keywords: ["gst", "tax", "sales tax", "inclusive", "exclusive", "add gst", "remove gst"],
+      icon: "🧾",
+      relatedTools: ["percentage-calculator", "loan-emi-calculator", "discount-calculator"],
+      status: "active"
+    },
     /* ---------------- Text Tools ---------------- */
     {
       id: "word-counter",
@@ -185,8 +207,29 @@ window.FIXERTOOLS = {
       status: "active"
     },
 
+    {
+      id: "case-converter",
+      name: "Case Converter",
+      url: "/case-converter",
+      category: "Text Tools",
+      description: "Convert text to uppercase, lowercase, title case and more.",
+      keywords: ["case", "uppercase", "lowercase", "title case", "camel case", "text converter"],
+      icon: "Aa",
+      relatedTools: ["word-counter", "text-reverser", "remove-extra-spaces", "json-formatter"],
+      status: "active"
+    },
     /* ---------------- Converters ---------------- */
-    /* No new converters requested */
+    {
+      id: "volume-converter",
+      name: "Volume Converter",
+      url: "/volume-converter",
+      category: "Converters",
+      description: "Convert liters, milliliters, gallons, cups and other volume units.",
+      keywords: ["volume", "liter", "litre", "milliliter", "gallon", "cup", "conversion"],
+      icon: "🧪",
+      relatedTools: ["image-compressor", "percentage-calculator", "loan-emi-calculator"],
+      status: "active"
+    }
 
     /* ---------------- Developer Tools ---------------- */
     {
