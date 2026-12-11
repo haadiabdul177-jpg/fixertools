@@ -2201,3 +2201,23 @@ body[data-page] :where(section, [id]) {
     transition-duration: .01ms !important;
   }
 }
+
+/* The 404 template has no sidebar controller, so keep its text navigation usable on phones. */
+@media (max-width: 760px) {
+  body[data-page="404"] .topbar .navlinks {
+    display: flex !important;
+    flex: 1 1 auto;
+    justify-content: flex-end;
+    gap: 10px;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: thin;
+  }
+  body[data-page="404"] .topbar .navlinks a {
+    flex: 0 0 auto;
+    font-size: 12px;
+  }
+  body[data-page="404"] .topbar .menu-btn {
+    display: none !important;
+  }
+}
