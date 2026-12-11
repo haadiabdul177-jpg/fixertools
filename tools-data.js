@@ -229,7 +229,7 @@ window.FIXERTOOLS = {
       icon: "🧪",
       relatedTools: ["image-compressor", "percentage-calculator", "loan-emi-calculator"],
       status: "active"
-    }
+    },
 
     /* ---------------- Developer Tools ---------------- */
     {
