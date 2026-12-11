@@ -309,3 +309,24 @@ body[data-page] .skip-link:focus{top:0}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Final cascade layer: beat older page-scoped header rules consistently. */
+body[data-page] .topbar .brand-mark,
+body[data-page] .side-head .brand-mark,
+body[data-page] footer .brand-mark{
+  background:linear-gradient(135deg,var(--ft-teal),var(--ft-mint))!important;
+  color:#fff!important;
+}
+body[data-page] .topbar .brand span span,
+body[data-page] .side-head .brand span span{color:var(--ft-teal)!important}
+body[data-page] .topbar .navlinks{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:clamp(12px,2vw,26px)}
+body[data-page] .topbar .navlinks a{color:#52647a!important;border-bottom:2px solid transparent}
+body[data-page] .topbar .navlinks a:hover,
+body[data-page] .topbar .navlinks a.on{color:var(--ft-teal)!important;border-bottom-color:var(--ft-mint)}
+body[data-page] .topbar .nav-cta{background:linear-gradient(135deg,var(--ft-teal),#168f91)!important;color:#fff!important}
+body[data-page] .topbar .menu-btn{background:#fff!important;color:var(--ft-navy)!important;border:1px solid var(--ft-line)!important}
+@media(max-width:900px){
+  body[data-page] .topbar .navlinks,
+  body[data-page] .topbar .nav-cta{display:none!important}
+  body[data-page] .topbar .menu-btn{display:grid!important}
+}
