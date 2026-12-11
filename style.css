@@ -2217,3 +2217,106 @@ body[data-page] :where(section, [id]) {
     display: none !important;
   }
 }
+
+
+/* ==========================================================
+   HOTFIX: restore original brand mark and contain search UI
+   ========================================================== */
+body[data-page] .topbar .brand-mark,
+body[data-page] .brand-mark {
+  background: linear-gradient(135deg, var(--teal), #48a8e9) !important;
+  color: #07131d !important;
+  box-shadow: 0 6px 22px #4de4ce35 !important;
+}
+body[data-page] .topbar .brand span span,
+body[data-page] .brand span span {
+  color: var(--teal) !important;
+}
+
+/* Search results are a dropdown, never an inline list in the page. */
+body[data-page="index"] .searchstrip {
+  position: relative;
+  z-index: 40;
+}
+body[data-page="index"] .searchstrip .sbox {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+body[data-page="index"] .searchstrip .sfield {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  gap: 10px;
+}
+body[data-page="index"] .searchstrip .sfield input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+}
+body[data-page="index"] .searchstrip .results {
+  display: none;
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100% + 8px);
+  z-index: 60;
+  max-height: min(65vh, 520px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 14px;
+  background: #fff;
+}
+body[data-page="index"] .searchstrip .results.show {
+  display: block;
+}
+body[data-page="index"] .searchstrip .ritem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 11px 14px;
+  text-decoration: none;
+}
+body[data-page="index"] .searchstrip .ritem > span:nth-child(2) {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+body[data-page="index"] .searchstrip .ritem b {
+  font-size: 14px;
+  line-height: 1.35;
+}
+body[data-page="index"] .searchstrip .ritem small {
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body[data-page="index"] .searchstrip .rcat {
+  flex: 0 0 auto;
+  font-size: 11px;
+  white-space: nowrap;
+}
+body[data-page="index"] .searchstrip .rempty {
+  padding: 14px;
+  font-size: 14px;
+}
+@media (max-width: 760px) {
+  body[data-page="index"] .searchstrip {
+    padding: 8px 0;
+  }
+  body[data-page="index"] .searchstrip .wrap {
+    width: calc(100% - 28px);
+  }
+  body[data-page="index"] .searchstrip .results {
+    max-height: 55vh;
+  }
+  body[data-page="index"] .searchstrip .rcat {
+    display: none;
+  }
+}
