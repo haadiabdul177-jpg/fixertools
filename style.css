@@ -1192,10 +1192,6 @@ body[data-page="cookie-policy"] .summary.s3{grid-template-columns:repeat(3,1fr)}
 
 
 
-radial-gradient(ellipse at 85% 0%,rgba(184,243,74,.14),transparent 40%),
-linear-gradient(rgba(148,163,184,.06) 1px,transparent 1px) 0 0/28px 28px,
-linear-gradient(90deg,rgba(148,163,184,.06) 1px,transparent 1px) 0 0/28px 28px,var(--bg)}
-
 /* header — identical to homepage */
 /* page */
 
