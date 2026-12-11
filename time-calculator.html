@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="./favicon.ico" sizes="any"/>
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png"/>
+<link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png"/>
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"/>
+<meta charset="utf-8"/>
+<meta name="google-adsense-account" content="ca-pub-1000892808455531">
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Time Calculator | FixerTools</title>
+<meta content="Add or subtract time hours, minutes, seconds." name="description"/>
+<link href="https://fixertools.online/time-calculator" rel="canonical"/>
+<meta content="#f6f8fb" name="theme-color"/>
+<meta content="website" property="og:type"/>
+<meta content="Time Calculator | FixerTools" property="og:title"/>
+<meta content="Add or subtract time hours, minutes, seconds." property="og:description"/>
+<meta content="https://fixertools.online/time-calculator" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="https://fixertools.online/logo.png" property="og:image"/>
+<meta content="https://fixertools.online/logo.png" name="twitter:image"/>
+<meta content="FixerTools" property="og:site_name"/>
+<script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebPage","name":"Time Calculator","url":"https://fixertools.online/time-calculator","description":"Add or subtract time hours, minutes, seconds.","@author":"FixerTools"}
+  </script>
+<script src="./tools-data.js" defer></script>
+<script src="./tools.js" defer></script>
+<link href="./style.css" rel="stylesheet"/></head>
+<body data-page="time-calculator">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+<header class="topbar">
+<div class="wrap nav">
+<a aria-label="FixerTools home" class="brand" href="/"><span class="brand-mark">⌁</span><span>Fixer<span>Tools</span></span></a>
+<nav aria-label="Main navigation" class="navlinks" id="navlinks">
+<a href="#tools">All Tools</a><a href="#categories">Categories</a><a href="#why-us">Why FixerTools</a><a href="/about">About</a><a href="/contact">Contact</a>
+</nav>
+<a class="nav-cta" href="#tools">Explore Tools <span>&rarr;</span></a>
+<button aria-expanded="false" aria-label="Open navigation" class="menu-btn" id="menuBtn">☰</button>
+</div>
+</header>
+<main id="main-content">
+<div class="wrap">
+<div class="page-header">
+  <h1>Time Calculator</h1>
+  <p class="sub-text">Add or subtract time values.</p>
+</div>
+<div class="calculator-container">
+  <div class="calculator-card">
+    <h2>Calculate Time</h2>
+    <div class="input-group">
+      <label for="time-value">Time Value</label>
+      <input type="number" id="time-value" placeholder="Enter value">
+    </div>
+    <div class="input-group">
+      <label for="operation">Operation</label>
+      <select id="operation">
+        <option value="add">Add</option>
+        <option value="subtract">Subtract</option>
+      </select>
+    </div>
+    <div class="input-group">
+      <label for="unit">Unit</label>
+      <select id="unit">
+        <option value="hours">Hours</option>
+        <option value="minutes">Minutes</option>
+        <option value="seconds">Seconds</option>
+      </select>
+    </div>
+    <button class="primary-btn" onclick="calculateTime()">Calculate</button>
+    <button class="secondary-btn" onclick="resetTime()">Reset</button>
+    <div class="result-area" id="time-result">
+      <!-- Result will be inserted here -->
+    </div>
+  </div>
+</div>
+</div>
+</main>
+<footer>
+<div class="wrap">
+<div class="foot-top">
+<div class="foot-about"><a class="brand" href="/"><span class="brand-mark">⌁</span><span>Fixer<span>Tools</span></span></a><p>Every little tool, one fast place. Free online tools designed to make everyday digital tasks simpler.</p></div>
+<nav aria-label="Footer links" class="foot-links"><a href="/about">About</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms-and-conditions">Terms</a><a href="/disclaimer">Disclaimer</a><a href="/cookie-policy">Cookie Policy</a><a href="/contact">Contact</a></nav>
+</div>
+<div class="copyright"><span>&copy; <span id="year">2026</span> FixerTools. All rights reserved.</span><span>Free tools. Simple solutions.</span></div>
+</div>
+</footer>
+<div class="overlay" id="overlay"></div>
+<aside aria-hidden="true" aria-label="Sidebar menu" class="sidebar" id="sidebar">
+<div class="side-head"><a class="brand" href="/"><span class="brand-mark">⌁</span><span>Fixer<span>Tools</span></span></a><button aria-label="Close menu" class="menu-btn" id="sideClose">✕</button></div>
+<div class="side-body">
+<div class="side-label">Menu</div>
+<nav class="side-links"><a href="/#tools">All Tools</a><a href="#categories">Categories</a><a href="#why-us">Why FixerTools</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
+<div class="side-label">Legal</div>
+<nav class="side-links"><a href="/privacy-policy">Privacy Policy</a><a href="/terms-and-conditions">Terms &amp; Conditions</a><a href="/disclaimer">Disclaimer</a><a href="/cookie-policy">Cookie Policy</a></nav>
+</div>
+</aside>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var mb=$('menuBtn'),sb=$('sidebar');
+  function side(on){document.body.classList.toggle('side-open',on);sb.setAttribute('aria-hidden',String(!on));mb.setAttribute('aria-expanded',String(on));if(!on)mb.focus();}
+  mb.addEventListener('click',function(){side(true)});$('sideClose').addEventListener('click',function(){side(false)});$('overlay').addEventListener('click',function(){side(false)});
+  sb.addEventListener('click',function(e){if(e.target.closest('a'))side(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('side-open'))side(false)});
+  $('year').textContent=new Date().getFullYear();
+})();
+</script>
+<script>
+function calculateTime() {
+  var value = parseFloat($('time-value').value);
+  var operation = $('operation').value;
+  var unit = $('unit').value;
+  
+  if (isNaN(value) || value < 0) {
+    showError('Please enter a valid time value.');
+    return;
+  }
+  
+  var msBase = value * (unit === 'hours' ? 3600000 : unit === 'minutes' ? 60000 : 1000);
+  
+  var resultMs;
+  if (operation === 'add') {
+    resultMs = msBase;
+  } else {
+    resultMs = -msBase;
+  }
+  
+  var totalSeconds = Math.round(resultMs / 1000);
+  var hours = Math.floor(Math.abs(totalSeconds) / 3600);
+  var minutes = Math.floor((Math.abs(totalSeconds) % 3600) / 60);
+  var seconds = Math.abs(totalSeconds) % 60;
+  
+  var resultHtml = '<div class="result-box"><h3>Result</h3>';
+  resultHtml += '<p>' + (operation === 'add' ? 'Added' : 'Subtracted') + ' ' + value + ' ' + unit;
+  resultHtml += '<br>' + (hours > 0 ? hours + ' hours ' : '');
+  resultHtml += (minutes > 0 ? minutes + ' minutes ' : '');
+  resultHtml += (seconds > 0 ? seconds + ' seconds' : '') + '</p>';
+  resultHtml += '<p class="sub-text">Operation: ' + operation + '</p></div>';
+  
+  $('time-result').innerHTML = resultHtml;
+  showSuccess('Time calculated successfully.');
+}
+
+function resetTime() {
+  document.getElementById('time-result').innerHTML = '';
+  document.getElementById('time-value').value = '';
+  document.getElementById('operation').selectedIndex = 0;
+  document.getElementById('unit').selectedIndex = 0;
+  showSuccess('Form reset.');
+}
+
+function showError(msg) {
+  alert('Error: ' + msg);
+}
+
+function showSuccess(msg) {
+  var result = $('time-result');
+  if (result) {
+    result.style.color = '#2ecc71';
+  }
+}
+</script>
+</body>
+</html>

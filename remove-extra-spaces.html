@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="./favicon.ico" sizes="any"/>
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png"/>
+<link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png"/>
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"/>
+<meta charset="utf-8"/>
+<meta name="google-adsense-account" content="ca-pub-1000892808455531">
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Remove Extra Spaces | FixerTools</title>
+<meta content="Remove duplicate spaces and clean up text formatting." name="description"/>
+<link href="https://fixertools.online/remove-extra-spaces" rel="canonical"/>
+<meta content="#f6f8fb" name="theme-color"/>
+<meta content="website" property="og:type"/>
+<meta content="Remove Extra Spaces | FixerTools" property="og:title"/>
+<meta content="Remove duplicate spaces and clean up text formatting." property="og:description"/>
+<meta content="https://fixertools.online/remove-extra-spaces" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="https://fixertools.online/logo.png" property="og:image"/>
+<meta content="https://fixertools.online/logo.png" name="twitter:image"/>
+<meta content="FixerTools" property="og:site_name"/>
+<script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebPage","name":"Remove Extra Spaces","url":"https://fixertools.online/remove-extra-spaces","description":"Remove duplicate spaces and clean up text formatting.","@author":"FixerTools"}
+  </script>
+<script src="./tools-data.js" defer></script>
+<script src="./tools.js" defer></script>
+<link href="./style.css" rel="stylesheet"/></head>
+<body data-page="remove-extra-spaces">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+<header class="topbar">
+<div class="wrap nav">
+<a aria-label="FixerTools home" class="brand" href="/"><span class="brand-mark">⌁</span><span>Fixer<span>Tools</span></span></a>
+<nav aria-label="Main navigation" class="navlinks" id="navlinks">
+<a href="#tools">All Tools</a><a href="#categories">Categories</a><a href="#why-us">Why FixerTools</a><a href="/about">About</a><a href="/contact">Contact</a>
+</nav>
+<a class="nav-cta" href="#tools">Explore Tools <span>&rarr;</span></a>
+<button aria-expanded="false" aria-label="Open navigation" class="menu-btn" id="menuBtn">☰</button>
+</div>
+</header>
+<main id="main-content">
+<div class="wrap">
+<div class="page-header">
+  <h1>Remove Extra Spaces</h1>
+  <p class="sub-text">Clean up text by removing extra spaces.</p>
+</div>
+<div class="calculator-container">
+  <div class="calculator-card">
+    <h2>Clean Text</h2>
+    <div class="input-group">
+      <textarea id="text-input" rows="4" placeholder="Enter text to clean..."></textarea>
+    </div>
+    <div class="options">
+      <label>
+        <input type="checkbox" id="remove-leading" checked>
+        Remove leading spaces
+      </label>
+      <label>
+        <input type="checkbox" id="remove-trailing" checked>
+        Remove trailing spaces
+      </label>
+      <label>
+        <input type="checkbox" id="collapse-duplicates" checked>
+        Collapse duplicate spaces
+      </label>
+    </div>
+    <button class="primary-btn" onclick="cleanText()">Clean Text</button>
+    <button class="secondary-btn" onclick="resetText()">Reset</button>
+    <div class="result-area" id="clean-result">
+      <!-- Result will be inserted here -->
+    </div>
+  </div>
+</div>
+</div>
+</main>
+<footer>
+<div class="wrap">
+<div class="foot-top">
+<div class="foot-about"><a class="brand" href="/"><span class="brand-mark">⌁</span><span>Fixer<span>Tools</span></span></a><p>Every little tool, one fast place. Free online tools designed to make everyday digital tasks simpler.</p></div>
+<nav aria-label="Footer links" class="foot-links"><a href="/about">About</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms-and-conditions">Terms</a><a href="/disclaimer">Disclaimer</a><a href="/cookie-policy">Cookie Policy</a><a href="/contact">Contact</a></nav>
+</div>
+<div class="copyright"><span>&copy; <span id="year">2026</span> FixerTools. All rights reserved.</span><span>Free tools. Simple solutions.</span></div>
+</div>
+</footer>
+<div class="overlay" id="overlay"></div>
+<aside aria-hidden="true" aria-label="Sidebar menu" class="sidebar" id="sidebar">
+<div class="side-head"><a class="brand" href="/"><span class="brand-mark">⌁</span><span>Fixer<span>Tools</span></span></a><button aria-label="Close menu" class="menu-btn" id="sideClose">✕</button></div>
+<div class="side-body">
+<div class="side-label">Menu</div>
+<nav class="side-links"><a href="/#tools">All Tools</a><a href="#categories">Categories</a><a href="#why-us">Why FixerTools</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
+<div class="side-label">Legal</div>
+<nav class="side-links"><a href="/privacy-policy">Privacy Policy</a><a href="/terms-and-conditions">Terms &amp; Conditions</a><a href="/disclaimer">Disclaimer</a><a href="/cookie-policy">Cookie Policy</a></nav>
+</div>
+</aside>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var mb=$('menuBtn'),sb=$('sidebar');
+  function side(on){document.body.classList.toggle('side-open',on);sb.setAttribute('aria-hidden',String(!on));mb.setAttribute('aria-expanded',String(on));if(!on)mb.focus();}
+  mb.addEventListener('click',function(){side(true)});$('sideClose').addEventListener('click',function(){side(false)});$('overlay').addEventListener('click',function(){side(false)});
+  sb.addEventListener('click',function(e){if(e.target.closest('a'))side(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('side-open'))side(false)});
+  $('year').textContent=new Date().getFullYear();
+})();
+</script>
+<script>
+function cleanText() {
+  var input = $('text-input').value;
+  var removeLeading = $('remove-leading').checked;
+  var removeTrailing = $('remove-trailing').checked;
+  var collapseDuplicates = $('collapse-duplicates').checked;
+  
+  if (!input || input.trim() === '') {
+    showError('Please enter some text.');
+    return;
+  }
+  
+  var result = input;
+  
+  if (removeLeading) {
+    result = result.replace(/^\s+/, '');
+  }
+  if (removeTrailing) {
+    result = result.replace(/\s+$/, '');
+  }
+  if (collapseDuplicates) {
+    result = result.replace(/\s+/g, ' ');
+  }
+  
+  var resultHtml = '<div class="result-box"><h3>Cleaned Text</h3>';
+  resultHtml += '<p><strong>Original:</strong> ' + input + '</p>';
+  resultHtml += '<p><strong>Cleaned:</strong> ' + result + '</p>';
+  resultHtml += '<p class="sub-text">Extra spaces removed successfully</p></div>';
+  
+  $('clean-result').innerHTML = resultHtml;
+  showSuccess('Text cleaned successfully.');
+}
+
+function resetText() {
+  $('text-input').value = '';
+  $('remove-leading').checked = true;
+  $('remove-trailing').checked = true;
+  $('collapse-duplicates').checked = true;
+  $('clean-result').innerHTML = '';
+  showSuccess('Form reset.');
+}
+
+function showError(msg) {
+  alert('Error: ' + msg);
+}
+
+function showSuccess(msg) {
+  var result = $('clean-result');
+  if (result) {
+    result.style.color = '#2ecc71';
+  }
+}
+</script>
+</body>
+</html>

@@ -40,6 +40,17 @@ window.FIXERTOOLS = {
       status: "active"
     },
     {
+      id: "age-difference-calculator",
+      name: "Age Difference Calculator",
+      url: "/age-difference-calculator",
+      category: "Calculators",
+      description: "Calculate the age difference between two people or dates.",
+      keywords: ["age", "difference", "calculator", "years", "months", "days", "birthdays"],
+      icon: "📅",
+      relatedTools: ["age-calculator", "bmi-calculator", "time-calculator"],
+      status: "active"
+    },
+    {
       id: "percentage-calculator",
       name: "Percentage Calculator",
       url: "/percentage-calculator",
@@ -48,6 +59,39 @@ window.FIXERTOOLS = {
       keywords: ["percent", "percentage", "increase", "decrease", "discount", "ratio", "change"],
       icon: "％",
       relatedTools: ["gst-calculator", "loan-emi-calculator", "bmi-calculator", "age-calculator", "word-counter"],
+      status: "active"
+    },
+    {
+      id: "discount-calculator",
+      name: "Discount Calculator",
+      url: "/discount-calculator",
+      category: "Calculators",
+      description: "Calculate discount percentages and final prices.",
+      keywords: ["discount", "price", "sale", "percent-off", "savings", "deal"],
+      icon: "🏷️",
+      relatedTools: ["percentage-calculator", "loan-emi-calculator"],
+      status: "active"
+    },
+    {
+      id: "tip-calculator",
+      name: "Tip Calculator",
+      url: "/tip-calculator",
+      category: "Calculators",
+      description: "Calculate tip amount and total bill with splitting.",
+      keywords: ["tip", "gratuity", "bill", "total", "splitting", "service"],
+      icon: "💡",
+      relatedTools: ["percentage-calculator", "loan-emi-calculator", "bmi-calculator"],
+      status: "active"
+    },
+    {
+      id: "time-calculator",
+      name: "Time Calculator",
+      url: "/time-calculator",
+      category: "Calculators",
+      description: "Add or subtract time hours, minutes, seconds.",
+      keywords: ["time", "hours", "minutes", "seconds", "add", "subtract", "duration"],
+      icon: "⏱️",
+      relatedTools: ["age-calculator", "bmi-calculator", "days-between-dates"],
       status: "active"
     },
     {
@@ -62,25 +106,25 @@ window.FIXERTOOLS = {
       status: "active"
     },
     {
-      id: "loan-emi-calculator",
-      name: "Loan EMI Calculator",
-      url: "/loan-emi-calculator",
+      id: "days-between-dates",
+      name: "Days Between Dates Calculator",
+      url: "/days-between-dates",
       category: "Calculators",
-      description: "Estimate monthly loan payments and interest.",
-      keywords: ["loan", "emi", "mortgage", "interest", "monthly payment", "repayment", "finance"],
-      icon: "🏦",
-      relatedTools: ["gst-calculator", "percentage-calculator", "bmi-calculator", "age-calculator", "qr-code-generator"],
+      description: "Calculate the number of days between two dates.",
+      keywords: ["days", "date", "difference", "calculator", "start", "end", "duration"],
+      icon: "📅",
+      relatedTools: ["age-calculator", "time-calculator", "bmi-calculator"],
       status: "active"
     },
     {
-      id: "gst-calculator",
-      name: "GST Calculator",
-      url: "/gst-calculator",
+      id: "percentage-increase-calculator",
+      name: "Percentage Increase/Decrease Calculator",
+      url: "/percentage-increase-calculator",
       category: "Calculators",
-      description: "Calculate tax amounts and totals quickly.",
-      keywords: ["gst", "vat", "sales tax", "tax", "price", "invoice", "inclusive", "exclusive"],
-      icon: "🧾",
-      relatedTools: ["percentage-calculator", "loan-emi-calculator", "bmi-calculator", "age-calculator", "qr-code-generator"],
+      description: "Calculate percentage increase or decrease between two values.",
+      keywords: ["percentage", "increase", "decrease", "change", "difference", "growth", "decimal"],
+      icon: "📈",
+      relatedTools: ["percentage-calculator", "loan-emi-calculator", "bmi-calculator"],
       status: "active"
     },
 
@@ -97,29 +141,52 @@ window.FIXERTOOLS = {
       status: "active"
     },
     {
-      id: "case-converter",
-      name: "Case Converter",
-      url: "/case-converter",
+      id: "text-reverser",
+      name: "Text Reverser",
+      url: "/text-reverser",
       category: "Text Tools",
-      description: "Switch text between upper, lower and title case.",
-      keywords: ["case", "uppercase", "lowercase", "title case", "sentence case", "camelcase", "snake_case", "kebab"],
-      icon: "Aa",
-      relatedTools: ["word-counter", "password-generator", "json-formatter", "percentage-calculator", "qr-code-generator"],
+      description: "Reverse any text string instantly.",
+      keywords: ["text", "reverse", "string", "backwards", "mirror", "characters"],
+      icon: "↩️",
+      relatedTools: ["word-counter", "case-converter", "password-generator", "json-formatter"],
+      status: "active"
+    },
+    {
+      id: "remove-extra-spaces",
+      name: "Remove Extra Spaces",
+      url: "/remove-extra-spaces",
+      category: "Text Tools",
+      description: "Remove duplicate spaces and clean up text formatting.",
+      keywords: ["spaces", "whitespace", "clean", "format", "text", "formatting"],
+      icon: "🧹",
+      relatedTools: ["word-counter", "case-converter", "text-reverser", "json-formatter"],
+      status: "active"
+    },
+    {
+      id: "duplicate-text-remover",
+      name: "Duplicate Text Remover",
+      url: "/duplicate-text-remover",
+      category: "Text Tools",
+      description: "Remove duplicate lines and keep unique text only.",
+      keywords: ["duplicate", "remove", "unique", "lines", "text", "cleaning"],
+      icon: "🗑️",
+      relatedTools: ["word-counter", "case-converter", "text-reverser", "remove-extra-spaces"],
+      status: "active"
+    },
+    {
+      id: "word-character-counter",
+      name: "Word & Character Counter",
+      url: "/word-character-counter",
+      category: "Text Tools",
+      description: "Count words and characters with advanced analytics.",
+      keywords: ["word", "character", "count", "analytics", "text", "metrics"],
+      icon: "📊",
+      relatedTools: ["word-counter", "case-converter", "text-reverser", "remove-extra-spaces"],
       status: "active"
     },
 
     /* ---------------- Converters ---------------- */
-    {
-      id: "volume-converter",
-      name: "Volume Converter",
-      url: "/volume-converter",
-      category: "Converters",
-      description: "Convert between common volume measurement units.",
-      keywords: ["volume", "liters", "litres", "gallons", "cups", "milliliters", "quarts", "fluid ounces", "unit"],
-      icon: "🧪",
-      relatedTools: ["image-compressor", "percentage-calculator", "loan-emi-calculator", "gst-calculator", "bmi-calculator", "word-counter", "qr-code-generator"],
-      status: "active"
-    },
+    /* No new converters requested */
 
     /* ---------------- Developer Tools ---------------- */
     {
@@ -174,7 +241,7 @@ window.FIXERTOOLS = {
       url: "/youtube-thumbnail-downloader",
       category: "Image Tools",
       description: "Download YouTube thumbnails in HD quality for free.",
-      keywords: ["youtube", "thumbnail", "download", "video", "image", "hd", "maxres", "youtube thumbnail", "yt thumbnail"],
+      keywords: ["youtube", "thumbnail", "download", "video", "image", "hd", "maxres", "yt thumbnail"],
       icon: "🖼️",
       relatedTools: ["image-compressor", "qr-code-generator", "password-generator", "json-formatter", "word-counter"],
       status: "active"
@@ -185,7 +252,7 @@ window.FIXERTOOLS = {
       url: "/pdf-compressor",
       category: "Other Tools",
       description: "Compress PDF files in the browser without uploading them.",
-      keywords: ["pdf", "compress", "reduce size", "pdf compressor", "smaller pdf", "pdf file size", "compress pdf online", "pdf optimizer"],
+      keywords: ["pdf", "compress", "reduce size", "pdf compressor", "smaller pdf", "pdf file size"],
       icon: "📄",
       relatedTools: ["image-compressor", "json-formatter", "qr-code-generator", "word-counter", "case-converter"],
       status: "active"
