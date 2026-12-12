@@ -334,7 +334,7 @@ body[data-page="age-calculator"] [hidden]{display:none!important}
 <div class="stat"><span>Total minutes</span><strong id="sMinutes">0</strong></div><div class="stat"><span>Total seconds</span><strong id="sSeconds">0</strong></div>
 <div class="stat"><span>Born on a</span><strong id="sWeekday">-</strong></div>
 </div>
-<p class="note">Hours and minutes are counted from whole days.</p>
+<p class="note">Hours, minutes and seconds are counted from whole calendar days.</p>
 <div class="extras">
 <div class="box">
 <h3><i class="fa-solid fa-gift"></i> <span id="nbTitle">Next birthday</span></h3>
@@ -565,7 +565,7 @@ body[data-page="age-calculator"] [hidden]{display:none!important}
     $('sHours').textContent = num(totalDays * 24);
     $('sMinutes').textContent = num(totalDays * 1440);
     $('sSeconds').textContent = num(totalDays * 86400);
-    lastAgeSummary = 'My exact age: ' + years + ' years, ' + months + ' months and ' + days + ' days. Total: ' + num(totalDays) + ' days, ' + num(Math.floor(totalDays / 7)) + ' weeks, ' + num(totalDays * 24) + ' hours and ' + num(totalDays * 1440) + ' minutes. Date of birth: ' + fmt(dobMs) + '. Age calculated on: ' + fmt(toMs) + '. FixerTools: https://fixertools.online/age-calculator';
+    lastAgeSummary = 'My exact age: ' + years + ' years, ' + months + ' months and ' + days + ' days. Total: ' + num(totalDays) + ' days, ' + num(Math.floor(totalDays / 7)) + ' weeks, ' + num(totalDays * 24) + ' hours and ' + num(totalDays * 1440) + ' minutes and ' + num(totalDays * 86400) + ' seconds. Date of birth: ' + fmt(dobMs) + '. Age calculated on: ' + fmt(toMs) + '. FixerTools: https://fixertools.online/age-calculator';
     $('sWeekday').textContent = dayName(dobMs);
 
     // Render: next birthday
