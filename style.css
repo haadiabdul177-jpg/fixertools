@@ -1030,3 +1030,74 @@ body[data-page="index"] .dock-grid {
     width: calc(100% - 32px);
   }
 }
+
+
+/* Footer wordmark: keep the complete FixerTools name visible on every viewport. */
+body[data-page] footer .foot-about {
+  min-width: 0;
+  width: 100%;
+}
+
+body[data-page] footer .foot-about > a.brand {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: nowrap !important;
+  gap: 10px;
+  width: max-content;
+  max-width: 100%;
+  min-width: max-content;
+  margin: 8px 0 0;
+  padding: 0;
+  overflow: visible;
+  white-space: nowrap !important;
+  line-height: 1.2;
+  vertical-align: middle;
+}
+
+body[data-page] footer .foot-about > a.brand > .brand-mark {
+  display: inline-grid;
+  flex: 0 0 38px !important;
+  width: 38px;
+  height: 38px;
+  overflow: visible;
+}
+
+body[data-page] footer .foot-about > a.brand > span:last-child {
+  display: inline-block !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: max-content;
+  max-width: none !important;
+  overflow: visible !important;
+  color: #fff !important;
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  overflow-wrap: normal !important;
+  letter-spacing: -.8px;
+}
+
+body[data-page] footer .foot-about > a.brand > span:last-child > span {
+  display: inline !important;
+  color: #71dbc6 !important;
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  overflow-wrap: normal !important;
+}
+
+body[data-page] footer .foot-about > p {
+  margin-top: 10px;
+  line-height: 1.55;
+}
+
+@media (max-width: 600px) {
+  body[data-page] footer .foot-about > a.brand {
+    margin-top: 10px;
+    font-size: 20px;
+  }
+  body[data-page] footer .foot-about > a.brand > .brand-mark {
+    flex-basis: 36px !important;
+    width: 36px;
+    height: 36px;
+  }
+}
