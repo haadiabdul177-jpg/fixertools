@@ -91,9 +91,10 @@
 <a href="/#tools">Calculators</a><i>&rsaquo;</i>
 <b>Age Calculator</b>
 </nav>
-<span class="badge"><i></i>Free age calculator</span>
-<h1>Age Calculator <span class="grad">Know your exact age.</span></h1>
-<p class="lead">Enter your date of birth to see your age in years, months and days, plus your next birthday, zodiac sign and birthstone.</p>
+<span class="badge age-birthday-badge"><i></i> Your birthday, celebrated every day</span>
+<h1>Age Calculator <span class="grad">Every year has a story.</span></h1>
+<p class="lead">Discover the exact time you have lived, count down to your next birthday, and explore the little details that make your date special.</p>
+<div class="age-hero-highlights" aria-label="Age calculator highlights"><span>✦ Exact age breakdown</span><span>🎂 Birthday countdown</span><span>♈ Zodiac &amp; birthstone</span></div>
 <div aria-hidden="true" class="balloons">
 <span class="balloon b1"></span>
 <span class="balloon b2"></span>
@@ -101,11 +102,10 @@
 </div>
 </div>
 <div class="calc-card">
-<h2>Calculate your age</h2>
-<p>Pick your birth date. Your result appears below.</p>
+<div class="age-form-heading"><span class="age-form-icon" aria-hidden="true">🎂</span><div><h2>Your birthday details</h2><p>A few details to make your moment count.</p></div></div>
 <form id="ageForm" novalidate="">
 <div class="field">
-<label for="dob">Date of birth</label>
+<label for="dob">When were you born?</label>
 <div class="input">
 <i class="fa-solid fa-cake-candles"></i>
 <input id="dob" min="1900-01-01" required="" type="date" placeholder="YYYY-MM-DD"/>
@@ -113,7 +113,7 @@
 <p class="hint">Format: YYYY-MM-DD (e.g., 1990-05-15)</p>
 </div>
 <div class="field">
-<label for="toDate">Age at the date of</label>
+<label for="toDate">Calculate your age on</label>
 <div class="input">
 <i class="fa-regular fa-calendar"></i>
 <input id="toDate" min="1900-01-01" type="date" placeholder="YYYY-MM-DD"/>
