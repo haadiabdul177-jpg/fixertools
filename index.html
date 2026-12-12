@@ -12,6 +12,7 @@
 <meta content="Use free online calculators, converters, text tools and image tools. Fast, simple and private tools with no sign-up required." name="description"/>
 <link href="https://fixertools.online/" rel="canonical"/>
 <meta content="#f6f8fb" name="theme-color"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"/>
 <meta content="website" property="og:type"/>
 <meta content="FixerTools &ndash; Every little tool, one fast place" property="og:title"/>
 <meta content="Free online calculators, converters, text and image tools. No sign-up required." property="og:description"/>
@@ -34,6 +35,7 @@
 <a href="#tools">All Tools</a><a href="#categories">Categories</a><a href="#why-us">Why FixerTools</a><a href="/about">About</a><a href="/contact">Contact</a>
 </nav>
 <a class="nav-cta" href="#tools">Explore Tools <span>&rarr;</span></a>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Toggle colour theme">◐</button>
 <button aria-expanded="false" aria-label="Open navigation" class="menu-btn" id="menuBtn">☰</button>
 </div>
 </header>
@@ -44,10 +46,11 @@
 <main id="main-content">
 <div class="wrap hero">
   <div class="hero-copy">
-    <div class="eyebrow"><span class="dot"></span> Simple tools. Smarter everyday.</div>
+    <div class="eyebrow"><span class="dot"></span> Free tools for everyday tasks.</div>
     <h1>Every little tool,<br/><span class="gradient">one fast place.</span></h1>
     <p>Get everyday tasks done without the hassle. Explore free online calculators, converters, text and image tools — quick, simple and right in your browser.</p>
     <div class="hero-actions"><a class="primary" href="#tools">Explore all tools <span aria-hidden="true">&rarr;</span></a><a class="secondary" href="#categories">Browse categories</a></div>
+    <nav class="hero-chips" aria-label="Popular tools"><a href="/age-calculator">Age</a><a href="/qr-code-generator">QR Code</a><a href="/image-compressor">Image Compressor</a><a href="/pdf-compressor">PDF Compressor</a><a href="/json-formatter">JSON</a><a href="/bmi-calculator">BMI</a></nav>
     <div class="hero-highlights" aria-label="FixerTools benefits"><span>✓ Free to use</span><span>✓ No sign-up</span><span>✓ Works on mobile</span></div>
   </div>
 
@@ -77,6 +80,7 @@
 </div>
 <!-- Static fallback cards: shown if JavaScript or /tools-data.js is unavailable.
      When the script runs, it replaces them with cards generated from /tools-data.js. -->
+<section class="personal-tools" id="personalTools" aria-label="Your tools" hidden><div class="personal-block" id="recentBlock" hidden><h3>Recently used</h3><div class="personal-grid" id="recentGrid"></div></div><div class="personal-block" id="favouriteBlock" hidden><h3>Favourites <span class="muted-count" id="favouriteCount"></span></h3><div class="personal-grid" id="favouriteGrid"></div></div></section>
 <div class="tool-grid" id="toolGrid">
 <a class="tool-card" data-category="Calculators" href="/age-calculator"><span class="tool-icon">🎂</span><h3>Age Calculator</h3><p>Calculate your exact age in years, months and days.</p><span class="tool-link">Use tool &rarr;</span></a>
 <a class="tool-card" data-category="Calculators" href="/percentage-calculator"><span class="tool-icon">％</span><h3>Percentage Calculator</h3><p>Calculate percentages and percentage changes.</p><span class="tool-link">Use tool &rarr;</span></a>
@@ -114,10 +118,10 @@
 <footer>
 <div class="wrap">
 <div class="foot-top">
-<div class="foot-about"><a class="brand" href="/"><span class="brand-mark">⌁</span><span>Fixer<span>Tools</span></span></a><p>Every little tool, one fast place. Free online tools designed to make everyday digital tasks simpler.</p></div>
+<div class="foot-about"><a class="brand" href="/"><span class="brand-mark">⌁</span><span>Fixer<span>Tools</span></span></a><p>Free online calculators, text utilities and file tools designed to make everyday digital tasks simpler.</p></div>
 <nav aria-label="Footer links" class="foot-links"><a href="/about">About</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms-and-conditions">Terms</a><a href="/disclaimer">Disclaimer</a><a href="/cookie-policy">Cookie Policy</a><a href="/contact">Contact</a></nav>
 </div>
-<div class="copyright"><span>&copy; <span id="year"></span> FixerTools. All rights reserved.</span><span>Free tools. Simple solutions.</span></div>
+<div class="copyright"><span>&copy; <span id="year"></span> FixerTools. All rights reserved.</span><span>Free online tools for everyday tasks.</span></div>
 </div>
 </footer>
 <div class="overlay" id="overlay"></div>
@@ -225,5 +229,100 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script>
+
+<script>
+(function(){
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const iconPaths={
+    'age-calculator':'<circle cx="12" cy="8" r="5"/><path d="M8 13 6 21h12l-2-8M9 18h6"/>',
+    'qr-code-generator':'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v2m-3 3h4v2h-4"/>',
+    'image-compressor':'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/>',
+    'pdf-compressor':'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
+    'json-formatter':'<path d="M8 4H6a2 2 0 0 0-2 2v3a3 3 0 0 1-2 3 3 3 0 0 1 2 3v3a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v3a3 3 0 0 0 2 3 3 3 0 0 0-2 3v3a2 2 0 0 1-2 2h-2M10 9h4m-4 6h4"/>',
+    'bmi-calculator':'<path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7"/><path d="M16 6h3v3"/>',
+    'percentage-calculator':'<path d="m19 5-14 14"/><circle cx="7" cy="7" r="2"/><circle cx="17" cy="17" r="2"/>',
+    'loan-emi-calculator':'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18m-13 5h4"/>',
+    'gst-calculator':'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2"/>',
+    'word-counter':'<path d="M4 6h16M4 12h10M4 18h16"/>',
+    'case-converter':'<path d="M4 19 10 5l6 14M6.5 13h7M16 11h4m-2-2v10"/>',
+    'password-generator':'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/>',
+    'volume-converter':'<path d="M4 8h16l-2 12H6L4 8Z"/><path d="M8 8a4 4 0 0 1 8 0"/>',
+    'youtube-thumbnail-downloader':'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/>'
+  };
+  const fallback='<circle cx="12" cy="12" r="8"/><path d="M12 8v8m-4-4h8"/>';
+  function svg(id){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(iconPaths[id]||fallback)+'</svg>';}
+  const toolId=a=>((a.getAttribute('href')||'').replace(/^\//,'').replace(/\/$/,'')); 
+  const read=(key,def)=>{try{return JSON.parse(localStorage.getItem(key))||def}catch(_){return def}};
+  const write=(key,val)=>{try{localStorage.setItem(key,JSON.stringify(val))}catch(_){}};
+  let favourites=read('ft-favourites',[]),recent=read('ft-recent',[]);
+  function toolInfo(a){return {id:toolId(a),name:a.querySelector('h3')?.textContent||a.textContent.trim(),href:a.getAttribute('href')};}
+  function decorateCard(a){
+    if(!a||a.dataset.enhanced==='1')return;
+    a.dataset.enhanced='1';
+    const id=toolId(a),ico=a.querySelector('.tool-icon');
+    if(ico){ico.innerHTML=svg(id);ico.setAttribute('aria-hidden','true');}
+    const badge=(id==='age-calculator'||id==='qr-code-generator'||id==='image-compressor'||id==='pdf-compressor')?'Popular':
+      (['age-difference-calculator','discount-calculator','tip-calculator','time-calculator','days-between-dates','percentage-increase-calculator','text-reverser','remove-extra-spaces','duplicate-text-remover','word-character-counter'].includes(id)?'New':'');
+    if(badge){const b=document.createElement('span');b.className='tool-badge '+(badge==='New'?'is-new':'');b.textContent=badge;a.append(b);}
+    const parent=document.createElement('div');parent.className='tool-item';
+    a.parentNode.insertBefore(parent,a);parent.append(a);
+    const fav=document.createElement('button');fav.type='button';fav.className='favourite-btn';fav.setAttribute('aria-label',(favourites.includes(id)?'Remove from':'Add to')+' favourites');fav.setAttribute('aria-pressed',String(favourites.includes(id)));fav.textContent=favourites.includes(id)?'★':'☆';
+    fav.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggleFavourite(id);fav.textContent=favourites.includes(id)?'★':'☆';fav.setAttribute('aria-pressed',String(favourites.includes(id)));fav.setAttribute('aria-label',(favourites.includes(id)?'Remove from':'Add to')+' favourites');});
+    parent.append(fav);
+  }
+  function toggleFavourite(id){favourites=favourites.includes(id)?favourites.filter(x=>x!==id):[id,...favourites];write('ft-favourites',favourites);renderPersonal();}
+  function makeMini(info){
+    const a=document.createElement('a');a.className='personal-card';a.href=info.href;
+    const i=document.createElement('span');i.className='tool-icon';i.innerHTML=svg(info.id);
+    const t=document.createElement('span');t.textContent=info.name;
+    a.append(i,t);return a;
+  }
+  function renderPersonal(){
+    const cards=[...document.querySelectorAll('#toolGrid .tool-card')];
+    const all=cards.map(toolInfo);
+    const recentItems=recent.map(id=>all.find(x=>x.id===id)).filter(Boolean).slice(0,4);
+    const favItems=favourites.map(id=>all.find(x=>x.id===id)).filter(Boolean);
+    const rb=$('recentBlock'),fb=$('favouriteBlock'),section=$('personalTools');
+    $('recentGrid').replaceChildren(...recentItems.map(makeMini));
+    $('favouriteGrid').replaceChildren(...favItems.map(makeMini));
+    rb.hidden=!recentItems.length;fb.hidden=!favItems.length;section.hidden=!recentItems.length&&!favItems.length;
+    $('favouriteCount').textContent=favItems.length?String(favItems.length):'';
+  }
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('#toolGrid .tool-card');
+    if(!a)return;
+    const id=toolId(a);recent=[id,...recent.filter(x=>x!==id)].slice(0,8);write('ft-recent',recent);
+  });
+  const grid=$('toolGrid');
+  if(grid){
+    const decorate=()=>{grid.querySelectorAll(':scope > .tool-card').forEach(decorateCard);renderPersonal();};
+    new MutationObserver(decorate).observe(grid,{childList:true});
+    decorate();
+  }
+  document.querySelectorAll('.quick-pick-icon,.feature-icon').forEach(el=>{
+    const a=el.closest('a'),id=a?toolId(a):'';
+    el.innerHTML=svg(id);
+    el.setAttribute('aria-hidden','true');
+  });
+  document.querySelectorAll('.feature').forEach(el=>{
+    const count=Number((el.querySelector('[data-count]')?.textContent||'0').split(' ')[0]);
+    if(count<2)el.hidden=true;
+  });
+  document.querySelectorAll('.filter').forEach(b=>{
+    const match=document.querySelector('.feature[data-jump="'+CSS.escape(b.dataset.filter)+'"]');
+    const count=Number((match?.querySelector('[data-count]')?.textContent||'0').split(' ')[0]);
+    if(b.dataset.filter!=='All'&&count<2)b.hidden=true;
+  });
+  const toggle=$('themeToggle');
+  if(toggle){
+    const saved=localStorage.getItem('ft-theme');
+    if(saved==='dark')document.documentElement.dataset.theme='dark';
+    const update=()=>{const dark=document.documentElement.dataset.theme==='dark';toggle.textContent=dark?'☼':'◐';toggle.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');};
+    update();toggle.addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='dark';if(dark)document.documentElement.dataset.theme='dark';else delete document.documentElement.dataset.theme;try{localStorage.setItem('ft-theme',dark?'dark':'light')}catch(_){}update();});
+  }
+})();
+</script>
+
 </body>
 </html>
