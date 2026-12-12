@@ -55,6 +55,30 @@
         "@type": "Answer",
         "text": "Update either date and calculate again to get the difference for the new date range."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the result include both dates?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It reports elapsed days. Add one for an inclusive count when both endpoints are included."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it account for leap years?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. February 29 is included when the selected range crosses a leap day."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I reverse the dates?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The elapsed difference remains the same; the result identifies which date is later."
+      }
     }
   ]
 }
@@ -102,11 +126,15 @@
   <div class="wrap">
     <h2 id="seo-guide-title">How to count days between two dates</h2>
     <p>A days-between-dates calculator helps you find the calendar-day difference between a start date and an end date. It is handy for trip planning, project timelines, countdowns, booking windows and checking how much time has passed between events.</p>
+    <div class="seo-guide-detail"><h3>How date differences are counted</h3><p>Choose a start date and an end date to calculate elapsed calendar days. For example, March 1 to March 5 is 4 elapsed days, not 5 inclusive calendar dates.</p><h3>Plan with date ranges</h3><p>Leap days are included automatically when a selected range crosses February 29. For official deadlines or eligibility rules, follow the organisation’s stated counting method because some count dates inclusively.</p></div>
     <div class="seo-faq ft-faq-list" data-faq="true">
       <h2>Quick answers to common questions</h2>
       <details class="ft-faq-item"><summary>Does the calculator work across different months and years?</summary><p>Yes. Enter the start and end dates, even if they fall in different months or years, and the calculator determines the date difference.</p></details>
       <details class="ft-faq-item"><summary>Can I use it to plan a deadline?</summary><p>Yes. You can compare a starting date with a deadline to understand the number of days between them.</p></details>
       <details class="ft-faq-item"><summary>What happens when I change either date?</summary><p>Update either date and calculate again to get the difference for the new date range.</p></details>
+      <details class="ft-faq-item"><summary>Does the result include both dates?</summary><p>No. It reports elapsed days. Add one for an inclusive count when both endpoints are included.</p></details>
+      <details class="ft-faq-item"><summary>Does it account for leap years?</summary><p>Yes. February 29 is included when the selected range crosses a leap day.</p></details>
+      <details class="ft-faq-item"><summary>What if I reverse the dates?</summary><p>The elapsed difference remains the same; the result identifies which date is later.</p></details>
     </div>
   </div>
 </section>
