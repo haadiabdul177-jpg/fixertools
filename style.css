@@ -1557,3 +1557,7 @@ body[data-page="index"] .navlinks a:hover,body[data-page="index"] .navlinks a.on
 body[data-page="index"] .filter:hover,body[data-page="index"] .filter.active{border-color:#3978d8;background:#edf4ff;color:#326dc1}
 body[data-page="index"] .feature small,body[data-page="index"] .tool-link,body[data-page="index"] .quick-picks-more,body[data-page="index"] footer a{color:#3978d8}
 body[data-page="index"] .secondary:hover{border-color:#a9c5ed;background:#f4f8ff;color:#326dc1!important}
+
+body[data-page="index"] a{color:#2867d8}
+body[data-page="index"] a:hover{color:#1f56bd}
+body[data-page="index"] .quick-pick-arrow:after{content:"→"}
