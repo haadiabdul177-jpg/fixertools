@@ -105,7 +105,7 @@ function calculateDays() {
   var start = new Date(document.getElementById('start-date').value);
   var end = new Date(document.getElementById('end-date').value);
   
-  if (!start || !end) {
+  if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) {
     showError('Please enter both dates.');
     return;
   }
