@@ -2471,3 +2471,81 @@ html body[data-page="youtube-thumbnail-downloader"] main#main-content>section su
  html body[data-page="youtube-thumbnail-downloader"] .ytd-info .btn{width:100%}
  html body[data-page="youtube-thumbnail-downloader"] main#main-content>section{margin:30px 0;padding-top:24px}
 }
+
+
+/* JSON Formatter — refined breadcrumb and hero label */
+html body[data-page="json-formatter"] .hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:clamp(30px,5vw,54px);
+  border:1px solid #dbe7f5;border-radius:26px;
+  background:
+    radial-gradient(circle at 92% 8%,rgba(124,58,237,.09),transparent 26%),
+    radial-gradient(circle at 4% 100%,rgba(37,99,235,.09),transparent 34%),
+    linear-gradient(135deg,#ffffff 0%,#f7faff 58%,#f1f5ff 100%);
+  box-shadow:0 18px 48px rgba(30,64,125,.08);
+}
+html body[data-page="json-formatter"] .hero:after{
+  content:"{}";position:absolute;z-index:-1;right:clamp(18px,5vw,58px);top:50%;
+  transform:translateY(-50%) rotate(-7deg);display:grid;place-items:center;
+  width:clamp(105px,16vw,170px);height:clamp(105px,16vw,170px);
+  border:1px solid rgba(37,99,235,.10);border-radius:28px;
+  background:linear-gradient(145deg,rgba(37,99,235,.055),rgba(124,58,237,.035));
+  color:rgba(37,99,235,.10);font:800 clamp(42px,7vw,72px)/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:-8px;pointer-events:none;
+}
+html body[data-page="json-formatter"] .hero .crumbs{
+  position:relative;z-index:1;display:flex;align-items:center;flex-wrap:wrap;gap:8px;
+  margin:0 0 25px;padding:0;color:#64748b;font-size:12.5px;font-weight:600;
+}
+html body[data-page="json-formatter"] .hero .crumbs a{
+  display:inline-flex;align-items:center;min-height:30px;padding:5px 10px;
+  border:1px solid #e2e8f0;border-radius:8px;background:rgba(255,255,255,.82);
+  color:#52647a;text-decoration:none;transition:all .18s ease;
+}
+html body[data-page="json-formatter"] .hero .crumbs a:hover{
+  border-color:#bfdbfe;background:#eff6ff;color:#1d4ed8;
+}
+html body[data-page="json-formatter"] .hero .crumbs i{
+  margin:0 1px;color:#94a3b8;font-size:17px;font-style:normal;line-height:1;
+}
+html body[data-page="json-formatter"] .hero .crumbs b{
+  display:inline-flex;align-items:center;min-height:30px;padding:5px 11px;
+  border:1px solid #c7d2fe;border-radius:8px;background:#eef2ff;
+  color:#3730a3;font-weight:750;
+}
+html body[data-page="json-formatter"] .hero .badge{
+  position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;
+  margin:0 0 17px;padding:8px 12px;border:1px solid #c7d2fe;border-radius:30px;
+  background:linear-gradient(110deg,#eef2ff,#f5f3ff);color:#4338ca;
+  font-size:10.5px;font-weight:850;letter-spacing:.075em;
+  box-shadow:0 3px 10px rgba(79,70,229,.055);
+}
+html body[data-page="json-formatter"] .hero .badge i{
+  width:7px;height:7px;flex:0 0 7px;border-radius:50%;
+  background:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,.12);
+}
+html body[data-page="json-formatter"] .hero .badge-sep{color:#a5b4fc;font-size:13px}
+html body[data-page="json-formatter"] .hero h1{
+  position:relative;z-index:1;max-width:740px;margin:0 0 13px;
+  color:#111827;font-size:clamp(36px,5.2vw,58px);line-height:1.07;
+  letter-spacing:-2px;font-weight:850;
+}
+html body[data-page="json-formatter"] .hero h1 .grad{
+  display:block;margin-top:7px;
+  background:linear-gradient(95deg,#2563eb,#7c3aed);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+}
+html body[data-page="json-formatter"] .hero .lead{
+  position:relative;z-index:1;max-width:620px;margin:0;
+  color:#5b6b80;font-size:15.5px;line-height:1.8;
+}
+@media(max-width:600px){
+  html body[data-page="json-formatter"] .hero{padding:25px 20px;border-radius:20px;margin:20px auto 30px}
+  html body[data-page="json-formatter"] .hero:after{right:-22px;opacity:.7}
+  html body[data-page="json-formatter"] .hero .crumbs{gap:5px;margin-bottom:21px;font-size:11px}
+  html body[data-page="json-formatter"] .hero .crumbs a,html body[data-page="json-formatter"] .hero .crumbs b{min-height:28px;padding:4px 7px}
+  html body[data-page="json-formatter"] .hero .badge{font-size:9px;letter-spacing:.055em}
+  html body[data-page="json-formatter"] .hero h1{font-size:clamp(33px,9vw,43px);letter-spacing:-1.5px}
+  html body[data-page="json-formatter"] .hero .lead{font-size:14px}
+}
