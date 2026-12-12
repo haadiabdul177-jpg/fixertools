@@ -462,6 +462,16 @@ body[data-page="cookie-policy"] .navlinks{display:flex;align-items:center;gap:30
 body[data-page="cookie-policy"] .nav-cta, body[data-page="cookie-policy"] .primary{background:linear-gradient(100deg,var(--teal),#7ad9f5);color:#07131d;font-weight:800;border:0;border-radius:10px;padding:11px 17px;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 26px #4de4ce20;font-size:15px;line-height:1.2;transition:transform .15s,filter .15s}
 body[data-page="cookie-policy"] .nav-cta:hover, body[data-page="cookie-policy"] .primary:hover{filter:brightness(1.06);transform:translateY(-1px)}
 body[data-page="cookie-policy"] .primary{min-height:48px;padding:12px 20px}
+
+/* Legal hero actions: clear, separated date and CTA row. */
+body[data-page="disclaimer"] .meta{display:inline-flex;align-items:center;gap:8px;min-height:34px;margin:20px 0 0;padding:7px 13px;border:1px solid var(--line);border-radius:30px;background:#ffffff06;color:var(--muted);font-size:13px;line-height:1.4}
+body[data-page="disclaimer"] .legal-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:18px}
+body[data-page="disclaimer"] .legal-actions a{min-height:46px;padding:11px 18px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:750;text-decoration:none;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+body[data-page="disclaimer"] .legal-actions a:hover{transform:translateY(-2px)}
+body[data-page="disclaimer"] .legal-actions .primary{box-shadow:0 8px 22px #4de4ce20}
+body[data-page="disclaimer"] .legal-actions .secondary{border:1px solid var(--line2);background:#ffffff06;color:#dbe4f5}
+body[data-page="disclaimer"] .legal-actions .secondary:hover{border-color:#4de4ce80;color:var(--teal);background:#4de4ce0d}
+@media(max-width:520px){body[data-page="disclaimer"] .legal-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}body[data-page="disclaimer"] .legal-actions a{padding:10px 12px;font-size:13px}}
 </style>
 </head>
 <body data-page="disclaimer">
@@ -480,10 +490,10 @@ body[data-page="cookie-policy"] .primary{min-height:48px;padding:12px 20px}
 <div class="eyebrow"><span class="dot"></span> Legal</div>
 <h1><span class="gradient">Disclaimer</span></h1>
 <p class="lead">Our tools are built to be helpful, but they are for general use. Here is what that means for you.</p>
-<div class="meta">🗓️ Last updated: December 12, 2026<div class="badges"><a class="primary" href="/#tools">Explore free tools &rarr;</a><a class="secondary" href="/contact">Ask a question</a></div>
-</div>
+<div class="meta">🗓️ Last updated: December 12, 2026</div>
+<div class="badges legal-actions"><a class="primary" href="/#tools">Explore free tools &rarr;</a><a class="secondary" href="/contact">Contact us</a></div>
 <div class="wrap">
-<div aria-label="Summary" class="summary s3"><div class="sum"><i>📘</i><b>General information</b><p>Tools provide general utility and informational outputs.</p></div><div class="sum"><i>✓</i><b>Verify results</b><p>Check important calculations with reliable sources.</p></div><div class="sum"><i>🧭</i><b>Your decisions</b><p>You remain responsible for decisions and actions.</p></div></div><div class="legal">
+<div aria-label="Key points" class="summary s3"><div class="sum"><i>✅</i><b>Free to use</b><p>Access the tools without creating an account.</p></div><div class="sum"><i>⚖️</i><b>Use responsibly</b><p>Follow the rules and respect applicable laws.</p></div><div class="sum"><i>🔎</i><b>Check key results</b><p>Review important outputs before relying on them.</p></div></div><div class="legal">
 <nav aria-label="On this page" class="toc" id="toc"><div class="toc-title">On this page</div><a href="#general">General information</a><a href="#accuracy">No guarantee</a><a href="#verify">Verify important results</a><a href="#responsibility">Responsibility</a><a href="#risk">Use at your own risk</a><a href="#links">External links</a><a href="#contact">Contact</a></nav>
 <article class="doc"><section id="general"><h2><span class="n">1</span>General information</h2><p>The information and tools provided by FixerTools are intended for general informational and utility purposes.</p></section><section id="accuracy"><h2><span class="n">2</span>No guarantee</h2><p>We make reasonable efforts to maintain our tools, but we do not guarantee their accuracy, reliability, completeness or availability.</p></section><section id="verify"><h2><span class="n">3</span>Verify important results</h2><p>Users should independently verify important calculations, conversions and generated results before relying on them.</p><div class="callout"><b>Not professional advice:</b> tools such as the BMI, Loan EMI, GST and Percentage calculators give estimates only. They are not medical, financial, tax or legal advice. Please consult a qualified professional for important decisions.</div></section><section id="responsibility"><h2><span class="n">4</span>Responsibility</h2><p>FixerTools is not responsible for decisions made solely on the basis of results generated by its tools.</p></section><section id="risk"><h2><span class="n">5</span>Use at your own risk</h2><p>Use of the website is at your own discretion and risk, subject to applicable law.</p></section><section id="links"><h2><span class="n">6</span>External links</h2><p>Our website may contain links to other websites. We do not endorse or take responsibility for their content.</p></section><section id="contact"><h2><span class="n">7</span>Contact</h2><p>For questions, write to <a href="mailto:supportfixertools@gmail.com">supportfixertools@gmail.com</a> or use our <a href="/contact">contact page</a>.</p></section></article>
 </div>
