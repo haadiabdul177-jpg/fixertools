@@ -156,6 +156,19 @@ body[data-page="bmi-calculator"] #calcForm .btn.ghost:hover{
   body[data-page="bmi-calculator"] .calc-card *,
   body[data-page="bmi-calculator"] .calc-card *:before{transition:none!important}
 }
+
+/* BMI breadcrumb: clean, spaced navigation matching the premium tool UI */
+body[data-page="bmi-calculator"] .crumbs{
+  display:flex;align-items:center;flex-wrap:wrap;gap:9px;
+  margin:0 0 28px;padding:10px 2px 12px;line-height:1.7;
+  color:#718198;font-size:13px;font-weight:650;
+}
+body[data-page="bmi-calculator"] .crumbs a{
+  color:#3978a8;text-decoration:none;transition:color .18s ease;
+}
+body[data-page="bmi-calculator"] .crumbs a:hover{color:#168f9b;text-decoration:underline}
+body[data-page="bmi-calculator"] .crumbs i{color:#a5b5c3;font-style:normal;font-size:17px}
+body[data-page="bmi-calculator"] .crumbs b{color:#29465f;font-weight:800}
 </style></head>
 <body data-page="bmi-calculator">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -192,23 +205,23 @@ body[data-page="bmi-calculator"] #calcForm .btn.ghost:hover{
 <button type="button" data-unit="imperial">Imperial (ft, lb)</button>
 </div>
 <div class="fld">
-<label class="lab" for="hCm">Height <span>cm</span></label>
+<label class="lab" for="hCm">Height</label>
 <div class="amt"><input id="hCm" min="50" max="250" placeholder="e.g. 170" type="number"/><b>cm</b></div>
 </div>
 <div class="fld">
-<label class="lab" for="wKg">Weight <span>kg</span></label>
+<label class="lab" for="wKg">Weight</label>
 <div class="amt"><input id="wKg" min="10" max="300" placeholder="e.g. 65" type="number"/><b>kg</b></div>
 </div>
 <div class="fld">
-<label class="lab" for="hFt">Height <span>ft</span></label>
+<label class="lab" for="hFt">Height</label>
 <div class="amt"><input id="hFt" min="2" max="8" placeholder="e.g. 5" type="number"/><b>ft</b></div>
 </div>
 <div class="fld">
-<label class="lab" for="hIn">Height <span>in</span></label>
+<label class="lab" for="hIn">Height</label>
 <div class="amt"><input id="hIn" min="0" max="11" placeholder="e.g. 7" type="number"/><b>in</b></div>
 </div>
 <div class="fld">
-<label class="lab" for="wLb">Weight <span>lb</span></label>
+<label class="lab" for="wLb">Weight</label>
 <div class="amt"><input id="wLb" min="20" max="600" placeholder="e.g. 150" type="number"/><b>lb</b></div>
 </div>
 <button class="btn main" type="submit">Calculate BMI</button>
