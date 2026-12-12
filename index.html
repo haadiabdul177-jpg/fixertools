@@ -178,13 +178,10 @@
     const shell=document.createElement('article');shell.className='tool-card-wrap';
     const a=document.createElement('a');a.className='tool-card';a.dataset.category=t.cat;a.href=t.href;
     const i=document.createElement('span');i.className='tool-icon';i.innerHTML=icon(iconFor(t.id,t.cat));
-    const meta=document.createElement('span');meta.className='tool-card-meta';
-    if(['age-calculator','qr-code-generator','image-compressor','pdf-compressor','json-formatter','bmi-calculator'].includes(t.id)){const b=document.createElement('span');b.className='tool-badge popular';b.textContent='Popular';meta.append(b)}
-    if(['age-difference-calculator','discount-calculator','tip-calculator','text-reverser'].includes(t.id)){const b=document.createElement('span');b.className='tool-badge new';b.textContent='New';meta.append(b)}
     const h=document.createElement('h3');h.textContent=t.name;
     const p=document.createElement('p');p.textContent=t.desc;
     const l=document.createElement('span');l.className='tool-link';l.innerHTML='Use tool <span aria-hidden="true">→</span>';
-    a.append(i,meta,h,p,l);
+    a.append(i,h,p,l);
     const fav=document.createElement('button');fav.type='button';fav.className='favorite-btn';fav.setAttribute('aria-label','Add '+t.name+' to favourites');fav.setAttribute('aria-pressed',String(favourites.includes(t.id)));fav.textContent=favourites.includes(t.id)?'★':'☆';
     fav.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggleFavourite(t.id,fav,t.name)});
     a.addEventListener('click',()=>recordRecent(t.id));
