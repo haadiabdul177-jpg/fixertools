@@ -333,3 +333,88 @@ body[data-page] .topbar .menu-btn{background:#fff!important;color:var(--ft-navy)
   body[data-page] .topbar .nav-cta{display:none!important}
   body[data-page] .topbar .menu-btn{display:grid!important}
 }
+
+
+/* ==========================================================
+   SITE-WIDE FLUID LAYOUT SAFEGUARD
+   Keep every page fitted to the available viewport, including
+   when mobile browser zoom changes the CSS viewport width.
+   Preserve desktop max-widths and existing visual styling.
+   ========================================================== */
+html,
+body[data-page] {
+  width: 100%;
+  max-width: 100%;
+}
+
+body[data-page] {
+  min-width: 0;
+}
+
+body[data-page] .wrap {
+  width: min(var(--ft-width, 1160px), calc(100% - 32px));
+  max-width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+}
+
+body[data-page] .narrow {
+  width: min(860px, calc(100% - 32px));
+  max-width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+}
+
+body[data-page] :where(main, section, header, footer, .phero, .page-hero, .panel, .card, .calc-card, .tool-panel, .doc, .legal-wrap) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+body[data-page] :where(.grid, .tool, .tool-ui, .form-grid, .two, .contact-grid, .steps, .features, .tool-grid, .dock-grid, .tiles, .ytd-grid) > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+body[data-page] :where(img, video, canvas, iframe, svg) {
+  max-width: 100%;
+}
+
+body[data-page] :where(input, select, textarea, button) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 900px) {
+  body[data-page] :where(.grid, .tool-grid, .features, .steps, .tiles, .ytd-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body[data-page] :where(.tool, .tool-ui, .form-grid, .two, .contact-grid, .legal-wrap) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  body[data-page] .wrap,
+  body[data-page] .narrow {
+    width: calc(100% - 28px);
+  }
+
+  body[data-page] :where(.grid, .tool-grid, .features, .steps, .tiles, .ytd-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body[data-page] :where(.tool, .tool-ui, .form-grid, .two, .contact-grid, .legal-wrap) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  body[data-page] :where(.panel, .card, .calc-card, .tool-panel) {
+    max-width: 100%;
+  }
+
+  body[data-page] :where(pre, .tablewrap, .table-wrap) {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
