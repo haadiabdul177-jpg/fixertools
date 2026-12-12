@@ -179,8 +179,8 @@ function addFiles(fl){
 }
 function load(it){
   var img=new Image();it.srcUrl=URL.createObjectURL(it.file);
-  img.onload=function(){it.img=img;it.w=img.naturalWidth;it.h=img.naturalHeight;it.state='queued';render();schedule(0)};
-  img.onerror=function(){it.state='error';it.err='Could not open this image. It may be damaged or in an unsupported format.';it.dirty=false;render()};
+  img.onload=function(){it.img=img;it.w=img.naturalWidth;it.h=img.naturalHeight;if(!it.w||!it.h||it.w*it.h>40000000){it.state='error';it.err='This image is too large to process safely (maximum 40 megapixels).';it.dirty=false;URL.revokeObjectURL(it.srcUrl);it.srcUrl=null;render();return;}it.state='queued';render();schedule(0)};
+  img.onerror=function(){it.state='error';it.err='Could not open this image. It may be damaged or in an unsupported format.';it.dirty=false;if(it.srcUrl){URL.revokeObjectURL(it.srcUrl);it.srcUrl=null;}render()};
   img.src=it.srcUrl;
 }
 
@@ -298,9 +298,24 @@ dlall.addEventListener('click',async function(){
     {name: 'Image Compressor', url: '/image-compressor', desc: 'Reduce image file size for easier sharing and upload.'},
     {name: 'QR Code Generator', url: '/qr-code-generator', desc: 'Create a QR code from text or a website link.'}
   ];
-  const relatedContainer = document.createElement('div');
+  const relatedContainer = document.createElement('section');
   relatedContainer.className = 'related-tools-section';
-  relatedContainer.innerHTML = '<h3>Related Tools</h3><ul>' + relatedTools.map(t=>`<li><a href="${t.url}" style="color:var(--ink);text-decoration:none;font-weight:600;display:block;padding:8px 0;">${t.name}</a><span style="color:var(--muted);font-size:.85rem;">${t.desc}</span></a>`).join('') + '</ul>';
+  const heading = document.createElement('h3');
+  heading.textContent = 'Related Tools';
+  const list = document.createElement('ul');
+  relatedTools.forEach(function (tool) {
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = tool.url;
+    link.textContent = tool.name;
+    link.style.cssText = 'color:var(--ink);text-decoration:none;font-weight:600;display:block;padding:8px 0;';
+    const description = document.createElement('span');
+    description.textContent = tool.desc;
+    description.style.cssText = 'color:var(--muted);font-size:.85rem;';
+    item.append(link, description);
+    list.appendChild(item);
+  });
+  relatedContainer.append(heading, list);
   const main = document.querySelector('main');
   if(main) main.appendChild(relatedContainer);
 })();
