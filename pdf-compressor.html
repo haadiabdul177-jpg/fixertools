@@ -76,6 +76,13 @@ body[data-page="pdf-compressor"] .drop b{display:block;font-size:18px;margin-bot
 body[data-page="pdf-compressor"] .drop .primary{margin-top:16px;pointer-events:none}
 @media(hover:none){body[data-page="pdf-compressor"] .drop .dd{display:none}}
 body[data-page="pdf-compressor"] .fmeta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;margin-top:14px;font-size:13px;color:#aab7cc}
+body[data-page="pdf-compressor"] .pdf-preview{margin-top:14px;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:#0b1324}
+body[data-page="pdf-compressor"] .pdf-preview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+body[data-page="pdf-compressor"] .pdf-preview-name{min-width:0;overflow-wrap:anywhere;font-size:13px;font-weight:750;color:var(--text)}
+body[data-page="pdf-compressor"] .pdf-preview-frame{display:block;width:100%;height:420px;border:0;background:#fff}
+body[data-page="pdf-compressor"] .pdf-preview-clear{border:1px solid #ff6b6b70;background:#ff6b6b12;color:#ffb3b3;border-radius:8px;padding:7px 11px;font-size:12px;font-weight:750;flex:none}
+body[data-page="pdf-compressor"] .pdf-preview-clear:hover{background:#ff6b6b25}
+@media(max-width:650px){body[data-page="pdf-compressor"] .pdf-preview-frame{height:320px}}
 body[data-page="pdf-compressor"] .fmeta b{color:var(--text)}
 body[data-page="pdf-compressor"] .fmeta .pdfbadge{color:var(--pdf);font-weight:800}
 /* compression level */
@@ -155,6 +162,10 @@ body[data-page="pdf-compressor"] .copyright{border-top:1px solid var(--line);mar
 <span class="primary" id="selectPdfLabel">Select PDF</span>
 </label>
 <input accept="application/pdf,.pdf" hidden="" id="file" type="file"/>
+<div class="pdf-preview" id="pdfPreview" hidden="">
+  <div class="pdf-preview-head"><span class="pdf-preview-name" id="previewName">Selected PDF</span><button class="pdf-preview-clear" id="clearPdf" type="button">Clear PDF</button></div>
+  <iframe class="pdf-preview-frame" id="pdfFrame" title="Selected PDF preview"></iframe>
+</div>
 <div class="fmeta" id="fmeta" hidden=""><span class="pdfbadge">PDF</span><span id="fname"></span><span>Original size: <b id="fsize"></b></span></div>
 
 <div class="lvl">
@@ -302,7 +313,7 @@ var LEVELS={
   high:{label:'High',scale:0.55,quality:0.45}
 };
 
-var state={file:null,level:'rec',busy:false,outBytes:null,outName:'',method:''};
+var state={file:null,level:'rec',busy:false,outBytes:null,outName:'',method:'',previewUrl:null};
 
 function fmt(b){if(b==null)return '—';if(b<1024)return b+' B';if(b<1048576)return (b/1024).toFixed(1)+' KB';return (b/1048576).toFixed(2)+' MB';}
 function pct(saved,orig){return orig>0?Math.max(0,Math.round(saved/orig*100)):0;}
@@ -314,18 +325,23 @@ function setProgress(p){$('progBar').style.width=p+'%';$('progTxt').textContent=
 
 function resetUI(){
   state.file=null;state.outBytes=null;state.outName='';state.method='';
-  $('file').value='';$('fmeta').hidden=true;$('result').hidden=true;$('selectPdfLabel').textContent='Select PDF';
+  if(state.previewUrl){URL.revokeObjectURL(state.previewUrl);state.previewUrl=null;}
+  $('file').value='';$('fmeta').hidden=true;$('pdfPreview').hidden=true;$('pdfFrame').removeAttribute('src');$('drop').hidden=false;$('result').hidden=true;$('selectPdfLabel').textContent='Select PDF';
   $('prog').hidden=true;$('progTxt').hidden=true;
   $('progBar').style.width='0%';clearMsg();
 }
 
 function setFile(file){
+  if(state.file){showMsg('Clear the selected PDF before choosing another file.','err');return;}
   var name=file.name,ext=(name.split('.').pop()||'').toLowerCase();
   if(file.type!=='application/pdf'&&ext!=='pdf'){showMsg('That file is not a PDF. Please choose a file that ends in .pdf.','err');return;}
   if(file.size>MAX_MB*1048576){showMsg('This PDF is larger than 50 MB. Please choose a smaller file.','err');return;}
   state.file=file;
   $('selectPdfLabel').textContent='Selected PDF';
   $('fname').textContent=name;$('fsize').textContent=fmt(file.size);$('fmeta').hidden=false;
+  $('previewName').textContent=name+' · '+fmt(file.size);
+  state.previewUrl=URL.createObjectURL(file);$('pdfFrame').src=state.previewUrl;
+  $('pdfPreview').hidden=false;$('drop').hidden=true;
   $('result').hidden=true;clearMsg();
 }
 
@@ -407,12 +423,13 @@ function download(){
 }
 
 $('file').addEventListener('change',function(){if(this.files&&this.files[0])setFile(this.files[0]);});
+$('clearPdf').addEventListener('click',resetUI);
 var drop=$('drop');
-drop.addEventListener('click',function(){$('file').click();});
-drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click();}});
+drop.addEventListener('click',function(){if(!state.file)$('file').click();});
+drop.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!state.file){e.preventDefault();$('file').click();}});
 ['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
 ['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
-drop.addEventListener('drop',function(e){var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f)setFile(f);});
+drop.addEventListener('drop',function(e){if(state.file)return;var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f)setFile(f);});
 
 var levelBtns=Array.prototype.slice.call(document.querySelectorAll('.levelbtn'));
 levelBtns.forEach(function(b){
