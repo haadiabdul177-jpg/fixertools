@@ -245,11 +245,11 @@
     if (!current || !TOOL_FAQS[current.id]) return;
     var main = document.getElementById("main-content");
     if (!main) return;
-    var hasFaq = main.querySelector(".faq, .ft-faq-section, [data-faq]");
+    var hasFaq = main.querySelector(".faq, .seo-faq, .ft-faq-list, .ft-faq-section, [data-faq]");
     if (!hasFaq) {
       var headings = main.querySelectorAll("h2,h3");
       for (var i = 0; i < headings.length; i++) {
-        if (/frequently asked questions|^faqs?$|^questions$/i.test((headings[i].textContent || "").trim())) { hasFaq = headings[i]; break; }
+        if (/frequently asked questions|common questions|^faqs?$|^questions$/i.test((headings[i].textContent || "").trim())) { hasFaq = headings[i]; break; }
       }
     }
     if (hasFaq) return;
@@ -286,7 +286,7 @@
   function addPolishStyles() {
     if (document.querySelector('link[data-ft-polish="true"]')) return;
     var link = document.createElement("link");
-    link.rel = "stylesheet"; link.href = "/tool-polish.css?v=20261212a";
+    link.rel = "stylesheet"; link.href = "/tool-polish.css?v=20261212b";
     link.setAttribute("data-ft-polish", "true"); document.head.appendChild(link);
   }
 
