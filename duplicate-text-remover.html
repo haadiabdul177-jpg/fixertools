@@ -93,18 +93,18 @@
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var mb=$('menuBtn'),sb=$('sidebar');
+  var mb=document.getElementById('menuBtn'),sb=document.getElementById('sidebar');
   function side(on){document.body.classList.toggle('side-open',on);sb.setAttribute('aria-hidden',String(!on));mb.setAttribute('aria-expanded',String(on));if(!on)mb.focus();}
-  mb.addEventListener('click',function(){side(true)});$('sideClose').addEventListener('click',function(){side(false)});$('overlay').addEventListener('click',function(){side(false)});
+  mb.addEventListener('click',function(){side(true)});document.getElementById('sideClose').addEventListener('click',function(){side(false)});document.getElementById('overlay').addEventListener('click',function(){side(false)});
   sb.addEventListener('click',function(e){if(e.target.closest('a'))side(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('side-open'))side(false)});
-  $('year').textContent=new Date().getFullYear();
+  document.getElementById('year').textContent=new Date().getFullYear();
 })();
 </script>
 <script>
 function removeDuplicates() {
-  var input = $('text-input').value;
-  var caseSensitive = $('case-sensitive').checked;
+  var input = document.getElementById('text-input').value;
+  var caseSensitive = document.getElementById('case-sensitive').checked;
   
   if (!input || input.trim() === '') {
     showError('Please enter some text.');
@@ -133,14 +133,14 @@ function removeDuplicates() {
   resultHtml += '<p>' + result + '</p>';
   resultHtml += '<p class="sub-text">Duplicate lines removed successfully</p></div>';
   
-  $('remove-result').innerHTML = resultHtml;
+  document.getElementById('remove-result').innerHTML = resultHtml;
   showSuccess('Duplicates removed successfully.');
 }
 
 function resetText() {
-  $('text-input').value = '';
-  $('case-sensitive').checked = true;
-  $('remove-result').innerHTML = '';
+  document.getElementById('text-input').value = '';
+  document.getElementById('case-sensitive').checked = true;
+  document.getElementById('remove-result').innerHTML = '';
   showSuccess('Form reset.');
 }
 
@@ -149,7 +149,7 @@ function showError(msg) {
 }
 
 function showSuccess(msg) {
-  var result = $('remove-result');
+  var result = document.getElementById('remove-result');
   if (result) {
     result.style.color = '#2ecc71';
   }

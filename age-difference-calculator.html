@@ -100,20 +100,20 @@
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var mb=$('menuBtn'),sb=$('sidebar');
+  var mb=document.getElementById('menuBtn'),sb=document.getElementById('sidebar');
   function side(on){document.body.classList.toggle('side-open',on);sb.setAttribute('aria-hidden',String(!on));mb.setAttribute('aria-expanded',String(on));if(!on)mb.focus();}
-  mb.addEventListener('click',function(){side(true)});$('sideClose').addEventListener('click',function(){side(false)});$('overlay').addEventListener('click',function(){side(false)});
+  mb.addEventListener('click',function(){side(true)});document.getElementById('sideClose').addEventListener('click',function(){side(false)});document.getElementById('overlay').addEventListener('click',function(){side(false)});
   sb.addEventListener('click',function(e){if(e.target.closest('a'))side(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('side-open'))side(false)});
-  $('year').textContent=new Date().getFullYear();
+  document.getElementById('year').textContent=new Date().getFullYear();
 })();
 </script>
 <script>
 function calculateAgeDifference() {
-  var dob1 = new Date($('person1-dob').value);
-  var dob2 = new Date($('person2-dob').value);
-  var name1 = $('person1-name').value || 'Person 1';
-  var name2 = $('person2-name').value || 'Person 2';
+  var dob1 = new Date(document.getElementById('person1-dob').value);
+  var dob2 = new Date(document.getElementById('person2-dob').value);
+  var name1 = document.getElementById('person1-name').value || 'Person 1';
+  var name2 = document.getElementById('person2-name').value || 'Person 2';
   
   if (!dob1 || !dob2) {
     showError('Please enter both dates of birth.');
@@ -129,7 +129,7 @@ function calculateAgeDifference() {
   resultHtml += '<p class="sub-text">Age difference between ' + name1 + ' and ' + name2 + '</p>';
   resultHtml += '<div class="details">' + (dob1 > dob2 ? name1 + ' is older' : name2 + ' is older') + '</div></div>';
   
-  $('age-difference-result').innerHTML = resultHtml;
+  document.getElementById('age-difference-result').innerHTML = resultHtml;
   showSuccess('Age difference calculated successfully.');
 }
 
@@ -148,7 +148,7 @@ function showError(msg) {
 
 function showSuccess(msg) {
   // Simple success feedback
-  var result = $('age-difference-result');
+  var result = document.getElementById('age-difference-result');
   if (result) {
     result.style.color = '#2ecc71';
   }
