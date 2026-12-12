@@ -31,8 +31,12 @@
       "url": "https://fixertools.online/age-calculator",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Any",
-      "description": "Calculate your exact age in years, months and days from your date of birth.",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      "description": "Free age calculator for exact age in years, months and days on any selected date, with total days, weeks, hours, minutes and birthday details.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
     },
     {
       "@type": "FAQPage",
@@ -40,22 +44,90 @@
         {
           "@type": "Question",
           "name": "How is my age calculated?",
-          "acceptedAnswer": { "@type": "Answer", "text": "The calculator counts the full years since your date of birth, then the remaining full months, and finally the leftover days up to the date you choose." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your age is the completed calendar time between your date of birth and the selected date. The calculator counts full years, then full months, then the remaining days."
+          }
         },
         {
           "@type": "Question",
-          "name": "Can I find my age on another date?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Change the 'Age at the date of' field to any past or future date and the result updates for that day." }
+          "name": "Can I calculate my age on a past or future date?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Choose any valid date in the Age as of field to see how old you were or will be on that date."
+          }
         },
         {
           "@type": "Question",
-          "name": "What if I was born on 29 February?",
-          "acceptedAnswer": { "@type": "Answer", "text": "In years that are not leap years, the calculator treats 28 February as your birthday." }
+          "name": "How do I calculate my age in days?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The total days figure counts every calendar day between your birth date and the selected date, including leap days."
+          }
         },
         {
           "@type": "Question",
-          "name": "Are my dates saved or uploaded?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. The dates you enter stay in your browser and are not uploaded or stored." }
+          "name": "Can I find my age in weeks, hours and minutes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The result includes total weeks, hours and minutes, calculated from the total number of complete calendar days."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the calculator handle leap years?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It includes February 29 in leap-year calculations. A February 29 birthday is treated as February 28 in non-leap years for the birthday countdown."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How are months with 28, 29, 30 or 31 days handled?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The calculator uses actual calendar month lengths rather than assuming every month has 30 days. Month-end dates are adjusted to the last valid day of the target month."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use this calculator for forms and eligibility cut-off dates?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can calculate completed age on a specified date. Always follow the exact reference date and rules stated by the organisation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the calculator show my next birthday?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The result shows your next birthday date, the number of days remaining and progress through the current birthday year."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I see the weekday I was born on?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The result includes the day of the week for your date of birth."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this calculator save or upload my date of birth?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The age calculation runs in your browser. Your entered dates are not sent to FixerTools or stored by this calculator."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why can two age calculators show a slightly different result?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Calculators may use different conventions for month-end dates and February 29 birthdays. FixerTools counts completed calendar years, months and days."
+          }
         }
       ]
     }
@@ -65,7 +137,7 @@
 
 <script src="./tools-data.js" defer></script>
 <script src="./tools.js" defer></script>
-<link href="/tool-layouts.css?v=20261212crumb1" rel="stylesheet"/><link href="/style.css?v=20261212faq1" rel="stylesheet"/>
+<link href="/tool-layouts.css?v=20261213age1" rel="stylesheet"/><link href="/style.css?v=20261213age1" rel="stylesheet"/><link href="/tool-polish.css?v=20261213age1" rel="stylesheet" data-ft-polish="true"/>
 <style>
 /* Matching premium birthday pills: breadcrumb + hero eyebrow */
 body[data-page="age-calculator"] .crumbs,
@@ -105,6 +177,74 @@ body[data-page="age-calculator"] .age-birthday-badge i{
   }
   body[data-page="age-calculator"] .crumbs{margin-bottom:16px}
 }
+
+/* Premium age page styles, scoped to preserve the rest of FixerTools. */
+body[data-page="age-calculator"] .hero{background:radial-gradient(circle at 8% 12%,rgba(67,198,173,.12),transparent 32%),radial-gradient(circle at 88% 10%,rgba(72,168,233,.12),transparent 30%),var(--ft-bg);padding:46px 0 54px}
+body[data-page="age-calculator"] .hero-grid{align-items:center;gap:clamp(28px,5vw,64px)}
+body[data-page="age-calculator"] .hero h1{max-width:680px;font-size:clamp(2.35rem,5vw,4rem);line-height:1.08;letter-spacing:-.055em;font-weight:850}
+body[data-page="age-calculator"] .hero h1 .grad{background:linear-gradient(100deg,var(--ft-teal),#48a8e9);-webkit-background-clip:text;background-clip:text;color:transparent}
+body[data-page="age-calculator"] .hero .lead{max-width:620px;font-size:clamp(1rem,1.6vw,1.12rem);line-height:1.8}
+body[data-page="age-calculator"] .age-hero-highlights{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+body[data-page="age-calculator"] .age-hero-highlights span{padding:8px 12px;border:1px solid #dce9ed;border-radius:999px;background:#fff;color:#31536a;font-size:12px;font-weight:700;box-shadow:0 4px 14px rgba(16,36,59,.045)}
+body[data-page="age-calculator"] .calc-card{border:1px solid #dce8ee;border-radius:22px;background:#fff;box-shadow:0 22px 60px rgba(16,36,59,.11);padding:clamp(20px,3vw,30px)}
+body[data-page="age-calculator"] .age-form-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#e3f7f3,#eaf4ff);font-size:23px}
+body[data-page="age-calculator"] .calc-card .field{margin-bottom:18px}
+body[data-page="age-calculator"] .calc-card .input{min-height:54px;border:1px solid #d7e3ea;border-radius:12px;background:#f8fbfd;box-shadow:none}
+body[data-page="age-calculator"] .calc-card .input:focus-within{border-color:var(--ft-teal);box-shadow:0 0 0 4px rgba(8,127,140,.1)}
+body[data-page="age-calculator"] .calc-card input{color:#13263d}
+body[data-page="age-calculator"] .btn-primary{background:linear-gradient(110deg,#087f8c,#239eaa);box-shadow:0 8px 20px rgba(8,127,140,.2)}
+body[data-page="age-calculator"] .btn-ghost{border:1px solid #dce6ec;background:#fff;color:#43566b}
+body[data-page="age-calculator"] .results{padding:34px 0 12px}
+body[data-page="age-calculator"] .age-card{border:1px solid #d8e9e9;border-radius:22px;background:linear-gradient(135deg,#fff 0%,#f1fbf9 100%);box-shadow:0 18px 44px rgba(16,36,59,.08);padding:clamp(22px,4vw,38px)}
+body[data-page="age-calculator"] .age-numbers{gap:12px}
+body[data-page="age-calculator"] .age-numbers .num{border:1px solid #dcebe9;border-radius:16px;background:#fff;padding:18px 10px;box-shadow:0 5px 18px rgba(16,36,59,.04)}
+body[data-page="age-calculator"] .age-numbers .num strong{color:#087f8c;font-size:clamp(2rem,4vw,3rem);font-weight:850}
+body[data-page="age-calculator"] .stats{gap:12px;margin-top:16px}
+body[data-page="age-calculator"] .stat{border:1px solid #e0e9ef;border-radius:14px;background:#fff;padding:16px;box-shadow:0 5px 16px rgba(16,36,59,.035)}
+body[data-page="age-calculator"] .stat span{color:#64788b;font-size:12px;font-weight:650}
+body[data-page="age-calculator"] .stat strong{display:block;color:#13263d;font-size:clamp(1.15rem,2vw,1.45rem);font-weight:800;overflow-wrap:anywhere}
+body[data-page="age-calculator"] .extras .box{border:1px solid #e0e9ef;border-radius:17px;background:#fff;box-shadow:0 8px 24px rgba(16,36,59,.045);padding:20px}
+body[data-page="age-calculator"] .age-result-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}
+body[data-page="age-calculator"] #ageActionStatus{color:#087f8c;font-size:13px;font-weight:700}
+body[data-page="age-calculator"] .age-guide{padding:48px 0}
+body[data-page="age-calculator"] .age-guide h2{font-size:clamp(1.55rem,3vw,2.1rem);margin:0 0 14px;letter-spacing:-.035em}
+body[data-page="age-calculator"] .age-section-kicker{margin:0 0 8px;color:#087f8c;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+body[data-page="age-calculator"] .age-section-intro{max-width:780px;margin:0 0 24px;font-size:16px;line-height:1.8}
+body[data-page="age-calculator"] .age-guide p{line-height:1.8}
+body[data-page="age-calculator"] .age-guide-soft{background:linear-gradient(180deg,#eef7f8,#f6f8fb);border-block:1px solid #e3edf0}
+body[data-page="age-calculator"] .age-steps,body[data-page="age-calculator"] .age-fact-grid,body[data-page="age-calculator"] .age-use-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+body[data-page="age-calculator"] .age-step,body[data-page="age-calculator"] .age-fact-grid article,body[data-page="age-calculator"] .age-use-grid article{padding:21px;border:1px solid #dfe9ee;border-radius:17px;background:#fff;box-shadow:0 8px 24px rgba(16,36,59,.045)}
+body[data-page="age-calculator"] .age-step>span{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#e5f6f2;color:#087f8c;font-weight:850}
+body[data-page="age-calculator"] .age-step h3,body[data-page="age-calculator"] .age-fact-grid h3,body[data-page="age-calculator"] .age-use-grid h3{margin:13px 0 6px;font-size:17px}
+body[data-page="age-calculator"] .age-step p,body[data-page="age-calculator"] .age-fact-grid p,body[data-page="age-calculator"] .age-use-grid p{margin:0;font-size:14px}
+body[data-page="age-calculator"] .age-content-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:28px;align-items:start}
+body[data-page="age-calculator"] .age-example{padding:24px;border:1px solid #d9e8ed;border-radius:18px;background:#fff;box-shadow:0 10px 30px rgba(16,36,59,.06)}
+body[data-page="age-calculator"] .age-example-label{color:#087f8c;font-size:11px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
+body[data-page="age-calculator"] .age-example h3{margin:8px 0 16px;font-size:19px}
+body[data-page="age-calculator"] .age-example dl{margin:0}
+body[data-page="age-calculator"] .age-example dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #edf1f4}
+body[data-page="age-calculator"] .age-example dt{color:#68798d}
+body[data-page="age-calculator"] .age-example dd{margin:0;color:#14263d;font-weight:750;text-align:right}
+body[data-page="age-calculator"] .age-example .age-example-result dd{color:#087f8c}
+body[data-page="age-calculator"] .age-example>p{font-size:13px}
+body[data-page="age-calculator"] .age-table-wrap{overflow-x:auto;border:1px solid #dfe8ee;border-radius:15px;background:#fff}
+body[data-page="age-calculator"] .age-reference-table{width:100%;border-collapse:collapse;min-width:520px}
+body[data-page="age-calculator"] .age-reference-table th,body[data-page="age-calculator"] .age-reference-table td{padding:13px 16px;border-bottom:1px solid #edf1f4;text-align:left}
+body[data-page="age-calculator"] .age-reference-table th{background:#eef7f8;color:#24465a;font-size:13px}
+body[data-page="age-calculator"] .age-reference-table td{color:#526579}
+body[data-page="age-calculator"] .age-table-note,body[data-page="age-calculator"] .age-disclaimer{font-size:13px}
+body[data-page="age-calculator"] .age-fact-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+body[data-page="age-calculator"] .age-fact-icon{font-size:22px}
+body[data-page="age-calculator"] .age-use-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+body[data-page="age-calculator"] .age-faq-section .faq{display:grid;gap:10px}
+body[data-page="age-calculator"] .age-faq-section .faq details{border:1px solid #dfe8ee;border-radius:14px;background:#fff;padding:0 18px;box-shadow:0 4px 14px rgba(16,36,59,.035)}
+body[data-page="age-calculator"] .age-faq-section .faq summary{padding:17px 28px 17px 0;color:#172b40;font-weight:750;cursor:pointer}
+body[data-page="age-calculator"] .age-faq-section .faq details p{margin:0;padding:0 0 17px;color:#5e7184;font-size:14px}
+body[data-page="age-calculator"] .age-faq-section .faq summary i{float:right;color:#087f8c}
+body[data-page="age-calculator"] [hidden]{display:none!important}
+@media(max-width:800px){body[data-page="age-calculator"] .age-content-grid,body[data-page="age-calculator"] .age-steps,body[data-page="age-calculator"] .age-fact-grid{grid-template-columns:1fr}}
+@media(max-width:560px){body[data-page="age-calculator"] .hero{padding:30px 0 38px}body[data-page="age-calculator"] .age-use-grid{grid-template-columns:1fr}body[data-page="age-calculator"] .age-result-actions .btn{flex:1 1 130px}body[data-page="age-calculator"] .age-guide{padding:36px 0}body[data-page="age-calculator"] .age-example dl div{align-items:flex-start;flex-direction:column;gap:2px}body[data-page="age-calculator"] .age-example dd{text-align:left}}
+
 </style>
 </head>
 <body data-page="age-calculator">
@@ -184,14 +324,14 @@ body[data-page="age-calculator"] .age-birthday-badge i{
 <div class="num"><strong id="rMonths">0</strong><span>Months</span></div>
 <div class="num"><strong id="rDays">0</strong><span>Days</span></div>
 </div>
-<p class="age-sub" id="ageSub"></p>
+<p class="age-sub" id="ageSub"></p><div class="age-result-actions"><button class="btn btn-primary" id="copyAgeResult" type="button">Copy result</button><button class="btn btn-ghost" id="shareAgeResult" type="button">Share result</button><span id="ageActionStatus" role="status" aria-live="polite"></span></div>
 </div>
 <div class="stats">
 <div class="stat"><span>Total months</span><strong id="sMonths">0</strong></div>
 <div class="stat"><span>Total weeks</span><strong id="sWeeks">0</strong></div>
 <div class="stat"><span>Total days</span><strong id="sDays">0</strong></div>
 <div class="stat"><span>Total hours</span><strong id="sHours">0</strong></div>
-<div class="stat"><span>Total minutes</span><strong id="sMinutes">0</strong></div>
+<div class="stat"><span>Total minutes</span><strong id="sMinutes">0</strong></div><div class="stat"><span>Total seconds</span><strong id="sSeconds">0</strong></div>
 <div class="stat"><span>Born on a</span><strong id="sWeekday">-</strong></div>
 </div>
 <p class="note">Hours and minutes are counted from whole days.</p>
@@ -216,39 +356,23 @@ body[data-page="age-calculator"] .age-birthday-badge i{
 </div>
 </div>
 </section>
-<!-- ================= INFO ================= -->
-<section class="section">
-<div class="container">
-<h2>How the age calculator works</h2>
-<div class="prose">
-<p>The calculator counts the <strong>full years</strong> between your date of birth and the date you choose, then the <strong>full months</strong> left over, and finally the remaining <strong>days</strong>. By default it uses today's date, so the result is your age right now.</p>
-<p>You can also change the second date to find an age on any day in the past or future, such as a school admission cut-off or a document deadline. To compare two birthdays, try the <a href="/age-difference-calculator">Age Difference Calculator</a>; to count the days between dates, use the <a href="/days-between-dates">Days Between Dates Calculator</a>.</p>
-</div>
-</div>
-</section>
-<section class="section">
-<div class="container">
-<h2>Quick answers to common questions</h2>
-<div class="faq">
-<details>
-<summary>How is my age calculated? <i class="fa-solid fa-chevron-down"></i></summary>
-<p>The calculator counts the full years since your date of birth, then the remaining full months, and finally the leftover days up to the date you choose.</p>
-</details>
-<details>
-<summary>Can I find my age on another date? <i class="fa-solid fa-chevron-down"></i></summary>
-<p>Yes. Change the "Age at the date of" field to any past or future date and the result updates for that day.</p>
-</details>
-<details>
-<summary>What if I was born on 29 February? <i class="fa-solid fa-chevron-down"></i></summary>
-<p>In years that are not leap years, the calculator treats 28 February as your birthday.</p>
-</details>
-<details>
-<summary>Are my dates saved or uploaded? <i class="fa-solid fa-chevron-down"></i></summary>
-<p>No. The dates you enter stay in your browser and are not uploaded or stored.</p>
-</details>
-</div>
-</div>
-</section>
+
+<section class="section age-guide"><div class="container"><p class="age-section-kicker">Simple, calendar-based results</p><h2>How to calculate your age</h2><p class="age-section-intro">Enter your date of birth and choose a reference date. FixerTools counts completed calendar years, full months and remaining days instead of estimating with 365 days per year.</p><div class="age-steps"><article class="age-step"><span>01</span><h3>Enter your date of birth</h3><p>Use the date shown on your birth certificate or official record.</p></article><article class="age-step"><span>02</span><h3>Choose an age-as-of date</h3><p>Keep today's date for your current age, or select a past or future date.</p></article><article class="age-step"><span>03</span><h3>Calculate your exact age</h3><p>See completed years, months and days, plus totals and birthday details.</p></article></div></div></section>
+<section class="section age-guide age-guide-soft"><div class="container age-content-grid"><div><p class="age-section-kicker">The calculation method</p><h2>How age is calculated from date of birth</h2><p>The calculator finds complete years between the two dates, checks whether the birthday has passed in the reference year, counts complete calendar months after the latest birthday and then counts the remaining days.</p><p>Simply subtracting birth year from current year can be incorrect: if the birthday has not happened yet, completed age is one year lower. Calendar arithmetic also matters because months have different lengths and leap years add an extra day in February.</p></div><aside class="age-example"><span class="age-example-label">Worked example</span><h3>Age from a sample date of birth</h3><dl><div><dt>Date of birth</dt><dd>June 15, 2000</dd></div><div><dt>Age calculated on</dt><dd>September 1, 2026</dd></div><div class="age-example-result"><dt>Exact age</dt><dd>26 years, 2 months, 17 days</dd></div></dl><p>The person completed 26 years on June 15, 2026. The remaining calendar period is 2 full months and 17 days.</p></aside></div></section>
+<section class="section age-guide"><div class="container"><h2>Age in years, months, weeks and days</h2><p class="age-section-intro">These rounded examples provide a quick reference. Your exact totals depend on your birth date and leap years, so use the calculator above for a personal result.</p><div class="age-table-wrap"><table class="age-reference-table"><thead><tr><th>Completed age</th><th>Total months</th><th>Approx. weeks</th><th>Approx. days</th></tr></thead><tbody><tr><td>1 year</td><td>12</td><td>52</td><td>365</td></tr><tr><td>5 years</td><td>60</td><td>261</td><td>1,826</td></tr><tr><td>10 years</td><td>120</td><td>522</td><td>3,653</td></tr><tr><td>18 years</td><td>216</td><td>939</td><td>6,574</td></tr><tr><td>21 years</td><td>252</td><td>1,096</td><td>7,670</td></tr><tr><td>25 years</td><td>300</td><td>1,304</td><td>9,131</td></tr><tr><td>30 years</td><td>360</td><td>1,565</td><td>10,958</td></tr><tr><td>40 years</td><td>480</td><td>2,087</td><td>14,610</td></tr><tr><td>50 years</td><td>600</td><td>2,609</td><td>18,263</td></tr></tbody></table></div><p class="age-table-note">Week and day figures are approximate averages; your result uses the actual dates.</p></div></section>
+<section class="section age-guide age-guide-soft"><div class="container"><h2>Leap years, month lengths and completed age</h2><div class="age-fact-grid"><article><span class="age-fact-icon">🗓️</span><h3>Leap years</h3><p>A leap year normally occurs every four years. Century years are leap years only when divisible by 400. The calculator accounts for February 29.</p></article><article><span class="age-fact-icon">📅</span><h3>Different month lengths</h3><p>Calendar months contain 28 to 31 days. The calculator uses actual month lengths and adjusts month-end anniversaries to a valid date.</p></article><article><span class="age-fact-icon">✓</span><h3>Completed age</h3><p>Completed age counts only full years lived. Someone who is 17 years and 11 months old is still 17 until their next birthday.</p></article></div></div></section>
+<section class="section age-guide"><div class="container"><h2>When is an exact age calculator useful?</h2><div class="age-use-grid"><article><h3>Forms and applications</h3><p>Check completed age on the exact cut-off date printed on an application.</p></article><article><h3>School and admissions</h3><p>Calculate age on a school-year start date or stated admission eligibility date.</p></article><article><h3>Personal milestones</h3><p>Find your age on a past event date or at a future milestone.</p></article><article><h3>Birthday planning</h3><p>See your next birthday date, weekday and how many days remain.</p></article></div><p class="age-disclaimer">For official eligibility, legal or financial decisions, follow the age definition and reference date specified by the relevant organisation.</p></div></section>
+<section class="section age-guide age-faq-section"><div class="container"><p class="age-section-kicker">Clear answers</p><h2>Age Calculator FAQs</h2><p class="age-section-intro">Answers about exact age, date of birth, leap years, age in days and reference dates.</p><div class="faq age-faq"><details><summary>How is my age calculated? <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><p>Your age is the completed calendar time between your date of birth and the selected date. The calculator counts full years, then full months, then the remaining days.</p></details>
+<details><summary>Can I calculate my age on a past or future date? <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><p>Yes. Choose any valid date in the Age as of field to see how old you were or will be on that date.</p></details>
+<details><summary>How do I calculate my age in days? <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><p>The total days figure counts every calendar day between your birth date and the selected date, including leap days.</p></details>
+<details><summary>Can I find my age in weeks, hours and minutes? <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><p>Yes. The result includes total weeks, hours and minutes, calculated from the total number of complete calendar days.</p></details>
+<details><summary>How does the calculator handle leap years? <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><p>It includes February 29 in leap-year calculations. A February 29 birthday is treated as February 28 in non-leap years for the birthday countdown.</p></details>
+<details><summary>How are months with 28, 29, 30 or 31 days handled? <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><p>The calculator uses actual calendar month lengths rather than assuming every month has 30 days. Month-end dates are adjusted to the last valid day of the target month.</p></details>
+<details><summary>Can I use this calculator for forms and eligibility cut-off dates? <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><p>You can calculate completed age on a specified date. Always follow the exact reference date and rules stated by the organisation.</p></details>
+<details><summary>Does the calculator show my next birthday? <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><p>Yes. The result shows your next birthday date, the number of days remaining and progress through the current birthday year.</p></details>
+<details><summary>Can I see the weekday I was born on? <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><p>Yes. The result includes the day of the week for your date of birth.</p></details>
+<details><summary>Does this calculator save or upload my date of birth? <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><p>No. The age calculation runs in your browser. Your entered dates are not sent to FixerTools or stored by this calculator.</p></details>
+<details><summary>Why can two age calculators show a slightly different result? <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><p>Calculators may use different conventions for month-end dates and February 29 birthdays. FixerTools counts completed calendar years, months and days.</p></details></div></div></section>
 <!-- FixerTools: central "Explore More Tools" section, generated by /tools.js from /tools-data.js -->
 <section class="section">
 <div class="container">
@@ -364,6 +488,7 @@ body[data-page="age-calculator"] .age-birthday-badge i{
   var toDate = $('toDate');
   var err = $('err');
   var results = $('results');
+  var lastAgeSummary = '';
   dob.max = todayStr();
   toDate.value = todayStr();
 
@@ -438,6 +563,8 @@ body[data-page="age-calculator"] .age-birthday-badge i{
     $('sDays').textContent = num(totalDays);
     $('sHours').textContent = num(totalDays * 24);
     $('sMinutes').textContent = num(totalDays * 1440);
+    $('sSeconds').textContent = num(totalDays * 86400);
+    lastAgeSummary = 'My exact age: ' + years + ' years, ' + months + ' months and ' + days + ' days. Total: ' + num(totalDays) + ' days, ' + num(Math.floor(totalDays / 7)) + ' weeks, ' + num(totalDays * 24) + ' hours and ' + num(totalDays * 1440) + ' minutes. Date of birth: ' + fmt(dobMs) + '. Age calculated on: ' + fmt(toMs) + '. FixerTools: https://fixertools.online/age-calculator';
     $('sWeekday').textContent = dayName(dobMs);
 
     // Render: next birthday
@@ -461,6 +588,13 @@ body[data-page="age-calculator"] .age-birthday-badge i{
     results.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' });
     burst(isBirthday ? 220 : 110);
   });
+
+  function copyAgeText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    return new Promise(function(resolve,reject){var field=document.createElement('textarea');field.value=text;field.setAttribute('readonly','');field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();try{var ok=document.execCommand('copy');document.body.removeChild(field);ok?resolve():reject(new Error('Copy unavailable'));}catch(e){document.body.removeChild(field);reject(e);}});
+  }
+  $('copyAgeResult').addEventListener('click',function(){if(!lastAgeSummary)return;copyAgeText(lastAgeSummary).then(function(){$('ageActionStatus').textContent='Result copied.';}).catch(function(){$('ageActionStatus').textContent='Copy is not available in this browser.';});});
+  $('shareAgeResult').addEventListener('click',function(){if(!lastAgeSummary)return;if(navigator.share){navigator.share({title:'My exact age',text:lastAgeSummary}).then(function(){$('ageActionStatus').textContent='Share sheet opened.';}).catch(function(){});}else{copyAgeText(lastAgeSummary).then(function(){$('ageActionStatus').textContent='Sharing unavailable; result copied instead.';}).catch(function(){$('ageActionStatus').textContent='Sharing is not available in this browser.';});}});
 
   // Confetti (runs only after the person presses Calculate)
   function burst(count) {
