@@ -41,3 +41,107 @@ body[data-page="age-difference-calculator"] .secondary-btn,body[data-page="disco
 body[data-page="age-difference-calculator"] .result-area,body[data-page="discount-calculator"] .result-area,body[data-page="tip-calculator"] .result-area,body[data-page="time-calculator"] .result-area,body[data-page="days-between-dates"] .result-area,body[data-page="percentage-increase-calculator"] .result-area,body[data-page="text-reverser"] .result-area,body[data-page="remove-extra-spaces"] .result-area,body[data-page="duplicate-text-remover"] .result-area,body[data-page="word-character-counter"] .result-area{margin-top:18px;border-radius:16px;background:linear-gradient(135deg,#f1faf8,#f2f6ff);border:1px solid #dce9ef;padding:16px;overflow-wrap:anywhere}
 body[data-page="age-difference-calculator"] .options,body[data-page="discount-calculator"] .options,body[data-page="tip-calculator"] .options,body[data-page="time-calculator"] .options,body[data-page="days-between-dates"] .options,body[data-page="percentage-increase-calculator"] .options,body[data-page="text-reverser"] .options,body[data-page="remove-extra-spaces"] .options,body[data-page="duplicate-text-remover"] .options,body[data-page="word-character-counter"] .options{display:flex;flex-wrap:wrap;gap:12px 18px;margin:14px 0}
 @media(max-width:640px){.ft-faq-section{padding:26px 16px 34px}.ft-faq-item summary{padding:15px 15px}.ft-faq-item p{padding:0 15px 15px}body[data-page="age-calculator"] .hero{border-radius:18px}body[data-page="age-calculator"] .age-numbers{gap:8px}body[data-page="age-calculator"] .age-numbers .num{padding:13px 6px}body[data-page="age-difference-calculator"] .page-header,body[data-page="discount-calculator"] .page-header,body[data-page="tip-calculator"] .page-header,body[data-page="time-calculator"] .page-header,body[data-page="days-between-dates"] .page-header,body[data-page="percentage-increase-calculator"] .page-header,body[data-page="text-reverser"] .page-header,body[data-page="remove-extra-spaces"] .page-header,body[data-page="duplicate-text-remover"] .page-header,body[data-page="word-character-counter"] .page-header{padding:23px 17px;margin:16px auto 16px}}
+
+
+/* Final FAQ polish — one consistent, accessible question section across tool pages. */
+body[data-page] main .seo-faq,
+body[data-page] main .faq,
+body[data-page] main .ft-faq-list{
+  display:grid;
+  gap:12px;
+  margin:18px 0 0;
+}
+body[data-page] main .seo-faq details,
+body[data-page] main .faq details,
+body[data-page] main .ft-faq-list details,
+body[data-page] main section>details,
+body[data-page] main details.ft-faq-item{
+  margin:0;
+  overflow:hidden;
+  border:1px solid #dce7ef;
+  border-radius:15px;
+  background:linear-gradient(135deg,#fff 0%,#f8fbff 100%);
+  box-shadow:0 5px 16px rgba(22,52,78,.045);
+  transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+body[data-page] main .seo-faq details:hover,
+body[data-page] main .faq details:hover,
+body[data-page] main .ft-faq-list details:hover,
+body[data-page] main section>details:hover,
+body[data-page] main details.ft-faq-item:hover{
+  border-color:#9dcacb;
+  box-shadow:0 9px 22px rgba(22,82,100,.08);
+}
+body[data-page] main .seo-faq summary,
+body[data-page] main .faq summary,
+body[data-page] main .ft-faq-list summary,
+body[data-page] main section>details>summary,
+body[data-page] main details.ft-faq-item>summary{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  min-height:58px;
+  padding:16px 19px;
+  color:#18364f;
+  font-size:15px;
+  font-weight:750;
+  line-height:1.5;
+  cursor:pointer;
+  list-style:none;
+}
+body[data-page] main .seo-faq summary::-webkit-details-marker,
+body[data-page] main .faq summary::-webkit-details-marker,
+body[data-page] main .ft-faq-list summary::-webkit-details-marker,
+body[data-page] main section>details>summary::-webkit-details-marker{display:none}
+body[data-page] main .seo-faq summary:after,
+body[data-page] main .faq summary:after,
+body[data-page] main .ft-faq-list summary:after,
+body[data-page] main section>details>summary:after{
+  content:"+";
+  flex:0 0 27px;
+  display:grid;
+  place-items:center;
+  width:27px;
+  height:27px;
+  border-radius:9px;
+  background:#eaf3fb;
+  color:#2878a9;
+  font-size:19px;
+  font-weight:600;
+  line-height:1;
+}
+body[data-page] main .seo-faq details[open]>summary:after,
+body[data-page] main .faq details[open]>summary:after,
+body[data-page] main .ft-faq-list details[open]>summary:after,
+body[data-page] main section>details[open]>summary:after{content:"−";background:#e4f5ef;color:#13816f}
+body[data-page] main .seo-faq details>p,
+body[data-page] main .faq details>p,
+body[data-page] main .ft-faq-list details>p,
+body[data-page] main section>details>p,
+body[data-page] main details.ft-faq-item>p{
+  margin:0;
+  padding:0 19px 18px;
+  color:#64778a;
+  font-size:14px;
+  line-height:1.8;
+}
+body[data-page] main .seo-faq details[open]>summary,
+body[data-page] main .faq details[open]>summary,
+body[data-page] main .ft-faq-list details[open]>summary,
+body[data-page] main section>details[open]>summary{color:#087f8c}
+body[data-page] main .seo-faq h2,
+body[data-page] main .faq h2,
+body[data-page] main .ft-faq-list h2{margin:0 0 4px;color:#18364f;font-size:clamp(21px,3vw,27px);font-weight:820;letter-spacing:-.5px}
+body[data-page] main .seo-faq h3{margin:0;color:#18364f;font-size:15px;font-weight:750}
+@media(max-width:600px){
+  body[data-page] main .seo-faq summary,
+  body[data-page] main .faq summary,
+  body[data-page] main .ft-faq-list summary,
+  body[data-page] main section>details>summary{min-height:54px;padding:14px 15px;font-size:14px}
+  body[data-page] main .seo-faq details>p,
+  body[data-page] main .faq details>p,
+  body[data-page] main .ft-faq-list details>p,
+  body[data-page] main section>details>p{padding:0 15px 15px;font-size:13.5px}
+}
