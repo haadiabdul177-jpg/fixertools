@@ -95,6 +95,17 @@ body[data-page="loan-emi-calculator"] .section>details p{color:#62758b;line-heig
 @media(max-width:760px){body[data-page="loan-emi-calculator"] .tool{grid-template-columns:1fr;gap:14px}body[data-page="loan-emi-calculator"] .side{gap:15px}body[data-page="loan-emi-calculator"] .emi b{font-size:34px}}
 @media(max-width:480px){body[data-page="loan-emi-calculator"] .card{padding:18px}body[data-page="loan-emi-calculator"] .lab{align-items:flex-start}body[data-page="loan-emi-calculator"] .seg button{padding:6px 8px}body[data-page="loan-emi-calculator"] .leg{gap:7px}body[data-page="loan-emi-calculator"] .leg p{padding:9px;font-size:10px}body[data-page="loan-emi-calculator"] .tot b{font-size:18px}}
 @media(prefers-reduced-motion:reduce){body[data-page="loan-emi-calculator"] *{transition:none!important}}
+/* Professional loan calculator intro panel */
+body[data-page="loan-emi-calculator"] .loan-hero{position:relative;isolation:isolate;overflow:hidden;margin:22px 0 28px;padding:clamp(25px,4.2vw,42px);border:1px solid #dce8f3;border-radius:22px;background:radial-gradient(circle at 92% 12%,rgba(48,153,167,.16),transparent 31%),linear-gradient(120deg,#f1f7ff 0%,#f5fbfa 58%,#fff 100%);box-shadow:0 12px 32px rgba(29,58,91,.055)}
+body[data-page="loan-emi-calculator"] .loan-hero:after{content:"";position:absolute;z-index:-1;width:220px;height:220px;right:-85px;bottom:-145px;border:1px solid rgba(57,120,216,.12);border-radius:50%;box-shadow:0 0 0 28px rgba(57,120,216,.035),0 0 0 58px rgba(21,155,140,.025);pointer-events:none}
+body[data-page="loan-emi-calculator"] .loan-hero .badge{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;padding:7px 12px;border-radius:30px;background:#e6f1ff;color:#2868b5;font-size:12px;font-weight:800;letter-spacing:.2px}
+body[data-page="loan-emi-calculator"] .loan-hero h1{position:relative;z-index:1;max-width:790px;margin:0 0 12px;color:#18324d;font-size:clamp(30px,4.4vw,46px);line-height:1.13;letter-spacing:-1.7px}
+body[data-page="loan-emi-calculator"] .loan-hero h1 .grad{display:inline;background:linear-gradient(100deg,#2875ce,#159b8c);-webkit-background-clip:text;background-clip:text;color:transparent}
+body[data-page="loan-emi-calculator"] .loan-hero .lead{position:relative;z-index:1;max-width:760px;margin:0;color:#63768c;font-size:15px;line-height:1.8}
+body[data-page="loan-emi-calculator"] .loan-hero-points{display:flex;flex-wrap:wrap;gap:9px 20px;margin-top:20px;color:#49627d;font-size:12px;font-weight:700}
+body[data-page="loan-emi-calculator"] .loan-hero-points span{display:inline-flex;align-items:center;gap:7px}
+body[data-page="loan-emi-calculator"] .loan-hero-points i{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#dff4ed;color:#16836f;font-size:11px;font-style:normal}
+@media(max-width:520px){body[data-page="loan-emi-calculator"] .loan-hero{margin:16px 0 20px;padding:22px 18px;border-radius:17px}body[data-page="loan-emi-calculator"] .loan-hero h1{font-size:31px;letter-spacing:-1.1px}body[data-page="loan-emi-calculator"] .loan-hero-points{gap:8px 13px;font-size:11px}}
 </style>
 </head>
 <body data-page="loan-emi-calculator">
@@ -111,9 +122,16 @@ body[data-page="loan-emi-calculator"] .section>details p{color:#62758b;line-heig
 </header>
 <main class="wrap" id="main-content">
 <div class="crumbs"><a href="/">Home</a><i>&rsaquo;</i><a href="/#tools">Calculators</a><i>&rsaquo;</i><b>Loan EMI Calculator</b></div>
-<span class="badge"><i></i>Free loan calculator</span>
-<h1>Loan Payment Calculator <span class="grad">See every payment before you sign.</span></h1>
-<p class="lead">Enter the loan amount, interest rate and tenure. Get your monthly payment, total interest and a year-by-year repayment chart. Works with any currency.</p>
+<section class="loan-hero" aria-labelledby="loan-page-title">
+  <span class="badge"><i></i>Free loan calculator</span>
+  <h1 id="loan-page-title">Loan Payment Calculator <span class="grad">Plan your payments with confidence.</span></h1>
+  <p class="lead">Estimate your monthly EMI, total interest and full repayment cost in seconds. Enter your loan amount, annual interest rate and repayment term to see a clear breakdown — in any currency.</p>
+  <div class="loan-hero-points" aria-label="Calculator benefits">
+    <span><i>✓</i> Instant estimates</span>
+    <span><i>✓</i> Interest breakdown</span>
+    <span><i>✓</i> Yearly repayment schedule</span>
+  </div>
+</section>
 <div class="tool">
 <section aria-label="Loan details" class="card">
 <h2>Loan details</h2>
