@@ -1,2 +1,0 @@
-# Retire the removed Image to Text tool. Return 410 so search engines can drop the stale URL.
-/image-to-text /404.html 410
