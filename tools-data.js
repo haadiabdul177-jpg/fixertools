@@ -48,7 +48,7 @@ window.FIXERTOOLS = {
       keywords: ["age", "difference", "calculator", "years", "months", "days", "birthdays"],
       icon: "📅",
       relatedTools: ["age-calculator", "days-between-dates", "time-calculator"],
-      status: "active"
+      status: "inactive"
     },
     {
       id: "percentage-calculator",
@@ -70,7 +70,7 @@ window.FIXERTOOLS = {
       keywords: ["discount", "price", "sale", "percent-off", "savings", "deal"],
       icon: "🏷️",
       relatedTools: ["percentage-calculator", "percentage-increase-calculator", "tip-calculator", "gst-calculator"],
-      status: "active"
+      status: "inactive"
     },
     {
       id: "tip-calculator",
@@ -81,7 +81,7 @@ window.FIXERTOOLS = {
       keywords: ["tip", "gratuity", "bill", "total", "splitting", "service"],
       icon: "💡",
       relatedTools: ["percentage-calculator", "discount-calculator"],
-      status: "active"
+      status: "inactive"
     },
     {
       id: "time-calculator",
@@ -92,7 +92,7 @@ window.FIXERTOOLS = {
       keywords: ["time", "hours", "minutes", "seconds", "add", "subtract", "duration"],
       icon: "⏱️",
       relatedTools: ["days-between-dates", "age-calculator", "age-difference-calculator"],
-      status: "active"
+      status: "inactive"
     },
     {
       id: "bmi-calculator",
@@ -114,7 +114,7 @@ window.FIXERTOOLS = {
       keywords: ["days", "date", "difference", "calculator", "start", "end", "duration"],
       icon: "📅",
       relatedTools: ["age-calculator", "age-difference-calculator", "time-calculator"],
-      status: "active"
+      status: "inactive"
     },
     {
       id: "percentage-increase-calculator",
@@ -125,7 +125,7 @@ window.FIXERTOOLS = {
       keywords: ["percentage", "increase", "decrease", "change", "difference", "growth", "decimal"],
       icon: "📈",
       relatedTools: ["percentage-calculator", "discount-calculator", "loan-emi-calculator"],
-      status: "active"
+      status: "inactive"
     },
 
     {
@@ -171,7 +171,7 @@ window.FIXERTOOLS = {
       keywords: ["text", "reverse", "string", "backwards", "mirror", "characters"],
       icon: "↩️",
       relatedTools: ["case-converter", "remove-extra-spaces", "duplicate-text-remover", "word-counter"],
-      status: "active"
+      status: "inactive"
     },
     {
       id: "remove-extra-spaces",
@@ -182,7 +182,7 @@ window.FIXERTOOLS = {
       keywords: ["spaces", "whitespace", "clean", "format", "text", "formatting"],
       icon: "🧹",
       relatedTools: ["duplicate-text-remover", "word-counter", "case-converter", "text-reverser"],
-      status: "active"
+      status: "inactive"
     },
     {
       id: "duplicate-text-remover",
@@ -193,7 +193,7 @@ window.FIXERTOOLS = {
       keywords: ["duplicate", "remove", "unique", "lines", "text", "cleaning"],
       icon: "🗑️",
       relatedTools: ["remove-extra-spaces", "word-counter", "text-reverser", "case-converter"],
-      status: "active"
+      status: "inactive"
     },
     {
       id: "word-character-counter",
@@ -204,7 +204,7 @@ window.FIXERTOOLS = {
       keywords: ["word", "character", "count", "analytics", "text", "metrics"],
       icon: "📊",
       relatedTools: ["word-counter", "case-converter", "remove-extra-spaces", "duplicate-text-remover"],
-      status: "active"
+      status: "inactive"
     },
 
     {
