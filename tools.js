@@ -249,7 +249,7 @@
     if (!hasFaq) {
       var headings = main.querySelectorAll("h2,h3");
       for (var i = 0; i < headings.length; i++) {
-        if (/frequently asked questions|^faqs?$/i.test((headings[i].textContent || "").trim())) { hasFaq = headings[i]; break; }
+        if (/frequently asked questions|^faqs?$|^questions$/i.test((headings[i].textContent || "").trim())) { hasFaq = headings[i]; break; }
       }
     }
     if (hasFaq) return;
