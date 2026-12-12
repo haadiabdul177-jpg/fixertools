@@ -25,7 +25,7 @@
   {"@context":"https://schema.org","@type":"WebSite","name":"FixerTools","url":"https://fixertools.online/","description":"Free online calculators, converters, text and image tools."}
   </script>
 <script src="./tools-data.js" defer></script>
-<link href="/tool-layouts.css?v=20261212c" rel="stylesheet"/><link href="/style.css?v=20261212p" rel="stylesheet"/></head>
+<link href="/tool-layouts.css?v=20261212c" rel="stylesheet"/><link href="/style.css?v=20261212q" rel="stylesheet"/></head>
 <body data-page="index">
   <a href="#main-content" class="skip-link">Skip to main content</a>
 <header class="topbar">
@@ -242,6 +242,24 @@
   document.addEventListener('click',e=>{if(!e.target.closest('.sbox'))showRes(false)});
   topIn.addEventListener('keydown',e=>{const items=[...results.querySelectorAll('.ritem')];if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!q)return;showRes(true);if(!items.length)return;idx=(idx+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;items.forEach((x,i)=>x.classList.toggle('active',i===idx));items[idx].scrollIntoView({block:'nearest'})}else if(e.key==='Enter'){const t=items[idx]||items[0];if(t&&t.href)location.href=t.getAttribute('href')}else if(e.key==='Escape'){showRes(false);topIn.blur()}});
   document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();topIn.focus()}});
+  // Normalize legacy homepage fragments so stale/duplicated controls cannot reappear.
+  function normalizeHomepage(){
+    const chipNavs=[...document.querySelectorAll('.hero-copy > .hero-tool-chips, .hero-copy > .hero-chips')];
+    chipNavs.slice(1).forEach(node=>node.remove());
+    if(chipNavs[0]){
+      const seen=new Set();
+      [...chipNavs[0].querySelectorAll('a')].forEach(link=>{
+        const key=link.getAttribute('href')||link.textContent.trim();
+        if(seen.has(key))link.remove();else seen.add(key);
+      });
+    }
+    document.querySelectorAll('.theme-toggle').forEach(node=>node.remove());
+    document.querySelectorAll('button').forEach(node=>{
+      if(node.textContent.trim()==='◐')node.remove();
+    });
+    document.documentElement.dataset.theme='light';
+  }
+  normalizeHomepage();
   const menuBtn=$('menuBtn'),sidebar=$('sidebar');
   function openSide(on){document.body.classList.toggle('side-open',on);sidebar.setAttribute('aria-hidden',String(!on));menuBtn.setAttribute('aria-expanded',String(on));if(!on)menuBtn.focus()}
   menuBtn.addEventListener('click',()=>openSide(true));$('sideClose').addEventListener('click',()=>openSide(false));$('overlay').addEventListener('click',()=>openSide(false));sidebar.addEventListener('click',e=>{if(e.target.closest('a'))openSide(false)});
