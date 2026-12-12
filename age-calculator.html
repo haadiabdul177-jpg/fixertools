@@ -65,7 +65,28 @@
 
 <script src="./tools-data.js" defer></script>
 <script src="./tools.js" defer></script>
-<link href="/tool-layouts.css?v=20261212c" rel="stylesheet"/><link href="/style.css?v=20261212g" rel="stylesheet"/></head>
+<link href="/tool-layouts.css?v=20261212c" rel="stylesheet"/><link href="/style.css?v=20261212g" rel="stylesheet"/>
+<style>
+/* Premium breadcrumb treatment for the birthday-themed Age Calculator */
+body[data-page="age-calculator"] .crumbs{
+  display:flex;align-items:center;flex-wrap:wrap;gap:10px;
+  width:fit-content;max-width:100%;margin:0 0 27px;padding:10px 15px;
+  border:1px solid rgba(222,190,211,.72);border-radius:999px;
+  background:linear-gradient(105deg,rgba(255,248,251,.94),rgba(248,245,255,.92));
+  box-shadow:0 5px 16px rgba(111,75,112,.07);
+  color:#8a7185;font-size:12px;font-weight:650;line-height:1.5;
+}
+body[data-page="age-calculator"] .crumbs a{
+  color:#98638c;text-decoration:none;transition:color .18s ease;
+}
+body[data-page="age-calculator"] .crumbs a:hover{color:#bd568e;text-decoration:underline}
+body[data-page="age-calculator"] .crumbs i{color:#c5a8bd;font-style:normal;font-size:16px}
+body[data-page="age-calculator"] .crumbs b{color:#684b68;font-weight:800}
+@media(max-width:520px){
+  body[data-page="age-calculator"] .crumbs{gap:7px;margin-bottom:21px;padding:9px 12px;font-size:11px}
+}
+</style>
+</head>
 <body data-page="age-calculator">
   <a href="#main-content" class="skip-link">Skip to main content</a>
 <canvas aria-hidden="true" id="confetti"></canvas>
