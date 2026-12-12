@@ -36,7 +36,7 @@ window.FIXERTOOLS = {
       description: "Calculate your exact age in years, months and days.",
       keywords: ["age", "birthday", "date of birth", "dob", "zodiac", "birthstone", "years months days"],
       icon: "🎂",
-      relatedTools: ["bmi-calculator", "percentage-calculator", "loan-emi-calculator"],
+      relatedTools: ["age-difference-calculator", "days-between-dates", "time-calculator"],
       status: "active"
     },
     {
@@ -47,7 +47,7 @@ window.FIXERTOOLS = {
       description: "Calculate the age difference between two people or dates.",
       keywords: ["age", "difference", "calculator", "years", "months", "days", "birthdays"],
       icon: "📅",
-      relatedTools: ["age-calculator", "bmi-calculator", "time-calculator"],
+      relatedTools: ["age-calculator", "days-between-dates", "time-calculator"],
       status: "active"
     },
     {
@@ -58,7 +58,7 @@ window.FIXERTOOLS = {
       description: "Calculate percentages and percentage changes.",
       keywords: ["percent", "percentage", "increase", "decrease", "discount", "ratio", "change"],
       icon: "％",
-      relatedTools: ["gst-calculator", "loan-emi-calculator", "bmi-calculator", "age-calculator", "word-counter"],
+      relatedTools: ["percentage-increase-calculator", "discount-calculator", "tip-calculator"],
       status: "active"
     },
     {
@@ -69,7 +69,7 @@ window.FIXERTOOLS = {
       description: "Calculate discount percentages and final prices.",
       keywords: ["discount", "price", "sale", "percent-off", "savings", "deal"],
       icon: "🏷️",
-      relatedTools: ["percentage-calculator", "loan-emi-calculator"],
+      relatedTools: ["percentage-calculator", "percentage-increase-calculator", "tip-calculator", "gst-calculator"],
       status: "active"
     },
     {
@@ -80,7 +80,7 @@ window.FIXERTOOLS = {
       description: "Calculate tip amount and total bill with splitting.",
       keywords: ["tip", "gratuity", "bill", "total", "splitting", "service"],
       icon: "💡",
-      relatedTools: ["percentage-calculator", "loan-emi-calculator", "bmi-calculator"],
+      relatedTools: ["percentage-calculator", "discount-calculator"],
       status: "active"
     },
     {
@@ -91,7 +91,7 @@ window.FIXERTOOLS = {
       description: "Add or subtract time hours, minutes, seconds.",
       keywords: ["time", "hours", "minutes", "seconds", "add", "subtract", "duration"],
       icon: "⏱️",
-      relatedTools: ["age-calculator", "bmi-calculator", "days-between-dates"],
+      relatedTools: ["days-between-dates", "age-calculator", "age-difference-calculator"],
       status: "active"
     },
     {
@@ -102,7 +102,7 @@ window.FIXERTOOLS = {
       description: "Calculate body mass index using height and weight.",
       keywords: ["bmi", "body mass index", "weight", "height", "health", "metric", "imperial"],
       icon: "⚖️",
-      relatedTools: ["age-calculator", "percentage-calculator", "loan-emi-calculator"],
+      relatedTools: ["age-calculator", "percentage-calculator"],
       status: "active"
     },
     {
@@ -113,7 +113,7 @@ window.FIXERTOOLS = {
       description: "Calculate the number of days between two dates.",
       keywords: ["days", "date", "difference", "calculator", "start", "end", "duration"],
       icon: "📅",
-      relatedTools: ["age-calculator", "time-calculator", "bmi-calculator"],
+      relatedTools: ["age-calculator", "age-difference-calculator", "time-calculator"],
       status: "active"
     },
     {
@@ -124,7 +124,7 @@ window.FIXERTOOLS = {
       description: "Calculate percentage increase or decrease between two values.",
       keywords: ["percentage", "increase", "decrease", "change", "difference", "growth", "decimal"],
       icon: "📈",
-      relatedTools: ["percentage-calculator", "loan-emi-calculator", "bmi-calculator"],
+      relatedTools: ["percentage-calculator", "discount-calculator", "loan-emi-calculator"],
       status: "active"
     },
 
@@ -136,7 +136,7 @@ window.FIXERTOOLS = {
       description: "Estimate monthly loan payments, total interest and repayment cost.",
       keywords: ["loan", "emi", "monthly payment", "interest", "principal", "repayment", "finance"],
       icon: "💳",
-      relatedTools: ["percentage-calculator", "gst-calculator", "discount-calculator", "age-calculator"],
+      relatedTools: ["percentage-calculator", "discount-calculator", "gst-calculator"],
       status: "active"
     },
     {
@@ -147,7 +147,7 @@ window.FIXERTOOLS = {
       description: "Calculate GST amounts and prices with or without tax.",
       keywords: ["gst", "tax", "sales tax", "inclusive", "exclusive", "add gst", "remove gst"],
       icon: "🧾",
-      relatedTools: ["percentage-calculator", "loan-emi-calculator", "discount-calculator"],
+      relatedTools: ["percentage-calculator", "discount-calculator", "loan-emi-calculator"],
       status: "active"
     },
     /* ---------------- Text Tools ---------------- */
@@ -159,7 +159,7 @@ window.FIXERTOOLS = {
       description: "Count words, characters and spaces in your text.",
       keywords: ["word", "count", "characters", "sentences", "paragraphs", "reading time", "speaking time"],
       icon: "🔢",
-      relatedTools: ["case-converter", "password-generator", "json-formatter", "percentage-calculator", "qr-code-generator"],
+      relatedTools: ["word-character-counter", "case-converter", "remove-extra-spaces", "duplicate-text-remover"],
       status: "active"
     },
     {
@@ -170,7 +170,7 @@ window.FIXERTOOLS = {
       description: "Reverse any text string instantly.",
       keywords: ["text", "reverse", "string", "backwards", "mirror", "characters"],
       icon: "↩️",
-      relatedTools: ["word-counter", "case-converter", "password-generator", "json-formatter"],
+      relatedTools: ["case-converter", "remove-extra-spaces", "duplicate-text-remover", "word-counter"],
       status: "active"
     },
     {
@@ -181,7 +181,7 @@ window.FIXERTOOLS = {
       description: "Remove duplicate spaces and clean up text formatting.",
       keywords: ["spaces", "whitespace", "clean", "format", "text", "formatting"],
       icon: "🧹",
-      relatedTools: ["word-counter", "case-converter", "text-reverser", "json-formatter"],
+      relatedTools: ["duplicate-text-remover", "word-counter", "case-converter", "text-reverser"],
       status: "active"
     },
     {
@@ -192,7 +192,7 @@ window.FIXERTOOLS = {
       description: "Remove duplicate lines and keep unique text only.",
       keywords: ["duplicate", "remove", "unique", "lines", "text", "cleaning"],
       icon: "🗑️",
-      relatedTools: ["word-counter", "case-converter", "text-reverser", "remove-extra-spaces"],
+      relatedTools: ["remove-extra-spaces", "word-counter", "text-reverser", "case-converter"],
       status: "active"
     },
     {
@@ -203,7 +203,7 @@ window.FIXERTOOLS = {
       description: "Count words and characters with advanced analytics.",
       keywords: ["word", "character", "count", "analytics", "text", "metrics"],
       icon: "📊",
-      relatedTools: ["word-counter", "case-converter", "text-reverser", "remove-extra-spaces"],
+      relatedTools: ["word-counter", "case-converter", "remove-extra-spaces", "duplicate-text-remover"],
       status: "active"
     },
 
@@ -215,7 +215,7 @@ window.FIXERTOOLS = {
       description: "Convert text to uppercase, lowercase, title case and more.",
       keywords: ["case", "uppercase", "lowercase", "title case", "camel case", "text converter"],
       icon: "Aa",
-      relatedTools: ["word-counter", "text-reverser", "remove-extra-spaces", "json-formatter"],
+      relatedTools: ["word-counter", "text-reverser", "remove-extra-spaces", "duplicate-text-remover"],
       status: "active"
     },
     /* ---------------- Converters ---------------- */
@@ -227,7 +227,7 @@ window.FIXERTOOLS = {
       description: "Convert liters, milliliters, gallons, cups and other volume units.",
       keywords: ["volume", "liter", "litre", "milliliter", "gallon", "cup", "conversion"],
       icon: "🧪",
-      relatedTools: ["image-compressor", "percentage-calculator", "loan-emi-calculator"],
+      relatedTools: [],
       status: "active"
     },
 
@@ -240,7 +240,7 @@ window.FIXERTOOLS = {
       description: "Create a strong random password for your accounts.",
       keywords: ["password", "random", "secure", "generator", "security", "passphrase", "strong"],
       icon: "🔐",
-      relatedTools: ["qr-code-generator", "case-converter", "word-counter", "json-formatter", "percentage-calculator"],
+      relatedTools: [],
       status: "active"
     },
     {
@@ -251,7 +251,7 @@ window.FIXERTOOLS = {
       description: "Create a QR code from text or a website link.",
       keywords: ["qr", "qr code", "barcode", "link", "wifi", "generator", "scan"],
       icon: "▦",
-      relatedTools: ["password-generator", "json-formatter", "word-counter", "age-calculator", "image-compressor"],
+      relatedTools: [],
       status: "active"
     },
     {
@@ -262,7 +262,7 @@ window.FIXERTOOLS = {
       description: "Format and tidy JSON data for easier reading.",
       keywords: ["json", "format", "beautify", "minify", "validate", "validator", "pretty print", "sort keys"],
       icon: "{ }",
-      relatedTools: ["qr-code-generator", "case-converter", "password-generator", "word-counter", "image-compressor"],
+      relatedTools: [],
       status: "active"
     },
 
@@ -275,7 +275,7 @@ window.FIXERTOOLS = {
       description: "Reduce image file size for easier sharing and upload.",
       keywords: ["image", "photo", "compress", "reduce size", "jpeg", "jpg", "webp", "png", "resize"],
       icon: "🗜️",
-      relatedTools: ["youtube-thumbnail-downloader", "volume-converter", "qr-code-generator", "json-formatter", "password-generator", "word-counter", "case-converter", "age-calculator", "pdf-compressor"],
+      relatedTools: ["youtube-thumbnail-downloader", "pdf-compressor"],
       status: "active"
     },
     {
@@ -286,7 +286,7 @@ window.FIXERTOOLS = {
       description: "Download YouTube thumbnails in HD quality for free.",
       keywords: ["youtube", "thumbnail", "download", "video", "image", "hd", "maxres", "yt thumbnail"],
       icon: "🖼️",
-      relatedTools: ["image-compressor", "qr-code-generator", "password-generator", "json-formatter", "word-counter"],
+      relatedTools: ["image-compressor"],
       status: "active"
     },
     {
@@ -297,7 +297,7 @@ window.FIXERTOOLS = {
       description: "Compress PDF files in the browser without uploading them.",
       keywords: ["pdf", "compress", "reduce size", "pdf compressor", "smaller pdf", "pdf file size"],
       icon: "📄",
-      relatedTools: ["image-compressor", "json-formatter", "qr-code-generator", "word-counter", "case-converter"],
+      relatedTools: ["image-compressor"],
       status: "active"
     }
   ]
