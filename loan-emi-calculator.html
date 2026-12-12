@@ -26,7 +26,77 @@
 {"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Loan EMI Calculator","url":"https://fixertools.online/loan-emi-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://fixertools.online/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://fixertools.online/#tools"},{"@type":"ListItem","position":3,"name":"Loan EMI Calculator","item":"https://fixertools.online/loan-emi-calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does EMI mean?","acceptedAnswer":{"@type":"Answer","text":"EMI stands for equated monthly instalment. It is the fixed amount you pay every month until the loan is repaid. Part of each payment covers interest and the rest reduces the loan."}},{"@type":"Question","name":"Does a longer tenure save money?","acceptedAnswer":{"@type":"Answer","text":"A longer tenure lowers the monthly payment but increases the total interest you pay. A shorter tenure does the opposite. Try both and compare the total cost."}},{"@type":"Question","name":"Which currency does this use?","acceptedAnswer":{"@type":"Answer","text":"Any. The calculator works with plain numbers, so enter the amount in your own currency."}},{"@type":"Question","name":"Will my bank's figure match exactly?","acceptedAnswer":{"@type":"Answer","text":"It should be very close for a standard fixed-rate loan. Fees, insurance, variable rates or different rounding can change the final figure, so confirm with your lender."}}]}]}</script>
 <script src="./tools-data.js" defer></script>
 <script src="./tools.js" defer></script>
-<link href="/tool-layouts.css?v=20261212c" rel="stylesheet"/><link href="/style.css?v=20261212g" rel="stylesheet"/></head>
+<link href="/tool-layouts.css?v=20261212c" rel="stylesheet"/><link href="/style.css?v=20261212g" rel="stylesheet"/>
+<style>
+/* Loan calculator: page-specific visual refinement */
+body[data-page="loan-emi-calculator"]{--loan-blue:#3978d8;--loan-teal:#159b8c;--loan-ink:#18324d;--loan-muted:#718198}
+body[data-page="loan-emi-calculator"] .badge{background:#eaf3ff;color:#3269b2;border:1px solid #d8e8fb}
+body[data-page="loan-emi-calculator"] h1{max-width:850px;letter-spacing:-1.35px}
+body[data-page="loan-emi-calculator"] h1 .grad{display:block;margin-top:5px;background:linear-gradient(100deg,#2875ce,#159b8c);-webkit-background-clip:text;background-clip:text;color:transparent}
+body[data-page="loan-emi-calculator"] .lead{max-width:720px;line-height:1.7}
+body[data-page="loan-emi-calculator"] .tool{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr);gap:20px;align-items:stretch;margin:28px 0 20px}
+body[data-page="loan-emi-calculator"] .card{border:1px solid #e0e8f1;border-radius:20px;background:#fff;box-shadow:0 8px 28px rgba(29,58,91,.06);padding:clamp(20px,2.5vw,28px);min-width:0}
+body[data-page="loan-emi-calculator"] .card h2{font-size:19px;margin:0 0 7px;color:var(--loan-ink)}
+body[data-page="loan-emi-calculator"] .sub{font-size:13.5px;line-height:1.6;color:var(--loan-muted);margin:0 0 24px}
+body[data-page="loan-emi-calculator"] .fld{margin:0 0 23px}
+body[data-page="loan-emi-calculator"] .lab{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#42566f;font-size:13px;font-weight:750;margin-bottom:9px}
+body[data-page="loan-emi-calculator"] .amt{display:flex;align-items:center;gap:10px;min-height:50px;padding:0 14px;border:1px solid #dce5ef;border-radius:12px;background:#f8fafd;transition:border-color .2s,box-shadow .2s}
+body[data-page="loan-emi-calculator"] .amt:focus-within{border-color:#6b9de0;box-shadow:0 0 0 3px rgba(57,120,216,.12);background:#fff}
+body[data-page="loan-emi-calculator"] .amt input{width:100%;min-width:0;min-height:46px!important;padding:8px 0!important;border:0!important;outline:0;background:transparent!important;color:#18324d;font-size:17px;font-weight:750;box-shadow:none!important}
+body[data-page="loan-emi-calculator"] .amt b{color:#73849a;font-size:12px;font-weight:750}
+body[data-page="loan-emi-calculator"] input[type="range"]{display:block;width:100%;height:28px;margin:9px 0 0;padding:0;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer;touch-action:pan-y}
+body[data-page="loan-emi-calculator"] input[type="range"]::-webkit-slider-runnable-track{height:6px;border-radius:20px;background:linear-gradient(90deg,#3978d8,#21aa9a)}
+body[data-page="loan-emi-calculator"] input[type="range"]::-moz-range-track{height:6px;border-radius:20px;background:linear-gradient(90deg,#3978d8,#21aa9a)}
+body[data-page="loan-emi-calculator"] input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border:3px solid #fff;border-radius:50%;background:#3978d8;box-shadow:0 1px 6px rgba(22,56,94,.3)}
+body[data-page="loan-emi-calculator"] input[type="range"]::-moz-range-thumb{width:15px;height:15px;border:3px solid #fff;border-radius:50%;background:#3978d8;box-shadow:0 1px 6px rgba(22,56,94,.3)}
+body[data-page="loan-emi-calculator"] input[type="range"]:focus-visible{outline:2px solid #8bb5eb;outline-offset:4px;border-radius:8px}
+body[data-page="loan-emi-calculator"] .seg{display:inline-flex;gap:3px;padding:3px;border:1px solid #e1e9f2;border-radius:9px;background:#f3f6fa}
+body[data-page="loan-emi-calculator"] .seg button{border:0;border-radius:7px;background:transparent;color:#6b7c91;padding:6px 10px;font-size:11px;font-weight:750;cursor:pointer}
+body[data-page="loan-emi-calculator"] .seg button.on{background:#fff;color:#2869bd;box-shadow:0 1px 4px #19385818}
+body[data-page="loan-emi-calculator"] .btnrow{display:flex;gap:10px;margin-top:8px}
+body[data-page="loan-emi-calculator"] .btn{min-height:45px;padding:11px 17px;border-radius:11px;font-size:13px;font-weight:750;cursor:pointer;transition:transform .18s,box-shadow .18s}
+body[data-page="loan-emi-calculator"] .btn.main{flex:1;border:0;background:linear-gradient(100deg,#3978d8,#258dba);color:#fff;box-shadow:0 6px 16px rgba(57,120,216,.2)}
+body[data-page="loan-emi-calculator"] .btn.main:hover{transform:translateY(-1px);box-shadow:0 9px 20px rgba(57,120,216,.25)}
+body[data-page="loan-emi-calculator"] .btn.ghost{border:1px solid #dce5ef;background:#fff;color:#53677f}
+body[data-page="loan-emi-calculator"] .side{display:flex;flex-direction:column;justify-content:flex-start;gap:20px;background:linear-gradient(155deg,#f4f8ff 0%,#fff 58%);border-color:#dce8f7}
+body[data-page="loan-emi-calculator"] .emi{padding:19px;border:1px solid #dce8f7;border-radius:15px;background:linear-gradient(120deg,#eaf3ff,#edf9f7)}
+body[data-page="loan-emi-calculator"] .emi small{display:block;color:#536d8d;font-size:12px;font-weight:750}
+body[data-page="loan-emi-calculator"] .emi b{display:block;margin:7px 0 3px;color:#1e5eaa;font-size:clamp(30px,4vw,42px);line-height:1.12;letter-spacing:-1.3px;overflow-wrap:anywhere}
+body[data-page="loan-emi-calculator"] .emi span{color:#71839a;font-size:12px}
+body[data-page="loan-emi-calculator"] .donut{display:block}
+body[data-page="loan-emi-calculator"] .interest-meter{margin:2px 0 14px}
+body[data-page="loan-emi-calculator"] .meter-top{display:flex;justify-content:space-between;gap:10px;margin-bottom:9px;color:#52667e;font-size:12px;font-weight:700}
+body[data-page="loan-emi-calculator"] .meter-top strong{color:#267f78}
+body[data-page="loan-emi-calculator"] .meter-track{height:12px;overflow:hidden;border-radius:30px;background:#e7edf4;box-shadow:inset 0 1px 2px #17314b12}
+body[data-page="loan-emi-calculator"] .meter-track span{display:block;width:0;height:100%;border-radius:30px;background:linear-gradient(90deg,#25a99a,#3978d8);transition:width .25s ease}
+body[data-page="loan-emi-calculator"] .leg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+body[data-page="loan-emi-calculator"] .leg p{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0;padding:11px;border:1px solid #e5ebf2;border-radius:11px;background:#fff;color:#6b7b90;font-size:11px}
+body[data-page="loan-emi-calculator"] .leg p b{width:100%;padding-left:16px;color:#243e5a;font-size:15px}
+body[data-page="loan-emi-calculator"] .leg p i{width:8px;height:8px;border-radius:3px;display:inline-block}
+body[data-page="loan-emi-calculator"] .leg p .inline-style-1{background:#3978d8}
+body[data-page="loan-emi-calculator"] .leg p .inline-style-2{background:#22a895}
+body[data-page="loan-emi-calculator"] .tot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding:16px 0 0;border-top:1px solid #e2eaf3;color:#65778d;font-size:13px}
+body[data-page="loan-emi-calculator"] .tot b{color:#18324d;font-size:21px;letter-spacing:-.4px;text-align:right}
+body[data-page="loan-emi-calculator"] .chartcard{margin-top:20px}
+body[data-page="loan-emi-calculator"] .bars{min-height:145px;align-items:end;gap:clamp(5px,1.2vw,13px);padding:12px 8px 0;border-bottom:1px solid #e6edf4}
+body[data-page="loan-emi-calculator"] .bars>div{overflow:hidden;border-radius:6px 6px 0 0;background:#e9eff7}
+body[data-page="loan-emi-calculator"] .bars>div .n{background:#20a794}
+body[data-page="loan-emi-calculator"] .bars>div .p{background:#4d86d7}
+body[data-page="loan-emi-calculator"] .key{color:#6b7c91;font-size:12px}
+body[data-page="loan-emi-calculator"] .key i{width:8px;height:8px;border-radius:3px}
+body[data-page="loan-emi-calculator"] .key .inline-style-3{background:#4d86d7}
+body[data-page="loan-emi-calculator"] .key .inline-style-4{background:#20a794}
+body[data-page="loan-emi-calculator"] details{border:1px solid #e5ebf2;border-radius:11px;padding:12px 14px;background:#fbfcfe}
+body[data-page="loan-emi-calculator"] details summary{color:#38536f;font-size:13px;font-weight:750;cursor:pointer}
+body[data-page="loan-emi-calculator"] .formula{padding:20px;border:1px solid #dce8f7;border-radius:15px;background:linear-gradient(120deg,#f3f8ff,#f1faf8)}
+body[data-page="loan-emi-calculator"] .formula code{color:#235f9e;font-size:15px;font-weight:750;white-space:normal}
+body[data-page="loan-emi-calculator"] .section>details{margin:10px 0}
+body[data-page="loan-emi-calculator"] .section>details p{color:#62758b;line-height:1.7}
+@media(max-width:760px){body[data-page="loan-emi-calculator"] .tool{grid-template-columns:1fr;gap:14px}body[data-page="loan-emi-calculator"] .side{gap:15px}body[data-page="loan-emi-calculator"] .emi b{font-size:34px}}
+@media(max-width:480px){body[data-page="loan-emi-calculator"] .card{padding:18px}body[data-page="loan-emi-calculator"] .lab{align-items:flex-start}body[data-page="loan-emi-calculator"] .seg button{padding:6px 8px}body[data-page="loan-emi-calculator"] .leg{gap:7px}body[data-page="loan-emi-calculator"] .leg p{padding:9px;font-size:10px}body[data-page="loan-emi-calculator"] .tot b{font-size:18px}}
+@media(prefers-reduced-motion:reduce){body[data-page="loan-emi-calculator"] *{transition:none!important}}
+</style>
+</head>
 <body data-page="loan-emi-calculator">
   <a href="#main-content" class="skip-link">Skip to main content</a>
 <header class="topbar">
@@ -69,7 +139,7 @@
 <aside aria-label="Loan results" class="card side">
 <div class="emi"><small>Monthly payment (EMI)</small><b id="emi">0.00</b><span id="emiNote">for 60 months</span></div>
 <div class="donut">
-<div class="ring"><svg aria-hidden="true" viewbox="0 0 140 140"><circle class="bg" cx="70" cy="70" r="55"></circle><circle class="int" cx="70" cy="70" id="ringI" r="55" stroke-dasharray="0 345.6"></circle></svg><div><b id="ipct">0%</b><span>is interest</span></div></div>
+<div class="interest-meter"><div class="meter-top"><span>Interest share of total</span><strong id="ipct">0%</strong></div><div class="meter-track"><span id="ringI"></span></div></div>
 <div class="leg"><p><i class="inline-style-1"></i>Principal<b id="prin">0</b></p><p><i class="inline-style-2"></i>Total interest<b id="int">0</b></p></div>
 </div>
 <div class="tot"><span>Total you will pay</span><b id="total">0</b></div>
@@ -180,7 +250,7 @@ function calc(){
   $('#emi').textContent=f2(emi);$('#emiNote').textContent='for '+n+' month'+(n===1?'':'s');
   $('#prin').textContent=f0(P);$('#int').textContent=f0(intr);$('#total').textContent=f0(total);
   $('#ipct').textContent=Math.round(ip)+'%';
-  $('#ringI').setAttribute('stroke-dasharray',(ip/100*345.6)+' 345.6');
+  $('#ringI').style.width=ip+'%';
 
   // yearly schedule
   const rows=[];let bal=P,py=0,iy=0;
