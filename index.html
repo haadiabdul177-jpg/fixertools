@@ -332,6 +332,13 @@
     el.innerHTML=svg(id);
     el.setAttribute('aria-hidden','true');
   });
+  const paintSearchIcons=()=>document.querySelectorAll('.ritem .ri').forEach(el=>{
+    const a=el.closest('.ritem'),id=a?toolId(a):'';
+    el.innerHTML=svg(id);el.setAttribute('aria-hidden','true');
+  });
+  const results=$('results');
+  if(results)new MutationObserver(paintSearchIcons).observe(results,{childList:true,subtree:true});
+  paintSearchIcons();
   document.querySelectorAll('.feature').forEach(el=>{
     const count=Number((el.querySelector('[data-count]')?.textContent||'0').split(' ')[0]);
     if(count<2)el.hidden=true;
@@ -343,7 +350,7 @@
   });
   const toggle=$('themeToggle');
   if(toggle){
-    const saved=localStorage.getItem('ft-theme');
+    let saved='light';try{saved=localStorage.getItem('ft-theme')||'light'}catch(_){}
     if(saved==='dark')document.documentElement.dataset.theme='dark';
     const update=()=>{const dark=document.documentElement.dataset.theme==='dark';toggle.textContent=dark?'☼':'◐';toggle.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');};
     update();toggle.addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='dark';if(dark)document.documentElement.dataset.theme='dark';else delete document.documentElement.dataset.theme;try{localStorage.setItem('ft-theme',dark?'dark':'light')}catch(_){}update();});
