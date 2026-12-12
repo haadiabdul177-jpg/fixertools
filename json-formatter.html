@@ -171,7 +171,7 @@ function errInfo(e,src){
   msg=msg.replace(/^JSON\.parse:\s*/i,'').replace(/\s*\(line \d+ column \d+\)/,'');
   return {msg,line,col};
 }
-function setStatus(cls,sym,html){const s=$('#status');s.className='status '+cls;s.innerHTML='<b>'+sym+'</b><span></span>';s.lastChild.innerHTML=html;}
+function setStatus(cls,sym,message){const s=$('#status');s.className='status '+cls;s.textContent='';const b=document.createElement('b');b.textContent=sym;const span=document.createElement('span');span.textContent=message;s.append(b,span);}
 
 function run(){
   const src=$('#inp').value;
@@ -191,12 +191,12 @@ function run(){
     $('#outSize').textContent=size(result);$('#edIn').classList.remove('bad');
     $('#copy').disabled=$('#dl').disabled=false;
     const n=Array.isArray(v)?v.length+' item'+(v.length===1?'':'s'):(v&&typeof v==='object')?Object.keys(v).length+' key'+(Object.keys(v).length===1?'':'s'):'a single value';
-    setStatus('ok','✓','<strong>Valid JSON.</strong> Top level: '+esc(n)+'.');
+    setStatus('ok','✓','Valid JSON. Top level: '+n+'.');
   }catch(e){
     const i=errInfo(e,src);
     result='';out.innerHTML='<span class="ph">Fix the error above to see the result.</span>';$('#outSize').textContent='0 B';
     $('#edIn').classList.add('bad');$('#copy').disabled=$('#dl').disabled=true;
-    setStatus('err','!','<strong>Invalid JSON.</strong> '+esc(i.msg)+(i.line?' <br>Check line '+i.line+', column '+i.col+'.':''));
+    setStatus('err','!','Invalid JSON. '+i.msg+(i.line?' Check line '+i.line+', column '+i.col+'.':''));
   }
 }
 function setMode(m){mode=m;$('#bFormat').classList.toggle('main',m==='format');$('#bMin').classList.toggle('on',m==='min');$('#outTab').textContent=m==='min'?'minified.json':'output.json';run();}
