@@ -1568,3 +1568,33 @@ body[data-page="index"] .features .feature{display:flex;flex-direction:column;al
 body[data-page="index"] .features .feature-icon{display:grid;flex:0 0 44px;position:static;float:none;width:44px;height:44px;margin:0 0 12px;line-height:1;vertical-align:top;}
 body[data-page="index"] .features .feature>b{display:block;position:static;margin:0;line-height:1.35;}
 body[data-page="index"] .features .feature>p{display:block;margin:7px 0 0;}
+
+
+/* Homepage tool cards: place each tool icon beside its title, not above it. */
+body[data-page="index"] .tool-grid .tool-card{
+  position:relative;
+  padding:17px 48px 15px 68px;
+}
+body[data-page="index"] .tool-grid .tool-card > .tool-icon{
+  position:absolute;
+  left:15px;
+  top:17px;
+  display:grid;
+  place-items:center;
+  width:40px;
+  height:40px;
+  margin:0;
+  flex:0 0 40px;
+}
+body[data-page="index"] .tool-grid .tool-card > h3{
+  margin:0 0 6px;
+  padding:0;
+  min-width:0;
+}
+body[data-page="index"] .tool-grid .tool-card > p{margin:0 0 10px}
+@media(max-width:600px){
+  body[data-page="index"] .tool-grid .tool-card{padding:13px 36px 12px 54px;min-height:176px}
+  body[data-page="index"] .tool-grid .tool-card > .tool-icon{left:10px;top:13px;width:34px;height:34px;flex-basis:34px}
+  body[data-page="index"] .tool-grid .tool-card > h3{font-size:12px;line-height:1.35;padding:0}
+  body[data-page="index"] .tool-grid .tool-card > p{font-size:11px;line-height:1.4}
+}
