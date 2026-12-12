@@ -283,11 +283,13 @@
   const read=(key,def)=>{try{return JSON.parse(localStorage.getItem(key))||def}catch(_){return def}};
   const write=(key,val)=>{try{localStorage.setItem(key,JSON.stringify(val))}catch(_){}};
   let favourites=read('ft-favourites',[]),recent=read('ft-recent',[]);
+  const allCards=new Map();
   function toolInfo(a){return {id:toolId(a),name:a.querySelector('h3')?.textContent||a.textContent.trim(),href:a.getAttribute('href')};}
   function decorateCard(a){
     if(!a||a.dataset.enhanced==='1')return;
     a.dataset.enhanced='1';
     const id=toolId(a),ico=a.querySelector('.tool-icon');
+    allCards.set(id,a);
     if(ico){ico.innerHTML=svg(id);ico.setAttribute('aria-hidden','true');}
     const badge=(id==='age-calculator'||id==='qr-code-generator'||id==='image-compressor'||id==='pdf-compressor')?'Popular':
       (['age-difference-calculator','discount-calculator','tip-calculator','time-calculator','days-between-dates','percentage-increase-calculator','text-reverser','remove-extra-spaces','duplicate-text-remover','word-character-counter'].includes(id)?'New':'');
@@ -306,8 +308,7 @@
     a.append(i,t);return a;
   }
   function renderPersonal(){
-    const cards=[...document.querySelectorAll('#toolGrid .tool-card')];
-    const all=cards.map(toolInfo);
+    const all=[...allCards.values()].map(toolInfo);
     const recentItems=recent.map(id=>all.find(x=>x.id===id)).filter(Boolean).slice(0,4);
     const favItems=favourites.map(id=>all.find(x=>x.id===id)).filter(Boolean);
     const rb=$('recentBlock'),fb=$('favouriteBlock'),section=$('personalTools');
@@ -317,7 +318,7 @@
     $('favouriteCount').textContent=favItems.length?String(favItems.length):'';
   }
   document.addEventListener('click',e=>{
-    const a=e.target.closest('#toolGrid .tool-card');
+    const a=e.target.closest('#toolGrid .tool-card, .personal-card');
     if(!a)return;
     const id=toolId(a);recent=[id,...recent.filter(x=>x!==id)].slice(0,8);write('ft-recent',recent);
   });
