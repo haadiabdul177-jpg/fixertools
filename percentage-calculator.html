@@ -26,7 +26,59 @@
 {"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Percentage Calculator","url":"https://fixertools.online/percentage-calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://fixertools.online/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://fixertools.online/#tools"},{"@type":"ListItem","position":3,"name":"Percentage Calculator","item":"https://fixertools.online/percentage-calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I find 20% of a number?","acceptedAnswer":{"@type":"Answer","text":"Multiply the number by 20 and divide by 100. For example, 20% of 150 is 150 × 20 ÷ 100 = 30."}},{"@type":"Question","name":"What is the difference between percent and percentage points?","acceptedAnswer":{"@type":"Answer","text":"If a rate goes from 10% to 12%, it rises by 2 percentage points, but the percentage increase is 20% because 2 is 20% of 10."}},{"@type":"Question","name":"Why can't I calculate a change from zero?","acceptedAnswer":{"@type":"Answer","text":"Percentage change divides by the old value, and dividing by zero has no answer. Start from any number other than zero."}}]}]}</script>
 <script src="./tools-data.js" defer></script>
 <script src="./tools.js" defer></script>
-<link href="/tool-layouts.css?v=20261212c" rel="stylesheet"/><link href="/style.css?v=20261212g" rel="stylesheet"/></head>
+<link href="/tool-layouts.css?v=20261212c" rel="stylesheet"/><link href="/style.css?v=20261212g" rel="stylesheet"/>
+<style>
+/* Percentage calculator – scoped professional polish */
+body[data-page="percentage-calculator"]{--pc-blue:#3978d8;--pc-teal:#159b8c;--pc-ink:#18324d;--pc-muted:#718198}
+body[data-page="percentage-calculator"] main.narrow{max-width:900px}
+body[data-page="percentage-calculator"] .crumbs{margin-bottom:20px}
+body[data-page="percentage-calculator"] .badge{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid #d9e9fb;border-radius:30px;background:#edf5ff;color:#3269b2;font-size:12px;font-weight:750}
+body[data-page="percentage-calculator"] .badge i{width:7px;height:7px;border-radius:50%;background:#21a895}
+body[data-page="percentage-calculator"] h1{max-width:780px;margin:15px 0 10px;color:var(--pc-ink);font-size:clamp(32px,5vw,46px);line-height:1.12;letter-spacing:-1.5px}
+body[data-page="percentage-calculator"] h1 .grad{display:block;margin-top:7px;background:linear-gradient(100deg,#3978d8,#159b8c);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:.67em;letter-spacing:-.7px}
+body[data-page="percentage-calculator"] .lead{max-width:680px;margin:0 0 27px;color:#6b7c91;font-size:15px;line-height:1.7}
+body[data-page="percentage-calculator"] .card{position:relative;overflow:hidden;margin:0 0 16px;padding:22px 23px 20px;border:1px solid #e0e8f1;border-radius:17px;background:#fff;box-shadow:0 5px 20px rgba(29,58,91,.045);transition:border-color .2s,box-shadow .2s}
+body[data-page="percentage-calculator"] .card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#3978d8,#20a895);opacity:.8}
+body[data-page="percentage-calculator"] .card:focus-within{border-color:#b9d1ed;box-shadow:0 8px 25px rgba(57,120,216,.09)}
+body[data-page="percentage-calculator"] .card h2{display:flex;align-items:center;gap:11px;margin:0 0 18px;color:#203b57;font-size:17px;line-height:1.35;font-weight:800;letter-spacing:-.25px}
+body[data-page="percentage-calculator"] .q{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border:1px solid #d8e8fb;border-radius:10px;background:linear-gradient(145deg,#edf5ff,#eaf8f5);color:#3474c4;font-size:13px;font-weight:850}
+body[data-page="percentage-calculator"] .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+body[data-page="percentage-calculator"] .fields>div{min-width:0}
+body[data-page="percentage-calculator"] .fields label{display:block;margin:0 0 7px;color:#52677f;font-size:12px;font-weight:750}
+body[data-page="percentage-calculator"] .in{display:flex;align-items:center;min-height:49px;padding:0 13px;border:1px solid #dce5ef;border-radius:11px;background:#f8fafd;transition:border-color .18s,box-shadow .18s,background .18s}
+body[data-page="percentage-calculator"] .in:focus-within{border-color:#78a5df;background:#fff;box-shadow:0 0 0 3px rgba(57,120,216,.11)}
+body[data-page="percentage-calculator"] .in input{width:100%;min-width:0;min-height:45px!important;padding:8px 0!important;border:0!important;outline:0;background:transparent!important;box-shadow:none!important;color:#203b57;font-size:16px;font-weight:700}
+body[data-page="percentage-calculator"] .in input::placeholder{color:#a2afbd;font-weight:500}
+body[data-page="percentage-calculator"] .in b{padding-left:8px;color:#6e8298;font-size:13px}
+body[data-page="percentage-calculator"] .res{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:13px 15px;border:1px solid #dceeea;border-radius:11px;background:linear-gradient(100deg,#f0faf7,#f3f8ff)}
+body[data-page="percentage-calculator"] .res small{color:#60788d;font-size:12px;font-weight:700}
+body[data-page="percentage-calculator"] .res b{color:#197d73;font-size:21px;font-weight:850;letter-spacing:-.45px;text-align:right;overflow-wrap:anywhere}
+body[data-page="percentage-calculator"] .res.na{border-color:#e6ebf1;background:#f7f9fc}
+body[data-page="percentage-calculator"] .res.na b{color:#8291a2}
+body[data-page="percentage-calculator"] .res.up b{color:#13866c}
+body[data-page="percentage-calculator"] .res.down b{color:#c16a48}
+body[data-page="percentage-calculator"] .reset{display:inline-flex;align-items:center;justify-content:center;min-height:43px;margin:4px 0 22px;padding:10px 17px;border:1px solid #dce5ef;border-radius:10px;background:#fff;color:#52677f;font-size:13px;font-weight:750;cursor:pointer;transition:background .18s,border-color .18s}
+body[data-page="percentage-calculator"] .reset:hover{border-color:#b9cde4;background:#f4f8fd;color:#2e68b1}
+body[data-page="percentage-calculator"] .section{margin-top:26px;padding:23px;border:1px solid #e2eaf2;border-radius:17px;background:#fff;box-shadow:0 4px 18px rgba(29,58,91,.035)}
+body[data-page="percentage-calculator"] .section h2{margin:0 0 16px;color:#203b57;font-size:21px;font-weight:850;letter-spacing:-.45px}
+body[data-page="percentage-calculator"] .formulas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+body[data-page="percentage-calculator"] .formulas>div{display:flex;flex-direction:column;gap:9px;min-width:0;padding:14px;border:1px solid #e5ecf3;border-radius:12px;background:#f9fbfd}
+body[data-page="percentage-calculator"] .formulas b{color:#52677f;font-size:12px}
+body[data-page="percentage-calculator"] .formulas code{color:#2868b2;font-size:14px;font-weight:750;white-space:normal}
+body[data-page="percentage-calculator"] .section>p{margin:16px 0 0;color:#667a90;font-size:13px;line-height:1.75}
+body[data-page="percentage-calculator"] .section>p a{color:#2876bf;font-weight:750;text-decoration:underline;text-underline-offset:3px}
+body[data-page="percentage-calculator"] .section details{margin:10px 0 0;padding:13px 15px;border:1px solid #e3eaf2;border-radius:12px;background:#fbfcfe}
+body[data-page="percentage-calculator"] .section details[open]{border-color:#d5e5f5;background:#f8fbff}
+body[data-page="percentage-calculator"] .section details summary{display:flex;align-items:center;gap:9px;color:#38536f;font-size:13px;font-weight:750;line-height:1.5;cursor:pointer;list-style:none}
+body[data-page="percentage-calculator"] .section details summary::-webkit-details-marker{display:none}
+body[data-page="percentage-calculator"] .section details summary:before{content:"−";display:grid;place-items:center;flex:0 0 21px;width:21px;height:21px;border-radius:7px;background:#eaf3ff;color:#3474c4;font-size:15px;font-weight:800}
+body[data-page="percentage-calculator"] .section details:not([open]) summary:before{content:"+"}
+body[data-page="percentage-calculator"] .section details p{margin:10px 0 2px;padding-left:30px;color:#687b90;font-size:13px;line-height:1.75}
+body[data-page="percentage-calculator"] #related-tools{margin-top:28px}
+@media(max-width:620px){body[data-page="percentage-calculator"] main.narrow{width:calc(100% - 28px)}body[data-page="percentage-calculator"] .card{padding:19px 16px 17px}body[data-page="percentage-calculator"] .card h2{font-size:15px}body[data-page="percentage-calculator"] .fields,body[data-page="percentage-calculator"] .formulas{grid-template-columns:1fr;gap:11px}body[data-page="percentage-calculator"] .section{padding:19px 16px}body[data-page="percentage-calculator"] .res b{font-size:19px}}
+@media(prefers-reduced-motion:reduce){body[data-page="percentage-calculator"] *{transition:none!important}}
+</style>
+</head>
 <body data-page="percentage-calculator">
   <a href="#main-content" class="skip-link">Skip to main content</a>
 <header class="topbar">
@@ -42,8 +94,8 @@
 <main class="narrow" id="main-content">
 <div class="crumbs"><a href="/">Home</a><i>&rsaquo;</i><a href="/#tools">Calculators</a><i>&rsaquo;</i><b>Percentage Calculator</b></div>
 <span class="badge"><i></i>Free percentage calculator</span>
-<h1>Percentage Calculator <span class="grad">Type two numbers. Get the answer.</span></h1>
-<p class="lead">Four calculators on one page. Fill in the boxes and the result appears right away.</p>
+<h1>Percentage Calculator <span class="grad">Calculate percentages in seconds.</span></h1>
+<p class="lead">Find a percentage, compare values, calculate percentage change, or work backwards from a known percent. Enter your numbers for instant results.</p>
 <section aria-labelledby="h1" class="card">
 <h2 id="h1"><span class="q">1</span>What is X% of Y?</h2>
 <div class="fields">
@@ -89,9 +141,9 @@
 </section>
 <section class="section">
 <h2>Questions</h2>
-<details><summary>How do I find 20% of a number?</summary><p>Multiply the number by 20 and divide by 100. For example, 20% of 150 is 150 &times; 20 &divide; 100 = 30.</p></details>
-<details><summary>What is the difference between percent and percentage points?</summary><p>If a rate goes from 10% to 12%, it rises by 2 percentage points, but the percentage increase is 20% because 2 is 20% of 10.</p></details>
-<details><summary>Why can&rsquo;t I calculate a change from zero?</summary><p>Percentage change divides by the old value, and dividing by zero has no answer. Start from any number other than zero.</p></details>
+<details open><summary>How do I find 20% of a number?</summary><p>Multiply the number by 20 and divide by 100. For example, 20% of 150 is 150 &times; 20 &divide; 100 = 30.</p></details>
+<details open><summary>What is the difference between percent and percentage points?</summary><p>If a rate goes from 10% to 12%, it rises by 2 percentage points, but the percentage increase is 20% because 2 is 20% of 10.</p></details>
+<details open><summary>Why can&rsquo;t I calculate a change from zero?</summary><p>Percentage change divides by the old value, and dividing by zero has no answer. Start from any number other than zero.</p></details>
 </section>
 <!-- FixerTools: central "Explore More Tools" section, generated by /tools.js from /tools-data.js -->
 <div id="related-tools">
