@@ -366,9 +366,11 @@ function compress(){
       for(var i=1;i<=numPages;i++){
         var page=await jsDoc.getPage(i);
         var vp=page.getViewport({scale:cfg.scale});
+        if(!Number.isFinite(vp.width)||!Number.isFinite(vp.height)||vp.width*vp.height>20000000){throw new Error('A page is too large to render safely. Try a smaller PDF or split the document.');}
         var canvas=document.createElement('canvas');
         canvas.width=Math.max(1,Math.floor(vp.width));canvas.height=Math.max(1,Math.floor(vp.height));
         var ctx=canvas.getContext('2d');
+        if(!ctx)throw new Error('Your browser could not allocate the memory needed to process this PDF.');
         await page.render({canvasContext:ctx,viewport:vp}).promise;
         var dataUrl=canvas.toDataURL('image/jpeg',cfg.quality);
         var jpg=await out.embedJpg(dataUrlToU8(dataUrl));
