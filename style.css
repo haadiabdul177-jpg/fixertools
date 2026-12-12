@@ -418,3 +418,131 @@ body[data-page] :where(input, select, textarea, button) {
     overflow-x: auto;
   }
 }
+
+
+/* ==========================================================
+   MOBILE STANDARDIZATION — all FixerTools pages
+   Fixes the unstyled confetti canvas spacer and gives every
+   tool page consistent gutters, typography and vertical rhythm.
+   ========================================================== */
+
+/* Decorative canvases must never participate in document flow. */
+body[data-page] > canvas#confetti {
+  position: fixed !important;
+  inset: 0 !important;
+  display: block;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+  pointer-events: none !important;
+  z-index: 150 !important;
+}
+
+/* Shared content containers used by older and newer tool pages. */
+body[data-page] main .container,
+body[data-page] main .wrap,
+body[data-page] main .narrow {
+  width: min(1160px, calc(100% - 40px));
+  max-width: 1160px;
+  min-width: 0;
+  margin-inline: auto;
+}
+
+body[data-page] main {
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+body[data-page] main > section {
+  min-width: 0;
+}
+
+/* Standard mobile page rhythm. */
+@media (max-width: 650px) {
+  body[data-page] .topbar {
+    min-height: 68px;
+  }
+
+  body[data-page] main .container,
+  body[data-page] main .wrap,
+  body[data-page] main .narrow {
+    width: calc(100% - 40px);
+  }
+
+  body[data-page] main > .hero,
+  body[data-page] main .phero,
+  body[data-page] main .page-hero {
+    margin-top: 16px;
+    margin-bottom: 28px;
+    padding: 26px 0 18px;
+  }
+
+  body[data-page] main > .hero {
+    padding: 24px 0 20px;
+    border-radius: 0;
+  }
+
+  body[data-page] main :where(h1) {
+    font-size: clamp(32px, 8.2vw, 40px);
+    line-height: 1.12;
+    letter-spacing: -1.25px;
+    overflow-wrap: anywhere;
+  }
+
+  body[data-page] main :where(h2) {
+    font-size: clamp(22px, 5.8vw, 28px);
+    line-height: 1.2;
+  }
+
+  body[data-page] main :where(p, li) {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  body[data-page] main :where(.lead, .hero p, .phero .lead, .page-hero .lead) {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  body[data-page] main :where(.calc-card, .card, .panel, .tool-panel, .doc, .ft-related) {
+    min-width: 0;
+    max-width: 100%;
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  body[data-page] main :where(.tool, .tool-ui, .form-grid, .two, .contact-grid, .hero-grid) {
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+    gap: 16px;
+  }
+
+  body[data-page] main :where(input, select, textarea, button) {
+    font-size: 16px;
+  }
+
+  body[data-page] main :where(.hint, .sub, small) {
+    color: #66788d;
+  }
+
+  body[data-page] main :where(img, video, canvas, iframe, svg) {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  body[data-page] main .container,
+  body[data-page] main .wrap,
+  body[data-page] main .narrow {
+    width: calc(100% - 32px);
+  }
+
+  body[data-page] main > .hero {
+    padding-block: 20px 16px;
+  }
+
+  body[data-page] main :where(h1) {
+    font-size: 31px;
+  }
+}
