@@ -67,23 +67,43 @@
 <script src="./tools.js" defer></script>
 <link href="/tool-layouts.css?v=20261212c" rel="stylesheet"/><link href="/style.css?v=20261212g" rel="stylesheet"/>
 <style>
-/* Premium breadcrumb treatment for the birthday-themed Age Calculator */
-body[data-page="age-calculator"] .crumbs{
-  display:flex;align-items:center;flex-wrap:wrap;gap:10px;
-  width:fit-content;max-width:100%;margin:0 0 27px;padding:10px 15px;
-  border:1px solid rgba(222,190,211,.72);border-radius:999px;
-  background:linear-gradient(105deg,rgba(255,248,251,.94),rgba(248,245,255,.92));
-  box-shadow:0 5px 16px rgba(111,75,112,.07);
-  color:#8a7185;font-size:12px;font-weight:650;line-height:1.5;
+/* Matching premium birthday pills: breadcrumb + hero eyebrow */
+body[data-page="age-calculator"] .crumbs,
+body[data-page="age-calculator"] .age-birthday-badge{
+  display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px;
+  width:fit-content;max-width:100%;min-height:36px;
+  padding:8px 13px;border:1px solid rgba(222,190,211,.78);
+  border-radius:999px;
+  background:linear-gradient(105deg,#fff7fa 0%,#f7f2ff 100%);
+  box-shadow:0 4px 14px rgba(111,75,112,.07);
+  color:#805f7d;font-size:12px;font-weight:750;
+  letter-spacing:.12px;line-height:1.5;
 }
+body[data-page="age-calculator"] .crumbs{margin:0 0 18px}
 body[data-page="age-calculator"] .crumbs a{
   color:#98638c;text-decoration:none;transition:color .18s ease;
 }
-body[data-page="age-calculator"] .crumbs a:hover{color:#bd568e;text-decoration:underline}
-body[data-page="age-calculator"] .crumbs i{color:#c5a8bd;font-style:normal;font-size:16px}
-body[data-page="age-calculator"] .crumbs b{color:#684b68;font-weight:800}
+body[data-page="age-calculator"] .crumbs a:hover{
+  color:#bd568e;text-decoration:underline;text-underline-offset:3px;
+}
+body[data-page="age-calculator"] .crumbs i{
+  color:#c5a8bd;font-style:normal;font-size:15px;font-weight:500;
+}
+body[data-page="age-calculator"] .crumbs b{color:#684b68;font-weight:850}
+body[data-page="age-calculator"] .age-birthday-badge{
+  gap:8px;margin:0 0 13px;color:#80547b;
+}
+body[data-page="age-calculator"] .age-birthday-badge i{
+  display:inline-block;width:7px;height:7px;flex:0 0 7px;
+  border-radius:50%;background:#d875a8;
+  box-shadow:0 0 0 4px rgba(216,117,168,.13);
+}
 @media(max-width:520px){
-  body[data-page="age-calculator"] .crumbs{gap:7px;margin-bottom:21px;padding:9px 12px;font-size:11px}
+  body[data-page="age-calculator"] .crumbs,
+  body[data-page="age-calculator"] .age-birthday-badge{
+    min-height:34px;padding:7px 11px;font-size:11px;gap:7px;
+  }
+  body[data-page="age-calculator"] .crumbs{margin-bottom:16px}
 }
 </style>
 </head>
