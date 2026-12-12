@@ -546,3 +546,268 @@ body[data-page] main > section {
     font-size: 31px;
   }
 }
+
+
+/* Applied responsive.css rules as the final shared cascade layer. */
+/* FixerTools responsive system
+   A single fluid layout standard inspired by the clean, predictable
+   spacing and viewport behaviour of modern web apps such as OneCompiler.
+   This preserves FixerTools branding, colours and tool-specific components. */
+
+html {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+*, *::before, *::after { box-sizing: inherit; }
+
+body[data-page] {
+  width: 100%;
+  min-width: 320px;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: clip;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+body[data-page] #main-content,
+body[data-page] main {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+}
+
+body[data-page] :where(.wrap, .container, .narrow) {
+  width: min(1160px, calc(100% - 40px));
+  max-width: 1160px;
+  min-width: 0;
+  margin-inline: auto;
+}
+
+body[data-page] :where(header, nav, section, article, aside, footer, form, .hero-grid, .tool, .tool-ui, .panel, .card, .calc-card) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+body[data-page] :where(img, video, iframe, canvas, svg) {
+  max-width: 100%;
+}
+
+body[data-page] :where(input, select, textarea, button) {
+  max-width: 100%;
+  font: inherit;
+}
+
+body[data-page] :where(p, li, label, a, small, strong, span) {
+  overflow-wrap: break-word;
+}
+
+body[data-page] .topbar,
+body[data-page] .site-header {
+  width: 100%;
+  min-height: 68px;
+}
+
+body[data-page] .topbar .wrap,
+body[data-page] .site-header .wrap,
+body[data-page] .topbar .nav {
+  width: min(1160px, calc(100% - 40px));
+  min-height: 68px;
+  margin-inline: auto;
+}
+
+body[data-page] > canvas#confetti {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+  margin: 0 !important;
+  pointer-events: none !important;
+  z-index: 150 !important;
+}
+
+/* Keep the home hero intact; normalize every inner tool/content page. */
+body[data-page]:not([data-page="index"]) main > .hero {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 24px 0 32px;
+  border-radius: 0;
+}
+
+body[data-page]:not([data-page="index"]) main > .hero > .container,
+body[data-page]:not([data-page="index"]) main > .hero > .wrap,
+body[data-page]:not([data-page="index"]) main > .phero,
+body[data-page]:not([data-page="index"]) main > .page-hero {
+  width: min(1160px, calc(100% - 40px));
+  max-width: 1160px;
+  margin-inline: auto;
+}
+
+body[data-page]:not([data-page="index"]) main > .hero :where(.crumbs, .crumb) {
+  padding-top: 0;
+  margin-top: 0;
+}
+
+body[data-page]:not([data-page="index"]) main :where(h1) {
+  font-size: clamp(32px, 4.4vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -1.4px;
+  margin-block: 12px 14px;
+}
+
+body[data-page]:not([data-page="index"]) main :where(h2) {
+  font-size: clamp(22px, 2.6vw, 30px);
+  line-height: 1.25;
+  letter-spacing: -.45px;
+}
+
+body[data-page] main :where(p, li) {
+  line-height: 1.65;
+}
+
+body[data-page] main :where(.lead) {
+  max-width: 720px;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+body[data-page] main :where(.card, .calc-card, .panel, .tool-panel, .doc, .ft-related) {
+  min-width: 0;
+  max-width: 100%;
+  padding: clamp(18px, 2.2vw, 26px);
+  border-radius: 16px;
+}
+
+body[data-page] main :where(.grid, .tool-grid, .features, .steps, .tiles, .ytd-grid, .stats, .mini-grid) {
+  min-width: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+body[data-page] main :where(.tool, .tool-ui, .form-grid, .two, .contact-grid, .hero-grid) {
+  min-width: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+}
+
+body[data-page] main :where(input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  font-size: 16px;
+}
+
+body[data-page] main :where(pre, .tablewrap, .table-wrap) {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+@media (max-width: 900px) {
+  body[data-page] :where(.wrap, .container, .narrow),
+  body[data-page] .topbar .wrap,
+  body[data-page] .site-header .wrap,
+  body[data-page] .topbar .nav {
+    width: min(100% - 40px, 760px);
+  }
+
+  body[data-page] main :where(.tool, .tool-ui, .form-grid, .two, .contact-grid, .hero-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  body[data-page] {
+    font-size: 16px;
+  }
+
+  body[data-page] :where(.wrap, .container, .narrow),
+  body[data-page] .topbar .wrap,
+  body[data-page] .site-header .wrap,
+  body[data-page] .topbar .nav,
+  body[data-page]:not([data-page="index"]) main > .hero > .container,
+  body[data-page]:not([data-page="index"]) main > .hero > .wrap,
+  body[data-page]:not([data-page="index"]) main > .phero,
+  body[data-page]:not([data-page="index"]) main > .page-hero {
+    width: calc(100% - 40px);
+    max-width: 100%;
+  }
+
+  body[data-page] .topbar,
+  body[data-page] .site-header,
+  body[data-page] .topbar .wrap,
+  body[data-page] .site-header .wrap,
+  body[data-page] .topbar .nav {
+    min-height: 68px;
+  }
+
+  body[data-page]:not([data-page="index"]) main > .hero {
+    padding: 20px 0 26px;
+    margin: 0;
+  }
+
+  body[data-page]:not([data-page="index"]) main :where(h1) {
+    font-size: clamp(30px, 8vw, 36px);
+    line-height: 1.14;
+    letter-spacing: -1px;
+    margin-block: 10px 12px;
+  }
+
+  body[data-page] main :where(h2) {
+    font-size: 23px;
+    line-height: 1.25;
+  }
+
+  body[data-page] main :where(p, li, label) {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  body[data-page] main :where(.lead) {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+  }
+
+  body[data-page] main :where(.grid, .tool-grid, .features, .steps, .tiles, .ytd-grid) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  body[data-page] main :where(.stats, .mini-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  body[data-page] main :where(.tool, .tool-ui, .form-grid, .two, .contact-grid, .hero-grid) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  body[data-page] main :where(.card, .calc-card, .panel, .tool-panel, .doc, .ft-related) {
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  body[data-page] main :where(section.section, section.sec, section.blk) {
+    padding-block: 28px;
+  }
+
+  body[data-page] .ft-related__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 360px) {
+  body[data-page] :where(.wrap, .container, .narrow),
+  body[data-page] .topbar .wrap,
+  body[data-page] .topbar .nav {
+    width: calc(100% - 32px);
+  }
+}
