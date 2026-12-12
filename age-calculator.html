@@ -571,11 +571,11 @@ body[data-page="age-calculator"] [hidden]{display:none!important}
     // Render: next birthday
     if (isBirthday) {
       $('nbTitle').textContent = 'Today is the day';
-      $('nbBig').innerHTML = 'You turn ' + num(years) + ' <small>today</small>';
+      $('nbBig').textContent = 'You turn ' + num(years) + ' today';
       $('nbText').textContent = 'Enjoy your ' + dayName(toMs) + ', ' + fmt(toMs) + '.';
     } else {
       $('nbTitle').textContent = 'Next birthday';
-      $('nbBig').innerHTML = num(untilDays) + ' <small>' + (untilDays === 1 ? 'day to go' : 'days to go') + '</small>';
+      $('nbBig').textContent = num(untilDays) + ' ' + (untilDays === 1 ? 'day to go' : 'days to go');
       $('nbText').textContent = 'You turn ' + num(turning) + ' on ' + dayName(nbMs) + ', ' + fmt(nbMs) + '.';
     }
     $('nbBar').style.width = pct + '%';
