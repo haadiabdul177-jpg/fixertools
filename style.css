@@ -871,3 +871,162 @@ body[data-page] main#main-content .container {
     padding-inline: 16px;
   }
 }
+
+
+/* ==========================================================
+   FINAL LAYOUT CORRECTION
+   Use one real outer container gutter, not padding on every
+   nested .wrap/.container. Preserve each page's natural text
+   flow and prevent the homepage hero from reserving excess width.
+   ========================================================== */
+
+/* Reset the previous nested-wrapper padding that caused uneven
+   double gutters and made some pages appear squeezed. */
+body[data-page] main#main-content > .wrap,
+body[data-page] main#main-content > .container,
+body[data-page] main#main-content > .narrow,
+body[data-page] main#main-content > section > .wrap,
+body[data-page] main#main-content > section > .container,
+body[data-page] main#main-content > section > .narrow,
+body[data-page] main#main-content > .hero > .container,
+body[data-page] main#main-content > .hero > .wrap {
+  box-sizing: border-box;
+  width: min(1160px, calc(100% - 40px));
+  max-width: 1160px;
+  min-width: 0;
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+/* Nested wrappers should not add a second gutter. */
+body[data-page] main#main-content .wrap .wrap,
+body[data-page] main#main-content .container .container,
+body[data-page] main#main-content .wrap .container,
+body[data-page] main#main-content .container .wrap {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-inline: 0;
+  padding-inline: 0;
+}
+
+/* Natural word wrapping: move whole words to the next line.
+   Only break exceptionally long URLs/strings when necessary. */
+body[data-page] main#main-content {
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: auto;
+}
+
+body[data-page] main#main-content :where(p, li, h1, h2, h3, h4, label, summary) {
+  max-width: 100%;
+  word-break: normal;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  text-wrap: pretty;
+}
+
+/* Per-page content typography: fluid sizes follow each page's
+   content hierarchy instead of forcing one oversized heading. */
+body[data-page] main#main-content h1 {
+  font-size: clamp(30px, 4.5vw, 46px);
+  line-height: 1.13;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+body[data-page] main#main-content h2 {
+  font-size: clamp(21px, 2.6vw, 28px);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+body[data-page] main#main-content p,
+body[data-page] main#main-content li {
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+/* Homepage: no fixed 340px second column and no oversized right
+   reserve. Both columns are allowed to shrink without overflow. */
+body[data-page="index"] main#main-content > .wrap.hero {
+  width: min(1160px, calc(100% - 40px));
+  max-width: 1160px;
+  padding-inline: 0;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+}
+
+body[data-page="index"] .hero > div,
+body[data-page="index"] .visual,
+body[data-page="index"] .dock,
+body[data-page="index"] .dock-grid {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 900px) {
+  body[data-page="index"] main#main-content > .wrap.hero {
+    grid-template-columns: minmax(0, 1fr);
+    width: calc(100% - 40px);
+    gap: 24px;
+  }
+
+  body[data-page="index"] .visual {
+    width: 100%;
+    margin-inline: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  body[data-page] main#main-content > .wrap,
+  body[data-page] main#main-content > .container,
+  body[data-page] main#main-content > .narrow,
+  body[data-page] main#main-content > section > .wrap,
+  body[data-page] main#main-content > section > .container,
+  body[data-page] main#main-content > section > .narrow,
+  body[data-page] main#main-content > .hero > .container,
+  body[data-page] main#main-content > .hero > .wrap {
+    width: calc(100% - 36px);
+    padding-inline: 0;
+  }
+
+  body[data-page] main#main-content h1 {
+    font-size: clamp(29px, 8vw, 36px);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+
+  body[data-page] main#main-content h2 {
+    font-size: clamp(21px, 5.8vw, 25px);
+    line-height: 1.28;
+  }
+
+  body[data-page] main#main-content p,
+  body[data-page] main#main-content li {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  body[data-page="index"] main#main-content > .wrap.hero {
+    width: calc(100% - 36px);
+    padding-block: 30px 26px;
+  }
+
+  body[data-page="index"] .dock {
+    width: 100%;
+    padding: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  body[data-page] main#main-content > .wrap,
+  body[data-page] main#main-content > .container,
+  body[data-page] main#main-content > .narrow,
+  body[data-page] main#main-content > section > .wrap,
+  body[data-page] main#main-content > section > .container,
+  body[data-page] main#main-content > section > .narrow,
+  body[data-page="index"] main#main-content > .wrap.hero {
+    width: calc(100% - 32px);
+  }
+}
