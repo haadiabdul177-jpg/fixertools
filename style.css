@@ -1070,11 +1070,23 @@ body[data-page] footer .foot-about > a.brand > span:last-child {
   min-width: max-content;
   max-width: none !important;
   overflow: visible !important;
-  color: #fff !important;
+  color: var(--ft-navy) !important;
   white-space: nowrap !important;
   word-break: keep-all !important;
   overflow-wrap: normal !important;
+  font: inherit;
   letter-spacing: -.8px;
+}
+body[data-page] footer .foot-about > a.brand {
+  color: var(--ft-navy) !important;
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 850;
+  letter-spacing: -.8px;
+  line-height: 1.1;
+}
+body[data-page] footer .foot-about > a.brand > span:last-child > span {
+  color: var(--ft-teal) !important;
 }
 
 body[data-page] footer .foot-about > a.brand > span:last-child > span {
