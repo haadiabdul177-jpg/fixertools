@@ -202,19 +202,19 @@ body[data-page="index"] #emptyState{padding:24px;border:1px dashed var(--ft-line
 body[data-page="index"] .banner{display:flex;align-items:center;gap:16px;margin-block:32px;padding:24px;border:1px solid #dcece8;border-radius:18px;background:linear-gradient(120deg,#f1faf8,#fff)}
 body[data-page="index"] .banner-icon{font-size:30px}
 body[data-page="index"] footer{margin-top:30px}
-/* Shared footer */
-body[data-page] footer{background:#10243b;color:#dbe6ef}
-body[data-page] footer p{color:#b7c5d2}
-body[data-page] footer a{color:#dbe6ef}
-body[data-page] footer a:hover{color:#71dbc6}
+/* Shared footer — light surface keeps the original dark wordmark readable. */
+body[data-page] footer{background:#fff;color:var(--ft-navy);border-top:1px solid var(--ft-line)}
+body[data-page] footer p{color:var(--ft-muted)}
+body[data-page] footer a{color:#52647a}
+body[data-page] footer a:hover{color:var(--ft-teal)}
 body[data-page] .foot-top{display:flex;justify-content:space-between;gap:38px;padding-block:42px 30px}
 body[data-page] .foot-about{max-width:430px}
-body[data-page] .foot-about .brand{color:#fff!important}
-body[data-page] .foot-about .brand>span:last-child{color:#fff}
+body[data-page] .foot-about .brand{color:var(--ft-navy)!important}
+body[data-page] .foot-about .brand>span:last-child{color:var(--ft-navy)!important}
 body[data-page] .foot-about p{margin:14px 0 0;font-size:14px}
 body[data-page] .foot-links{display:flex;flex-wrap:wrap;align-content:flex-start;gap:10px 20px}
 body[data-page] .foot-links a{font-size:13px;font-weight:650}
-body[data-page] .copyright{display:flex;justify-content:space-between;gap:12px;padding-block:16px;border-top:1px solid rgba(255,255,255,.14);color:#aebdca;font-size:12px}
+body[data-page] .copyright{display:flex;justify-content:space-between;gap:12px;padding-block:16px;border-top:1px solid var(--ft-line);color:#718197;font-size:12px}
 /* Shared content layouts: keep calculators and informational pages readable. */
 body[data-page]:not([data-page="index"]) .phero,
 body[data-page]:not([data-page="index"]) .page-hero{max-width:var(--ft-width);margin:0 auto;padding:46px 20px 28px}
@@ -1091,7 +1091,7 @@ body[data-page] footer .foot-about > a.brand > span:last-child > span {
 
 body[data-page] footer .foot-about > a.brand > span:last-child > span {
   display: inline !important;
-  color: #71dbc6 !important;
+  color: var(--ft-teal) !important;
   white-space: nowrap !important;
   word-break: keep-all !important;
   overflow-wrap: normal !important;
