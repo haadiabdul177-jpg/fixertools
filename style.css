@@ -1913,3 +1913,15 @@ body[data-page] .brand-mark{
   box-shadow:none!important;
   border:0!important;
 }
+
+/* Override page-specific brand-mark gradients so the supplied mark stays consistent. */
+body[data-page] a.brand > .brand-mark,
+body[data-page] .topbar a.brand .brand-mark,
+body[data-page] .side-head a.brand .brand-mark,
+body[data-page] footer a.brand .brand-mark{
+  background:url('/favicon.svg') center/contain no-repeat transparent!important;
+  color:transparent!important;
+  font-size:0!important;
+  box-shadow:none!important;
+  border:0!important;
+}
