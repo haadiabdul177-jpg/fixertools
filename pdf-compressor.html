@@ -152,7 +152,7 @@ body[data-page="pdf-compressor"] .copyright{border-top:1px solid var(--line);mar
 <div class="card">
 <label aria-label="Choose a PDF to compress" class="drop" for="file" id="drop" role="button" tabindex="0">
 <span class="ic">📄</span><b>Tap to choose a PDF</b><span class="t dd">or drag and drop it here</span><span class="t">PDF &middot; up to 50 MB</span>
-<span class="primary">Select PDF</span>
+<span class="primary" id="selectPdfLabel">Select PDF</span>
 </label>
 <input accept="application/pdf,.pdf" hidden="" id="file" type="file"/>
 <div class="fmeta" id="fmeta" hidden=""><span class="pdfbadge">PDF</span><span id="fname"></span><span>Original size: <b id="fsize"></b></span></div>
@@ -314,7 +314,7 @@ function setProgress(p){$('progBar').style.width=p+'%';$('progTxt').textContent=
 
 function resetUI(){
   state.file=null;state.outBytes=null;state.outName='';state.method='';
-  $('file').value='';$('fmeta').hidden=true;$('result').hidden=true;
+  $('file').value='';$('fmeta').hidden=true;$('result').hidden=true;$('selectPdfLabel').textContent='Select PDF';
   $('prog').hidden=true;$('progTxt').hidden=true;
   $('progBar').style.width='0%';clearMsg();
 }
@@ -324,6 +324,7 @@ function setFile(file){
   if(file.type!=='application/pdf'&&ext!=='pdf'){showMsg('That file is not a PDF. Please choose a file that ends in .pdf.','err');return;}
   if(file.size>MAX_MB*1048576){showMsg('This PDF is larger than 50 MB. Please choose a smaller file.','err');return;}
   state.file=file;
+  $('selectPdfLabel').textContent='Selected PDF';
   $('fname').textContent=name;$('fsize').textContent=fmt(file.size);$('fmeta').hidden=false;
   $('result').hidden=true;clearMsg();
 }
