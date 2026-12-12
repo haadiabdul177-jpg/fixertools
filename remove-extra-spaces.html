@@ -101,20 +101,20 @@
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var mb=$('menuBtn'),sb=$('sidebar');
+  var mb=document.getElementById('menuBtn'),sb=document.getElementById('sidebar');
   function side(on){document.body.classList.toggle('side-open',on);sb.setAttribute('aria-hidden',String(!on));mb.setAttribute('aria-expanded',String(on));if(!on)mb.focus();}
-  mb.addEventListener('click',function(){side(true)});$('sideClose').addEventListener('click',function(){side(false)});$('overlay').addEventListener('click',function(){side(false)});
+  mb.addEventListener('click',function(){side(true)});document.getElementById('sideClose').addEventListener('click',function(){side(false)});document.getElementById('overlay').addEventListener('click',function(){side(false)});
   sb.addEventListener('click',function(e){if(e.target.closest('a'))side(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('side-open'))side(false)});
-  $('year').textContent=new Date().getFullYear();
+  document.getElementById('year').textContent=new Date().getFullYear();
 })();
 </script>
 <script>
 function cleanText() {
-  var input = $('text-input').value;
-  var removeLeading = $('remove-leading').checked;
-  var removeTrailing = $('remove-trailing').checked;
-  var collapseDuplicates = $('collapse-duplicates').checked;
+  var input = document.getElementById('text-input').value;
+  var removeLeading = document.getElementById('remove-leading').checked;
+  var removeTrailing = document.getElementById('remove-trailing').checked;
+  var collapseDuplicates = document.getElementById('collapse-duplicates').checked;
   
   if (!input || input.trim() === '') {
     showError('Please enter some text.');
@@ -138,16 +138,16 @@ function cleanText() {
   resultHtml += '<p><strong>Cleaned:</strong> ' + result + '</p>';
   resultHtml += '<p class="sub-text">Extra spaces removed successfully</p></div>';
   
-  $('clean-result').innerHTML = resultHtml;
+  document.getElementById('clean-result').innerHTML = resultHtml;
   showSuccess('Text cleaned successfully.');
 }
 
 function resetText() {
-  $('text-input').value = '';
-  $('remove-leading').checked = true;
-  $('remove-trailing').checked = true;
-  $('collapse-duplicates').checked = true;
-  $('clean-result').innerHTML = '';
+  document.getElementById('text-input').value = '';
+  document.getElementById('remove-leading').checked = true;
+  document.getElementById('remove-trailing').checked = true;
+  document.getElementById('collapse-duplicates').checked = true;
+  document.getElementById('clean-result').innerHTML = '';
   showSuccess('Form reset.');
 }
 
@@ -156,7 +156,7 @@ function showError(msg) {
 }
 
 function showSuccess(msg) {
-  var result = $('clean-result');
+  var result = document.getElementById('clean-result');
   if (result) {
     result.style.color = '#2ecc71';
   }
