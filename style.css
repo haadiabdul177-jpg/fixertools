@@ -1696,3 +1696,142 @@ body[data-page="index"] .theme-toggle { display:none !important; }
     right:7px;
   }
 }
+
+/* Uniform tool library cards — applies to both generated and fallback cards. */
+body[data-page="index"] #toolGrid.tool-grid{
+  align-items:stretch;
+  grid-auto-rows:1fr;
+  column-gap:14px;
+  row-gap:14px;
+}
+body[data-page="index"] #toolGrid .tool-card-wrap{
+  display:flex;
+  min-width:0;
+  height:100%;
+}
+body[data-page="index"] #toolGrid .tool-card-wrap > .tool-card,
+body[data-page="index"] #toolGrid > .tool-card{
+  box-sizing:border-box;
+  display:grid;
+  grid-template-columns:40px minmax(0,1fr);
+  grid-template-rows:44px 44px minmax(38px,1fr) 22px;
+  align-content:stretch;
+  align-items:center;
+  column-gap:12px;
+  row-gap:8px;
+  width:100%;
+  height:100%;
+  min-height:190px;
+  padding:15px 15px 13px;
+  text-align:left;
+}
+body[data-page="index"] #toolGrid .tool-card-wrap > .tool-card > .tool-icon,
+body[data-page="index"] #toolGrid > .tool-card > .tool-icon{
+  position:static;
+  grid-column:1;
+  grid-row:1;
+  display:grid;
+  place-items:center;
+  width:40px;
+  height:40px;
+  min-width:40px;
+  margin:0;
+  flex:none;
+}
+body[data-page="index"] #toolGrid .tool-card-wrap > .tool-card > h3,
+body[data-page="index"] #toolGrid > .tool-card > h3{
+  grid-column:2;
+  grid-row:1;
+  align-self:center;
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  overflow:hidden;
+  min-width:0;
+  max-height:38px;
+  margin:0;
+  padding:0;
+  font-size:14px;
+  font-weight:750;
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
+body[data-page="index"] #toolGrid .tool-card-wrap > .tool-card > p,
+body[data-page="index"] #toolGrid > .tool-card > p{
+  grid-column:1 / -1;
+  grid-row:2 / 4;
+  align-self:start;
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  overflow:hidden;
+  min-width:0;
+  min-height:38px;
+  max-height:38px;
+  margin:0;
+  padding:0;
+  font-size:12px;
+  font-weight:400;
+  line-height:1.55;
+}
+body[data-page="index"] #toolGrid .tool-card-wrap > .tool-card > .tool-link,
+body[data-page="index"] #toolGrid > .tool-card > .tool-link{
+  grid-column:1 / -1;
+  grid-row:4;
+  align-self:end;
+  margin:0;
+  padding:0;
+  font-size:12px;
+  font-weight:750;
+  line-height:22px;
+}
+body[data-page="index"] #toolGrid .tool-card-wrap > .favorite-btn{
+  position:absolute;
+  top:10px;
+  right:10px;
+  z-index:2;
+  width:28px;
+  height:28px;
+  line-height:1;
+}
+body[data-page="index"] #toolGrid .tool-card-meta,
+body[data-page="index"] #toolGrid .tool-badge{display:none!important}
+@media(max-width:900px){
+  body[data-page="index"] #toolGrid.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  body[data-page="index"] #toolGrid.tool-grid{column-gap:9px;row-gap:10px}
+  body[data-page="index"] #toolGrid .tool-card-wrap > .tool-card,
+  body[data-page="index"] #toolGrid > .tool-card{
+    grid-template-columns:32px minmax(0,1fr);
+    grid-template-rows:38px 42px minmax(34px,1fr) 20px;
+    column-gap:8px;
+    row-gap:7px;
+    min-height:174px;
+    padding:11px 10px 10px;
+  }
+  body[data-page="index"] #toolGrid .tool-card-wrap > .tool-card > .tool-icon,
+  body[data-page="index"] #toolGrid > .tool-card > .tool-icon{
+    width:32px;
+    height:32px;
+    min-width:32px;
+  }
+  body[data-page="index"] #toolGrid .tool-card-wrap > .tool-card > h3,
+  body[data-page="index"] #toolGrid > .tool-card > h3{
+    font-size:12px;
+    line-height:1.35;
+    max-height:33px;
+  }
+  body[data-page="index"] #toolGrid .tool-card-wrap > .tool-card > p,
+  body[data-page="index"] #toolGrid > .tool-card > p{
+    font-size:11px;
+    line-height:1.5;
+    min-height:33px;
+    max-height:33px;
+  }
+  body[data-page="index"] #toolGrid .tool-card-wrap > .tool-card > .tool-link,
+  body[data-page="index"] #toolGrid > .tool-card > .tool-link{
+    font-size:11px;
+    line-height:20px;
+  }
+}
