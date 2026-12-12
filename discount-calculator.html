@@ -92,18 +92,18 @@
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var mb=$('menuBtn'),sb=$('sidebar');
+  var mb=document.getElementById('menuBtn'),sb=document.getElementById('sidebar');
   function side(on){document.body.classList.toggle('side-open',on);sb.setAttribute('aria-hidden',String(!on));mb.setAttribute('aria-expanded',String(on));if(!on)mb.focus();}
-  mb.addEventListener('click',function(){side(true)});$('sideClose').addEventListener('click',function(){side(false)});$('overlay').addEventListener('click',function(){side(false)});
+  mb.addEventListener('click',function(){side(true)});document.getElementById('sideClose').addEventListener('click',function(){side(false)});document.getElementById('overlay').addEventListener('click',function(){side(false)});
   sb.addEventListener('click',function(e){if(e.target.closest('a'))side(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('side-open'))side(false)});
-  $('year').textContent=new Date().getFullYear();
+  document.getElementById('year').textContent=new Date().getFullYear();
 })();
 </script>
 <script>
 function calculateDiscount() {
-  var price = parseFloat($('original-price').value);
-  var percent = parseFloat($('discount-percent').value);
+  var price = parseFloat(document.getElementById('original-price').value);
+  var percent = parseFloat(document.getElementById('discount-percent').value);
   
   if (isNaN(price) || isNaN(percent) || price < 0 || percent < 0) {
     showError('Please enter valid positive numbers.');
@@ -117,7 +117,7 @@ function calculateDiscount() {
   resultHtml += '<p>Final Price: $' + finalPrice.toFixed(2) + '</p>';
   resultHtml += '<p class="sub-text">Original Price: $' + price.toFixed(2) + ' with ' + percent + '% discount</p></div>';
   
-  $('discount-result').innerHTML = resultHtml;
+  document.getElementById('discount-result').innerHTML = resultHtml;
   showSuccess('Discount calculated successfully.');
 }
 
@@ -133,7 +133,7 @@ function showError(msg) {
 }
 
 function showSuccess(msg) {
-  var result = $('discount-result');
+  var result = document.getElementById('discount-result');
   if (result) {
     result.style.color = '#2ecc71';
   }
