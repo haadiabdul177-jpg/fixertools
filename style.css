@@ -1548,3 +1548,12 @@ html[data-theme="dark"] body[data-page="index"] .hero h1,html[data-theme="dark"]
 html[data-theme="dark"] body[data-page="index"] .banner{background:linear-gradient(120deg,#172c3c,#17263a);border-color:#2c4059}
 html[data-theme="dark"] body[data-page="index"] .hero-tool-chips a{background:#17263a;color:#bcd4ff;border-color:#385477}
 html[data-theme="dark"] body[data-page="index"] .quick-pick-icon,html[data-theme="dark"] body[data-page="index"] .feature-icon,html[data-theme="dark"] body[data-page="index"] .tool-icon{background:#203a5b;color:#9fc0ff}
+
+
+/* Keep homepage interactive accents consistently blue; teal remains a brand highlight. */
+body[data-page="index"] .nav-cta{background:#3978d8!important;box-shadow:0 6px 16px rgba(57,120,216,.18)}
+body[data-page="index"] .nav-cta:hover{background:#2f69c2!important}
+body[data-page="index"] .navlinks a:hover,body[data-page="index"] .navlinks a.on{color:#3978d8!important;border-bottom-color:#3978d8}
+body[data-page="index"] .filter:hover,body[data-page="index"] .filter.active{border-color:#3978d8;background:#edf4ff;color:#326dc1}
+body[data-page="index"] .feature small,body[data-page="index"] .tool-link,body[data-page="index"] .quick-picks-more,body[data-page="index"] footer a{color:#3978d8}
+body[data-page="index"] .secondary:hover{border-color:#a9c5ed;background:#f4f8ff;color:#326dc1!important}
