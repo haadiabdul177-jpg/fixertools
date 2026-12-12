@@ -157,18 +157,40 @@ body[data-page="bmi-calculator"] #calcForm .btn.ghost:hover{
   body[data-page="bmi-calculator"] .calc-card *:before{transition:none!important}
 }
 
-/* BMI breadcrumb: clean, spaced navigation matching the premium tool UI */
+/* BMI breadcrumb and eyebrow — premium health/fitness blue-teal theme */
 body[data-page="bmi-calculator"] .crumbs{
-  display:flex;align-items:center;flex-wrap:wrap;gap:9px;
-  margin:0 0 28px;padding:10px 2px 12px;line-height:1.7;
-  color:#718198;font-size:13px;font-weight:650;
+  display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px;
+  width:fit-content;max-width:100%;margin:0 0 22px;padding:9px 14px;
+  border:1px solid #d8e8ef;border-radius:999px;
+  background:linear-gradient(105deg,#f0f6ff 0%,#effaf8 100%);
+  box-shadow:0 4px 14px rgba(31,91,125,.07);
+  color:#6c8294;font-size:12px;font-weight:700;line-height:1.5;
 }
 body[data-page="bmi-calculator"] .crumbs a{
+  display:inline-flex;align-items:center;min-height:22px;
   color:#3978a8;text-decoration:none;transition:color .18s ease;
 }
-body[data-page="bmi-calculator"] .crumbs a:hover{color:#168f9b;text-decoration:underline}
-body[data-page="bmi-calculator"] .crumbs i{color:#a5b5c3;font-style:normal;font-size:17px}
-body[data-page="bmi-calculator"] .crumbs b{color:#29465f;font-weight:800}
+body[data-page="bmi-calculator"] .crumbs a:hover{color:#118b89;text-decoration:underline;text-underline-offset:3px}
+body[data-page="bmi-calculator"] .crumbs i{
+  color:#9bb5c2;font-style:normal;font-size:16px;font-weight:500;
+}
+body[data-page="bmi-calculator"] .crumbs b{
+  color:#176b83;font-weight:850;
+}
+body[data-page="bmi-calculator"] .hero> .container .badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 13px;border:1px solid #cfe8e5;border-radius:999px;
+  background:linear-gradient(105deg,#eaf3ff 0%,#e8f8f5 100%);
+  color:#176b83;font-size:12px;font-weight:800;letter-spacing:.15px;
+  box-shadow:0 4px 12px rgba(31,91,125,.06);
+}
+body[data-page="bmi-calculator"] .hero> .container .badge i{
+  width:7px;height:7px;border-radius:50%;
+  background:#159b8c;box-shadow:0 0 0 4px rgba(21,155,140,.12);
+}
+@media(max-width:600px){
+  body[data-page="bmi-calculator"] .crumbs{gap:6px;margin-bottom:18px;padding:8px 11px;font-size:11px}
+}
 </style></head>
 <body data-page="bmi-calculator">
   <a href="#main-content" class="skip-link">Skip to main content</a>
