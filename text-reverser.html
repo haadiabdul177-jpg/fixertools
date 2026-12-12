@@ -87,17 +87,17 @@
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var mb=$('menuBtn'),sb=$('sidebar');
+  var mb=document.getElementById('menuBtn'),sb=document.getElementById('sidebar');
   function side(on){document.body.classList.toggle('side-open',on);sb.setAttribute('aria-hidden',String(!on));mb.setAttribute('aria-expanded',String(on));if(!on)mb.focus();}
-  mb.addEventListener('click',function(){side(true)});$('sideClose').addEventListener('click',function(){side(false)});$('overlay').addEventListener('click',function(){side(false)});
+  mb.addEventListener('click',function(){side(true)});document.getElementById('sideClose').addEventListener('click',function(){side(false)});document.getElementById('overlay').addEventListener('click',function(){side(false)});
   sb.addEventListener('click',function(e){if(e.target.closest('a'))side(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('side-open'))side(false)});
-  $('year').textContent=new Date().getFullYear();
+  document.getElementById('year').textContent=new Date().getFullYear();
 })();
 </script>
 <script>
 function reverseText() {
-  var input = $('text-input').value;
+  var input = document.getElementById('text-input').value;
   
   if (!input || input.trim() === '') {
     showError('Please enter some text.');
@@ -111,13 +111,13 @@ function reverseText() {
   resultHtml += '<p>' + reversed + '</p>';
   resultHtml += '<p class="sub-text">Original text reversed character by character</p></div>';
   
-  $('text-result').innerHTML = resultHtml;
+  document.getElementById('text-result').innerHTML = resultHtml;
   showSuccess('Text reversed successfully.');
 }
 
 function resetText() {
-  $('text-input').value = '';
-  $('text-result').innerHTML = '';
+  document.getElementById('text-input').value = '';
+  document.getElementById('text-result').innerHTML = '';
   showSuccess('Form reset.');
 }
 
@@ -126,7 +126,7 @@ function showError(msg) {
 }
 
 function showSuccess(msg) {
-  var result = $('text-result');
+  var result = document.getElementById('text-result');
   if (result) {
     result.style.color = '#2ecc71';
   }
