@@ -1598,3 +1598,101 @@ body[data-page="index"] .tool-grid .tool-card > p{margin:0 0 10px}
   body[data-page="index"] .tool-grid .tool-card > h3{font-size:12px;line-height:1.35;padding:0}
   body[data-page="index"] .tool-grid .tool-card > p{font-size:11px;line-height:1.4}
 }
+ 
+/* Final homepage card layout: icon and title share one row on desktop and mobile.
+   The description and action span the full card width. */
+body[data-page="index"] .tool-grid .tool-card,
+body[data-page="index"] .tool-grid > .tool-card {
+  display:grid;
+  grid-template-columns:40px minmax(0,1fr);
+  grid-template-rows:auto auto 1fr;
+  align-content:start;
+  align-items:center;
+  column-gap:12px;
+  row-gap:8px;
+  min-height:176px;
+  padding:16px 42px 14px 16px;
+  position:relative;
+}
+body[data-page="index"] .tool-grid .tool-card > .tool-icon {
+  position:static;
+  grid-column:1;
+  grid-row:1;
+  width:40px;
+  height:40px;
+  min-width:40px;
+  margin:0;
+  flex:none;
+}
+body[data-page="index"] .tool-grid .tool-card > h3 {
+  grid-column:2;
+  grid-row:1;
+  align-self:center;
+  min-width:0;
+  margin:0;
+  padding:0;
+  font-size:14px;
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
+body[data-page="index"] .tool-grid .tool-card > p {
+  grid-column:1 / -1;
+  grid-row:2;
+  align-self:start;
+  margin:0;
+  font-size:12px;
+  line-height:1.45;
+}
+body[data-page="index"] .tool-grid .tool-card > .tool-link {
+  grid-column:1 / -1;
+  grid-row:3;
+  align-self:end;
+  margin-top:8px;
+}
+body[data-page="index"] .tool-grid .tool-card > .tool-card-meta {
+  position:absolute;
+  top:8px;
+  right:38px;
+  display:flex;
+  gap:4px;
+  max-width:calc(100% - 90px);
+}
+body[data-page="index"] .tool-grid .tool-card-wrap > .favorite-btn,
+body[data-page="index"] .tool-grid .tool-card-wrap > .favourite-btn {
+  position:absolute;
+  top:8px;
+  right:8px;
+}
+body[data-page="index"] .theme-toggle { display:none !important; }
+@media(max-width:600px) {
+  body[data-page="index"] .tool-grid .tool-card,
+  body[data-page="index"] .tool-grid > .tool-card {
+    grid-template-columns:34px minmax(0,1fr);
+    column-gap:9px;
+    row-gap:7px;
+    min-height:166px;
+    padding:12px 35px 12px 11px;
+  }
+  body[data-page="index"] .tool-grid .tool-card > .tool-icon {
+    width:34px;
+    height:34px;
+    min-width:34px;
+  }
+  body[data-page="index"] .tool-grid .tool-card > h3 {
+    font-size:12px;
+    line-height:1.35;
+  }
+  body[data-page="index"] .tool-grid .tool-card > p {
+    font-size:11px;
+    line-height:1.4;
+  }
+  body[data-page="index"] .tool-grid .tool-card > .tool-card-meta {
+    top:7px;
+    right:31px;
+  }
+  body[data-page="index"] .tool-grid .tool-card-wrap > .favorite-btn,
+  body[data-page="index"] .tool-grid .tool-card-wrap > .favourite-btn {
+    top:7px;
+    right:7px;
+  }
+}
