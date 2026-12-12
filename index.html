@@ -35,7 +35,7 @@
 <a href="#tools">All Tools</a><a href="#categories">Categories</a><a href="#why-us">Why FixerTools</a><a href="/about">About</a><a href="/contact">Contact</a>
 </nav>
 <a class="nav-cta" href="#tools">Explore Tools <span>&rarr;</span></a>
-<button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle colour theme">◐</button><button aria-expanded="false" aria-label="Open navigation" class="menu-btn" id="menuBtn">☰</button>
+<button aria-expanded="false" aria-label="Open navigation" class="menu-btn" id="menuBtn">☰</button>
 </div>
 </header>
 <div class="searchstrip"><div class="wrap"><div class="sbox">
@@ -247,12 +247,7 @@
   function openSide(on){document.body.classList.toggle('side-open',on);sidebar.setAttribute('aria-hidden',String(!on));menuBtn.setAttribute('aria-expanded',String(on));if(!on)menuBtn.focus()}
   menuBtn.addEventListener('click',()=>openSide(true));$('sideClose').addEventListener('click',()=>openSide(false));$('overlay').addEventListener('click',()=>openSide(false));sidebar.addEventListener('click',e=>{if(e.target.closest('a'))openSide(false)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('side-open'))openSide(false)});
-  const theme=$('themeToggle');
-  function setTheme(dark){document.documentElement.dataset.theme=dark?'dark':'light';theme.setAttribute('aria-pressed',String(dark));theme.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');try{localStorage.setItem('fixertools:theme',dark?'dark':'light')}catch(_){}}
-  let savedTheme='light';
-  try{savedTheme=localStorage.getItem('fixertools:theme')||'light'}catch(_){}
-  setTheme(savedTheme==='dark');
-  theme.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme!=='dark'));
+  document.documentElement.dataset.theme='light';
   $('year').textContent=new Date().getFullYear();
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
