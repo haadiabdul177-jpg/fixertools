@@ -115,7 +115,7 @@ function calculateAgeDifference() {
   var name1 = document.getElementById('person1-name').value || 'Person 1';
   var name2 = document.getElementById('person2-name').value || 'Person 2';
   
-  if (!dob1 || !dob2) {
+  if (Number.isNaN(dob1.getTime()) || Number.isNaN(dob2.getTime())) {
     showError('Please enter both dates of birth.');
     return;
   }
