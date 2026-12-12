@@ -811,3 +811,63 @@ body[data-page] main :where(pre, .tablewrap, .table-wrap) {
     width: calc(100% - 32px);
   }
 }
+
+
+/* FINAL CONTENT GUTTERS — prevent text and controls touching viewport edges. */
+body[data-page] main#main-content.wrap,
+body[data-page] main#main-content.narrow {
+  box-sizing: border-box;
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+body[data-page] main#main-content.wrap {
+  max-width: 1200px;
+}
+
+body[data-page] main#main-content.narrow {
+  max-width: 900px;
+}
+
+body[data-page] main#main-content:not(.wrap):not(.narrow) .wrap,
+body[data-page] main#main-content:not(.wrap):not(.narrow) .container,
+body[data-page] main#main-content:not(.wrap):not(.narrow) .narrow,
+body[data-page] main#main-content .wrap,
+body[data-page] main#main-content .container,
+body[data-page] main#main-content .narrow {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+body[data-page] main#main-content .narrow {
+  max-width: 900px;
+}
+
+body[data-page] main#main-content .wrap,
+body[data-page] main#main-content .container {
+  max-width: 1200px;
+}
+
+@media (max-width: 600px) {
+  body[data-page] main#main-content.wrap,
+  body[data-page] main#main-content.narrow,
+  body[data-page] main#main-content .wrap,
+  body[data-page] main#main-content .container,
+  body[data-page] main#main-content .narrow {
+    padding-inline: 18px;
+  }
+}
+
+@media (max-width: 360px) {
+  body[data-page] main#main-content.wrap,
+  body[data-page] main#main-content.narrow,
+  body[data-page] main#main-content .wrap,
+  body[data-page] main#main-content .container,
+  body[data-page] main#main-content .narrow {
+    padding-inline: 16px;
+  }
+}
