@@ -2473,140 +2473,82 @@ html body[data-page="youtube-thumbnail-downloader"] main#main-content>section su
 }
 
 
-/* JSON Formatter — premium SaaS hero refresh */
+/* JSON Formatter — editorial light SaaS hero, high-contrast typography */
 html body[data-page="json-formatter"] .hero{
   position:relative;isolation:isolate;overflow:hidden;
   margin:28px auto 34px;padding:clamp(32px,5.4vw,62px);
-  border:1px solid rgba(119,220,255,.2);border-radius:28px;
+  border:1px solid #dce5e8;border-radius:26px;
   background:
-    radial-gradient(ellipse at 88% 14%,rgba(56,189,248,.25),transparent 31%),
-    radial-gradient(ellipse at 8% 100%,rgba(99,102,241,.25),transparent 38%),
-    linear-gradient(125deg,#0b1427 0%,#122b49 54%,#123e55 100%);
-  box-shadow:0 26px 64px rgba(8,22,45,.22);
+    radial-gradient(ellipse at 92% 5%,rgba(13,148,136,.11),transparent 30%),
+    radial-gradient(ellipse at 5% 100%,rgba(59,130,246,.075),transparent 34%),
+    linear-gradient(135deg,#ffffff 0%,#f7fbfa 58%,#eff7f5 100%);
+  box-shadow:0 20px 54px rgba(21,48,55,.09);
   font-family:"Manrope",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 html body[data-page="json-formatter"] .hero:after{
-  content:"{ }";position:absolute;z-index:-1;right:clamp(18px,5vw,66px);top:50%;
-  transform:translateY(-50%) rotate(-8deg);display:grid;place-items:center;
-  width:clamp(118px,18vw,196px);height:clamp(118px,18vw,196px);
-  border:1px solid rgba(148,214,255,.2);border-radius:34px;
-  background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.025));
-  color:rgba(194,231,255,.17);font:800 clamp(38px,6.5vw,66px)/1 "SFMono-Regular",Consolas,monospace;
-  letter-spacing:-7px;box-shadow:inset 0 1px rgba(255,255,255,.08),0 24px 55px rgba(0,0,0,.12);
+  content:"JSON";position:absolute;z-index:-1;right:clamp(16px,4vw,54px);top:50%;
+  transform:translateY(-50%) rotate(-7deg);display:grid;place-items:center;
+  width:clamp(132px,19vw,205px);height:clamp(132px,19vw,205px);
+  border:1px solid #c9dfda;border-radius:30px;
+  background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(225,243,239,.72));
+  color:rgba(15,118,110,.13);font:800 clamp(25px,4vw,43px)/1 "SFMono-Regular",Consolas,monospace;
+  letter-spacing:-2px;box-shadow:0 18px 42px rgba(28,91,83,.08),inset 0 1px #fff;
   pointer-events:none;
 }
 html body[data-page="json-formatter"] .hero .crumbs{
   position:relative;z-index:1;display:flex;align-items:center;flex-wrap:wrap;gap:8px;
-  margin:0 0 26px;padding:0;color:#c2d2e5;font-size:12px;font-weight:650;
+  margin:0 0 27px;padding:0;color:#526477;font-size:12px;font-weight:650;
 }
 html body[data-page="json-formatter"] .hero .crumbs a{
   display:inline-flex;align-items:center;min-height:30px;padding:5px 10px;
-  border:1px solid rgba(207,226,247,.2);border-radius:9px;
-  background:rgba(255,255,255,.075);color:#e1edf9;text-decoration:none;
-  transition:background .18s,border-color .18s;
+  border:1px solid #dce6e8;border-radius:9px;background:rgba(255,255,255,.9);
+  color:#405568;text-decoration:none;transition:all .18s ease;
 }
 html body[data-page="json-formatter"] .hero .crumbs a:hover{
-  border-color:rgba(103,232,249,.55);background:rgba(103,232,249,.12);color:#fff;
+  border-color:#78bdb2;background:#effaf7;color:#087f73;
 }
 html body[data-page="json-formatter"] .hero .crumbs i{
-  color:#8fa9c4;font-size:17px;font-style:normal;line-height:1;
+  color:#91a3ad;font-size:17px;font-style:normal;line-height:1;
 }
 html body[data-page="json-formatter"] .hero .crumbs b{
   display:inline-flex;align-items:center;min-height:30px;padding:5px 11px;
-  border:1px solid rgba(103,232,249,.3);border-radius:9px;
-  background:rgba(34,211,238,.13);color:#a5f3fc;font-weight:800;
+  border:1px solid #b9ddd5;border-radius:9px;background:#e8f6f2;
+  color:#11665e;font-weight:800;
 }
 html body[data-page="json-formatter"] .hero .badge{
   position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;
-  margin:0 0 19px;padding:8px 13px;border:1px solid rgba(94,234,212,.32);
-  border-radius:30px;background:rgba(20,184,166,.12);color:#a7f3e7;
-  font-size:10px;font-weight:850;letter-spacing:.09em;
-  box-shadow:0 5px 18px rgba(20,184,166,.08);
+  margin:0 0 19px;padding:8px 13px;border:1px solid #b9ddd5;border-radius:30px;
+  background:#e9f7f3;color:#12675d;font-size:10px;font-weight:850;
+  letter-spacing:.085em;box-shadow:0 4px 13px rgba(15,118,110,.055);
 }
 html body[data-page="json-formatter"] .hero .badge i{
   width:7px;height:7px;flex:0 0 7px;border-radius:50%;
-  background:#5eead4;box-shadow:0 0 0 4px rgba(94,234,212,.13),0 0 14px rgba(94,234,212,.55);
+  background:#0d9488;box-shadow:0 0 0 4px rgba(13,148,136,.12);
 }
-html body[data-page="json-formatter"] .hero .badge-sep{color:#67e8f9;font-size:13px}
+html body[data-page="json-formatter"] .hero .badge-sep{color:#62a99e;font-size:13px}
 html body[data-page="json-formatter"] .hero h1{
-  position:relative;z-index:1;max-width:760px;margin:0 0 16px;
-  color:#f8fbff;font-family:"Manrope",ui-sans-serif,system-ui,sans-serif;
+  position:relative;z-index:1;max-width:760px;margin:0 0 15px;
+  color:#142b35;font-family:"Manrope",ui-sans-serif,system-ui,sans-serif;
   font-size:clamp(38px,5.3vw,62px);line-height:1.08;
-  letter-spacing:-2.4px;font-weight:800;text-wrap:balance;
+  letter-spacing:-2.5px;font-weight:800;text-wrap:balance;
 }
 html body[data-page="json-formatter"] .hero h1 .grad{
   display:block;margin-top:8px;
-  background:linear-gradient(95deg,#67e8f9 0%,#a5f3fc 48%,#a5b4fc 100%);
+  background:linear-gradient(95deg,#087f73 0%,#168eaa 55%,#5269bd 100%);
   -webkit-background-clip:text;background-clip:text;
   -webkit-text-fill-color:transparent;color:transparent;
 }
 html body[data-page="json-formatter"] .hero .lead{
   position:relative;z-index:1;max-width:620px;margin:0;
-  color:#d1deed;font-family:"Manrope",ui-sans-serif,system-ui,sans-serif;
+  color:#465d68;font-family:"Manrope",ui-sans-serif,system-ui,sans-serif;
   font-size:15.5px;font-weight:500;line-height:1.85;
 }
 @media(max-width:600px){
-  html body[data-page="json-formatter"] .hero{padding:27px 21px;margin:19px auto 28px;border-radius:22px}
-  html body[data-page="json-formatter"] .hero:after{right:-35px;opacity:.58}
+  html body[data-page="json-formatter"] .hero{padding:27px 21px;margin:19px auto 28px;border-radius:21px}
+  html body[data-page="json-formatter"] .hero:after{right:-42px;opacity:.46}
   html body[data-page="json-formatter"] .hero .crumbs{gap:5px;margin-bottom:22px;font-size:11px}
   html body[data-page="json-formatter"] .hero .crumbs a,html body[data-page="json-formatter"] .hero .crumbs b{min-height:28px;padding:4px 7px}
-  html body[data-page="json-formatter"] .hero .badge{font-size:9px;letter-spacing:.055em}
-  html body[data-page="json-formatter"] .hero h1{max-width:100%;font-size:clamp(34px,9vw,45px);letter-spacing:-1.5px}
+  html body[data-page="json-formatter"] .hero .badge{font-size:9px;letter-spacing:.05em}
+  html body[data-page="json-formatter"] .hero h1{max-width:100%;font-size:clamp(34px,9vw,45px);letter-spacing:-1.6px}
   html body[data-page="json-formatter"] .hero .lead{max-width:100%;font-size:14px;line-height:1.75}
-}
-
-
-/* ===== Unified breadcrumb system: all tools and informational/legal pages ===== */
-html body[data-page] main#main-content .crumbs,
-html body[data-page] main#main-content .crumb,
-html body[data-page] main#main-content nav[aria-label="Breadcrumb"]{
-  display:flex !important;
-  align-items:center !important;
-  flex-wrap:wrap !important;
-  gap:7px !important;
-  min-height:22px !important;
-  margin:0 0 18px !important;
-  padding:0 !important;
-  color:#94a3b8 !important;
-  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif !important;
-  font-size:13px !important;
-  font-weight:500 !important;
-  line-height:1.5 !important;
-  letter-spacing:0 !important;
-  text-transform:none !important;
-}
-html body[data-page] main#main-content .crumbs a,
-html body[data-page] main#main-content .crumb a,
-html body[data-page] main#main-content nav[aria-label="Breadcrumb"] a{
-  color:#94a3b8 !important;
-  font:inherit !important;
-  text-decoration:none !important;
-  transition:color .18s ease !important;
-}
-html body[data-page] main#main-content .crumbs a:hover,
-html body[data-page] main#main-content .crumb a:hover,
-html body[data-page] main#main-content nav[aria-label="Breadcrumb"] a:hover{
-  color:#4de4ce !important;
-}
-html body[data-page] main#main-content .crumbs i,
-html body[data-page] main#main-content nav[aria-label="Breadcrumb"] i{
-  margin:0 1px !important;
-  color:#64748b !important;
-  font:normal 13px/1 Inter,ui-sans-serif,system-ui,sans-serif !important;
-  opacity:.8 !important;
-}
-html body[data-page] main#main-content .crumbs b,
-html body[data-page] main#main-content nav[aria-label="Breadcrumb"] b,
-html body[data-page] main#main-content .crumb:not(a){
-  color:#e2e8f0 !important;
-  font-weight:650 !important;
-}
-@media(max-width:600px){
-  html body[data-page] main#main-content .crumbs,
-  html body[data-page] main#main-content .crumb,
-  html body[data-page] main#main-content nav[aria-label="Breadcrumb"]{
-    gap:6px !important;
-    margin-bottom:15px !important;
-    font-size:12.5px !important;
-  }
 }
