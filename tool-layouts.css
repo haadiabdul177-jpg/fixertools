@@ -2620,3 +2620,46 @@ html body[data-page="json-formatter"] main#main-content .hero .lead{color:#30343
 @media(max-width:600px){
   html body[data-page="json-formatter"] main#main-content .hero{background:#fff!important}
 }
+
+
+/* JSON Formatter — final contrast lock: white canvas, black text, sky-blue accents */
+html body[data-page="json-formatter"] main#main-content .hero{
+  background:#ffffff!important;
+  border:1px solid #bae6fd!important;
+  box-shadow:0 16px 42px rgba(2,132,199,.08)!important;
+}
+html body[data-page="json-formatter"] main#main-content .hero,
+html body[data-page="json-formatter"] main#main-content .hero *{
+  color:#000000!important;
+  -webkit-text-fill-color:#000000!important;
+}
+html body[data-page="json-formatter"] main#main-content .hero:before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(125deg,rgba(224,242,254,.72) 0%,rgba(255,255,255,0) 46%,rgba(186,230,253,.36) 100%);
+}
+html body[data-page="json-formatter"] main#main-content .hero:after{
+  border:1px solid #bae6fd!important;
+  background:linear-gradient(145deg,#ffffff 0%,#f0f9ff 100%)!important;
+  color:rgba(2,132,199,.12)!important;
+  -webkit-text-fill-color:rgba(2,132,199,.12)!important;
+}
+html body[data-page="json-formatter"] main#main-content .hero h1,
+html body[data-page="json-formatter"] main#main-content .hero h1 .grad,
+html body[data-page="json-formatter"] main#main-content .hero .lead,
+html body[data-page="json-formatter"] main#main-content .hero .badge,
+html body[data-page="json-formatter"] main#main-content .hero .crumbs,
+html body[data-page="json-formatter"] main#main-content .hero .crumbs a,
+html body[data-page="json-formatter"] main#main-content .hero .crumbs b{
+  color:#000000!important;
+  -webkit-text-fill-color:#000000!important;
+  background:none!important;
+}
+html body[data-page="json-formatter"] main#main-content .hero .badge{
+  background:#e0f2fe!important;border-color:#7dd3fc!important;
+}
+html body[data-page="json-formatter"] main#main-content .hero .crumbs a{
+  background:#ffffff!important;border-color:#bae6fd!important;
+}
+html body[data-page="json-formatter"] main#main-content .hero .crumbs b{
+  background:#e0f2fe!important;border-color:#7dd3fc!important;
+}
