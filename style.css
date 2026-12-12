@@ -1835,3 +1835,67 @@ body[data-page="index"] #toolGrid .tool-badge{display:none!important}
     line-height:20px;
   }
 }
+
+
+/* FixerTools — shared FAQ accordion system (site-wide, theme-aligned) */
+body[data-page] main#main-content details {
+  display:block !important;
+  margin:0 0 12px !important;
+  padding:0 !important;
+  overflow:hidden;
+  border:1px solid var(--ft-line) !important;
+  border-radius:14px !important;
+  background:var(--ft-surface) !important;
+  box-shadow:0 3px 12px rgba(16,36,59,.035) !important;
+  transition:border-color .18s ease,box-shadow .18s ease !important;
+}
+body[data-page] main#main-content details:hover,
+body[data-page] main#main-content details[open] {
+  border-color:rgba(8,127,140,.38) !important;
+  box-shadow:0 7px 20px rgba(16,36,59,.065) !important;
+}
+body[data-page] main#main-content details summary {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:14px !important;
+  min-height:58px;
+  padding:16px 18px !important;
+  color:var(--ft-ink) !important;
+  font-size:15px !important;
+  font-weight:700 !important;
+  line-height:1.5 !important;
+  cursor:pointer;
+  list-style:none !important;
+}
+body[data-page] main#main-content details summary::-webkit-details-marker {display:none !important}
+body[data-page] main#main-content details summary::marker {content:""}
+body[data-page] main#main-content details summary::after {
+  content:"+" !important;
+  display:grid;
+  place-items:center;
+  flex:0 0 28px;
+  width:28px;
+  height:28px;
+  border-radius:9px;
+  background:var(--ft-surface-2);
+  color:var(--ft-teal) !important;
+  font-size:20px !important;
+  font-weight:500;
+  line-height:1;
+}
+body[data-page] main#main-content details[open] summary::after {content:"−" !important}
+body[data-page] main#main-content details summary i,
+body[data-page] main#main-content details summary .fa-chevron-down {display:none !important}
+body[data-page] main#main-content details > p {
+  margin:0 !important;
+  padding:0 18px 18px !important;
+  color:var(--ft-muted) !important;
+  font-size:14px !important;
+  line-height:1.75 !important;
+}
+body[data-page] main#main-content details > :not(summary):not(p) {margin-inline:18px}
+@media (max-width:600px) {
+  body[data-page] main#main-content details summary {min-height:54px;padding:14px 15px !important;font-size:14px !important}
+  body[data-page] main#main-content details > p {padding:0 15px 15px !important;font-size:13.5px !important}
+}
