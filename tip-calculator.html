@@ -96,19 +96,19 @@
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var mb=$('menuBtn'),sb=$('sidebar');
+  var mb=document.getElementById('menuBtn'),sb=document.getElementById('sidebar');
   function side(on){document.body.classList.toggle('side-open',on);sb.setAttribute('aria-hidden',String(!on));mb.setAttribute('aria-expanded',String(on));if(!on)mb.focus();}
-  mb.addEventListener('click',function(){side(true)});$('sideClose').addEventListener('click',function(){side(false)});$('overlay').addEventListener('click',function(){side(false)});
+  mb.addEventListener('click',function(){side(true)});document.getElementById('sideClose').addEventListener('click',function(){side(false)});document.getElementById('overlay').addEventListener('click',function(){side(false)});
   sb.addEventListener('click',function(e){if(e.target.closest('a'))side(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('side-open'))side(false)});
-  $('year').textContent=new Date().getFullYear();
+  document.getElementById('year').textContent=new Date().getFullYear();
 })();
 </script>
 <script>
 function calculateTip() {
-  var bill = parseFloat($('bill-amount').value);
-  var percent = parseFloat($('tip-percent').value);
-  var people = parseInt($('people-splitting').value) || 1;
+  var bill = parseFloat(document.getElementById('bill-amount').value);
+  var percent = parseFloat(document.getElementById('tip-percent').value);
+  var people = parseInt(document.getElementById('people-splitting').value) || 1;
   
   if (isNaN(bill) || isNaN(percent) || bill < 0) {
     showError('Please enter valid bill amount.');
@@ -124,7 +124,7 @@ function calculateTip() {
   resultHtml += '<p>Per Person (split ' + people + '): $' + amountPerPerson.toFixed(2) + '</p>';
   resultHtml += '<p class="sub-text">Bill: $' + bill.toFixed(2) + ' with ' + percent + '% tip</p></div>';
   
-  $('tip-result').innerHTML = resultHtml;
+  document.getElementById('tip-result').innerHTML = resultHtml;
   showSuccess('Tip calculated successfully.');
 }
 
@@ -141,7 +141,7 @@ function showError(msg) {
 }
 
 function showSuccess(msg) {
-  var result = $('tip-result');
+  var result = document.getElementById('tip-result');
   if (result) {
     result.style.color = '#2ecc71';
   }
