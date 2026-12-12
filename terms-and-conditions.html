@@ -462,6 +462,16 @@ body[data-page="cookie-policy"] .navlinks{display:flex;align-items:center;gap:30
 body[data-page="cookie-policy"] .nav-cta, body[data-page="cookie-policy"] .primary{background:linear-gradient(100deg,var(--teal),#7ad9f5);color:#07131d;font-weight:800;border:0;border-radius:10px;padding:11px 17px;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 26px #4de4ce20;font-size:15px;line-height:1.2;transition:transform .15s,filter .15s}
 body[data-page="cookie-policy"] .nav-cta:hover, body[data-page="cookie-policy"] .primary:hover{filter:brightness(1.06);transform:translateY(-1px)}
 body[data-page="cookie-policy"] .primary{min-height:48px;padding:12px 20px}
+
+/* Legal hero actions: clear, separated date and CTA row. */
+body[data-page="terms-and-conditions"] .meta{display:inline-flex;align-items:center;gap:8px;min-height:34px;margin:20px 0 0;padding:7px 13px;border:1px solid var(--line);border-radius:30px;background:#ffffff06;color:var(--muted);font-size:13px;line-height:1.4}
+body[data-page="terms-and-conditions"] .legal-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:18px}
+body[data-page="terms-and-conditions"] .legal-actions a{min-height:46px;padding:11px 18px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:750;text-decoration:none;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+body[data-page="terms-and-conditions"] .legal-actions a:hover{transform:translateY(-2px)}
+body[data-page="terms-and-conditions"] .legal-actions .primary{box-shadow:0 8px 22px #4de4ce20}
+body[data-page="terms-and-conditions"] .legal-actions .secondary{border:1px solid var(--line2);background:#ffffff06;color:#dbe4f5}
+body[data-page="terms-and-conditions"] .legal-actions .secondary:hover{border-color:#4de4ce80;color:var(--teal);background:#4de4ce0d}
+@media(max-width:520px){body[data-page="terms-and-conditions"] .legal-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}body[data-page="terms-and-conditions"] .legal-actions a{padding:10px 12px;font-size:13px}}
 </style>
 </head>
 <body data-page="terms-and-conditions">
@@ -480,8 +490,8 @@ body[data-page="cookie-policy"] .primary{min-height:48px;padding:12px 20px}
 <div class="eyebrow"><span class="dot"></span> Legal</div>
 <h1>Terms <span class="gradient">&amp; Conditions</span></h1>
 <p class="lead">The simple rules for using FixerTools. Please read them before you use our website and tools.</p>
-<div class="meta">🗓️ Last updated: December 12, 2026<div class="badges"><a class="primary" href="/#tools">Explore free tools &rarr;</a><a class="secondary" href="/contact">Contact us</a></div>
-</div>
+<div class="meta">🗓️ Last updated: December 12, 2026</div>
+<div class="badges legal-actions"><a class="primary" href="/#tools">Explore free tools &rarr;</a><a class="secondary" href="/contact">Contact us</a></div>
 <div class="wrap">
 <div aria-label="Summary" class="summary s3"><div class="sum"><i>✅</i><b>Free to use</b><p>Access the tools without creating an account.</p></div><div class="sum"><i>⚖️</i><b>Use responsibly</b><p>Follow the rules and respect applicable laws.</p></div><div class="sum"><i>🔎</i><b>Check key results</b><p>Review important outputs before relying on them.</p></div></div><div class="legal">
 <nav aria-label="On this page" class="toc" id="toc"><div class="toc-title">On this page</div><a href="#accept">Acceptance of terms</a><a href="#use">Use of the website</a><a href="#tools">Tools and services</a><a href="#accuracy">Accuracy of results</a><a href="#ip">Intellectual property</a><a href="#privacy">Privacy and cookies</a><a href="#liability">Limitation of liability</a><a href="#links">Third-party links</a><a href="#changes">Changes to terms</a><a href="#contact">Contact</a></nav>
