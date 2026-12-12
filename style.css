@@ -1561,3 +1561,10 @@ body[data-page="index"] .secondary:hover{border-color:#a9c5ed;background:#f4f8ff
 body[data-page="index"] a{color:#2867d8}
 body[data-page="index"] a:hover{color:#1f56bd}
 body[data-page="index"] .quick-pick-arrow:after{content:"→"}
+
+
+/* Category cards: keep each icon in its own row above the title on every screen. */
+body[data-page="index"] .features .feature{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0;}
+body[data-page="index"] .features .feature-icon{display:grid;flex:0 0 44px;position:static;float:none;width:44px;height:44px;margin:0 0 12px;line-height:1;vertical-align:top;}
+body[data-page="index"] .features .feature>b{display:block;position:static;margin:0;line-height:1.35;}
+body[data-page="index"] .features .feature>p{display:block;margin:7px 0 0;}
