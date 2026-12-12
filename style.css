@@ -1555,7 +1555,7 @@ body[data-page="index"] .nav-cta{background:#3978d8!important;box-shadow:0 6px 1
 body[data-page="index"] .nav-cta:hover{background:#2f69c2!important}
 body[data-page="index"] .navlinks a:hover,body[data-page="index"] .navlinks a.on{color:#3978d8!important;border-bottom-color:#3978d8}
 body[data-page="index"] .filter:hover,body[data-page="index"] .filter.active{border-color:#3978d8;background:#edf4ff;color:#326dc1}
-body[data-page="index"] .feature small,body[data-page="index"] .tool-link,body[data-page="index"] .quick-picks-more,body[data-page="index"] footer a{color:#3978d8}
+body[data-page="index"] .feature small,body[data-page="index"] .tool-link,body[data-page="index"] .quick-picks-more,body[data-page="index"] footer a{color:#2867c8}
 body[data-page="index"] .secondary:hover{border-color:#a9c5ed;background:#f4f8ff;color:#326dc1!important}
 
 body[data-page="index"] a{color:#2867d8}
