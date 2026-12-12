@@ -145,3 +145,112 @@ body[data-page] main .seo-faq h3{margin:0;color:#18364f;font-size:15px;font-weig
   body[data-page] main .ft-faq-list details>p,
   body[data-page] main section>details>p{padding:0 15px 15px;font-size:13.5px}
 }
+
+
+/* Premium birthday-led hero and form — Age Calculator only. */
+html body[data-page="age-calculator"] .hero{
+  position:relative!important;isolation:isolate!important;
+  padding:clamp(30px,5vw,62px) 0!important;
+  border:1px solid #f1d5e4!important;border-radius:30px!important;
+  background:
+    radial-gradient(ellipse at 8% 12%,rgba(255,183,213,.52),transparent 34%),
+    radial-gradient(ellipse at 88% 15%,rgba(255,218,151,.46),transparent 30%),
+    radial-gradient(ellipse at 65% 100%,rgba(209,190,255,.32),transparent 38%),
+    linear-gradient(125deg,#fff4f8 0%,#fffaf1 52%,#f7f3ff 100%)!important;
+  box-shadow:0 22px 60px rgba(142,65,111,.12)!important;
+}
+html body[data-page="age-calculator"] .hero-grid{align-items:center!important;gap:clamp(24px,4vw,52px)!important}
+html body[data-page="age-calculator"] .hero-grid>div:first-child{position:relative!important;padding:10px 0!important}
+html body[data-page="age-calculator"] .hero .crumbs{margin-bottom:24px!important}
+html body[data-page="age-calculator"] .hero .age-birthday-badge{
+  display:inline-flex!important;align-items:center!important;gap:9px!important;
+  padding:9px 14px!important;border:1px solid #f2c7dc!important;border-radius:999px!important;
+  background:rgba(255,255,255,.86)!important;color:#a13e76!important;
+  box-shadow:0 7px 20px rgba(174,76,131,.09)!important;font-weight:800!important;
+}
+html body[data-page="age-calculator"] .hero .age-birthday-badge i{background:#e65b9a!important;box-shadow:0 0 0 4px rgba(230,91,154,.13)!important}
+html body[data-page="age-calculator"] .hero h1{
+  max-width:620px!important;margin:18px 0 14px!important;
+  color:#39233b!important;font-size:clamp(38px,5vw,59px)!important;
+  line-height:1.08!important;letter-spacing:-.055em!important;font-weight:900!important;
+}
+html body[data-page="age-calculator"] .hero h1 .grad{
+  display:block!important;margin-top:7px!important;
+  background:linear-gradient(100deg,#db438e 0%,#a34dc2 54%,#d28b35 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;
+}
+html body[data-page="age-calculator"] .hero .lead{max-width:570px!important;color:#725b70!important;font-size:17px!important;line-height:1.8!important}
+html body[data-page="age-calculator"] .age-hero-highlights{
+  display:flex!important;flex-wrap:wrap!important;gap:9px!important;margin-top:22px!important;
+}
+html body[data-page="age-calculator"] .age-hero-highlights span{
+  display:inline-flex!important;align-items:center!important;gap:7px!important;
+  padding:9px 12px!important;border:1px solid rgba(228,190,211,.8)!important;
+  border-radius:12px!important;background:rgba(255,255,255,.7)!important;
+  color:#78536e!important;font-size:12px!important;font-weight:750!important;
+}
+html body[data-page="age-calculator"] .hero .calc-card{
+  position:relative!important;padding:clamp(22px,3vw,32px)!important;
+  border:1px solid #efd1e1!important;border-radius:25px!important;
+  background:rgba(255,255,255,.94)!important;
+  box-shadow:0 20px 52px rgba(133,65,111,.14)!important;
+  backdrop-filter:blur(12px)!important;
+}
+html body[data-page="age-calculator"] .age-form-heading{
+  display:flex!important;align-items:center!important;gap:14px!important;margin-bottom:24px!important;
+}
+html body[data-page="age-calculator"] .age-form-icon{
+  display:grid!important;place-items:center!important;flex:0 0 52px!important;width:52px!important;height:52px!important;
+  border-radius:17px!important;background:linear-gradient(145deg,#ffe2ef,#f3e6ff)!important;
+  font-size:25px!important;box-shadow:inset 0 0 0 1px #f1d1e4!important;
+}
+html body[data-page="age-calculator"] .age-form-heading h2{
+  margin:0 0 3px!important;color:#633653!important;font-size:21px!important;font-weight:850!important;
+}
+html body[data-page="age-calculator"] .age-form-heading p{margin:0!important;color:#92768a!important;font-size:13px!important}
+html body[data-page="age-calculator"] .calc-card .field{margin-bottom:20px!important}
+html body[data-page="age-calculator"] .calc-card label{display:block!important;margin-bottom:8px!important;color:#563b52!important;font-size:14px!important;font-weight:800!important}
+html body[data-page="age-calculator"] .calc-card .input{
+  display:flex!important;align-items:center!important;gap:11px!important;
+  min-height:54px!important;padding:0 14px!important;border:1px solid #ead4e2!important;
+  border-radius:14px!important;background:#fffafd!important;transition:border-color .2s,box-shadow .2s!important;
+}
+html body[data-page="age-calculator"] .calc-card .input:focus-within{
+  border-color:#d65b9b!important;box-shadow:0 0 0 4px rgba(214,91,155,.12)!important;
+}
+html body[data-page="age-calculator"] .calc-card .input>i{color:#c45b91!important;font-size:17px!important}
+html body[data-page="age-calculator"] .calc-card .input input{
+  width:100%!important;min-width:0!important;min-height:50px!important;padding:10px 0!important;
+  border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;
+  color:#493447!important;font-weight:650!important;
+}
+html body[data-page="age-calculator"] .calc-card .hint{margin:7px 2px 0!important;color:#9a8194!important;font-size:11px!important}
+html body[data-page="age-calculator"] .calc-card .link-btn{
+  margin-top:9px!important;padding:0!important;border:0!important;background:transparent!important;
+  color:#b04483!important;font-size:12px!important;font-weight:800!important;text-decoration:underline!important;text-underline-offset:3px!important;
+}
+html body[data-page="age-calculator"] .calc-card .btns{display:flex!important;gap:10px!important;margin-top:23px!important}
+html body[data-page="age-calculator"] .calc-card .btn-primary{
+  flex:1 1 auto!important;min-height:50px!important;border:0!important;border-radius:14px!important;
+  background:linear-gradient(105deg,#dc4d91,#a052c3)!important;color:#fff!important;
+  box-shadow:0 10px 22px rgba(190,72,139,.23)!important;font-weight:850!important;
+}
+html body[data-page="age-calculator"] .calc-card .btn-ghost{
+  min-height:50px!important;padding-inline:18px!important;border:1px solid #ead5e2!important;
+  border-radius:14px!important;background:#fff!important;color:#79576f!important;font-weight:750!important;
+}
+html body[data-page="age-calculator"] .calc-card .error{color:#b4235a!important}
+html body[data-page="age-calculator"] .balloons{opacity:.7!important}
+@media(max-width:700px){
+  html body[data-page="age-calculator"] .hero{padding:24px 0 28px!important;border-radius:20px!important}
+  html body[data-page="age-calculator"] .hero-grid{gap:20px!important}
+  html body[data-page="age-calculator"] .hero-grid>div:first-child{padding:0 2px!important}
+  html body[data-page="age-calculator"] .hero .crumbs{margin-bottom:17px!important}
+  html body[data-page="age-calculator"] .hero h1{font-size:clamp(34px,10vw,44px)!important}
+  html body[data-page="age-calculator"] .hero .lead{font-size:15px!important}
+  html body[data-page="age-calculator"] .age-hero-highlights{gap:7px!important;margin-top:16px!important}
+  html body[data-page="age-calculator"] .age-hero-highlights span{padding:8px 9px!important;font-size:11px!important}
+  html body[data-page="age-calculator"] .hero .calc-card{padding:20px 17px!important;border-radius:20px!important}
+  html body[data-page="age-calculator"] .calc-card .btns{flex-direction:column!important}
+  html body[data-page="age-calculator"] .calc-card .btn-ghost{width:100%!important}
+}
