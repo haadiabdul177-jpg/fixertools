@@ -485,3 +485,53 @@ body[data-page="age-calculator"] .stats .stat strong{display:block!important;mar
  body[data-page="age-calculator"] .age-numbers{gap:8px!important}
  body[data-page="age-calculator"] .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
 }
+
+
+/* Age Calculator: restrained BMI-style finish, no birthday decorations. */
+body[data-page="age-calculator"] .hero,
+body[data-page="age-calculator"] .hero-grid,
+body[data-page="age-calculator"] .calc-card,
+body[data-page="age-calculator"] .age-card,
+body[data-page="age-calculator"] .results .box,
+body[data-page="age-calculator"] .stats .stat {
+  background:#fff!important;
+  border:1px solid #e0e8f1!important;
+  border-radius:14px!important;
+  box-shadow:0 4px 16px rgba(29,58,91,.045)!important;
+}
+body[data-page="age-calculator"] .hero {padding:0!important;border:0!important;box-shadow:none!important}
+body[data-page="age-calculator"] .hero-grid {padding:0!important;border:0!important;box-shadow:none!important}
+body[data-page="age-calculator"] .age-birthday-badge {background:#edf5ff!important;border:1px solid #d9e9fb!important;color:#3269b2!important}
+body[data-page="age-calculator"] h1 .grad {display:none!important}
+body[data-page="age-calculator"] .calc-card {padding:22px!important}
+body[data-page="age-calculator"] .age-form-heading {margin:0 0 18px!important}
+body[data-page="age-calculator"] .age-form-heading h2 {color:#203b57!important}
+body[data-page="age-calculator"] .age-form-heading p,
+body[data-page="age-calculator"] .hint {color:#718198!important}
+body[data-page="age-calculator"] .calc-card .input {background:#f8fafd!important;border:1px solid #dce5ef!important;border-radius:10px!important;box-shadow:none!important}
+body[data-page="age-calculator"] .calc-card .input:focus-within {border-color:#78a5df!important;box-shadow:0 0 0 3px rgba(57,120,216,.11)!important}
+body[data-page="age-calculator"] .calc-card .btn-primary,
+body[data-page="age-calculator"] .age-result-actions .btn-primary {background:linear-gradient(100deg,#3978d8,#159b8c)!important;box-shadow:none!important;border-radius:9px!important}
+body[data-page="age-calculator"] .calc-card .btn-ghost,
+body[data-page="age-calculator"] .age-result-actions .btn-ghost {background:#fff!important;color:#52677f!important;border:1px solid #dce5ef!important;box-shadow:none!important;border-radius:9px!important}
+body[data-page="age-calculator"] .results .age-card {padding:22px!important}
+body[data-page="age-calculator"] .age-head h2 {color:#18324d!important}
+body[data-page="age-calculator"] .age-numbers .num {background:#f5f8fc!important;border:1px solid #e2eaf2!important;border-radius:10px!important;box-shadow:none!important}
+body[data-page="age-calculator"] .age-numbers .num strong {color:#3978d8!important}
+body[data-page="age-calculator"] .stats,
+body[data-page="age-calculator"] .note,
+body[data-page="age-calculator"] .mini-grid .box:nth-child(2) {display:none!important}
+body[data-page="age-calculator"] .extras {display:grid!important;grid-template-columns:1fr 1fr!important;gap:14px!important}
+body[data-page="age-calculator"] .extras > .box,
+body[data-page="age-calculator"] .mini-grid .box {padding:18px!important;background:#fff!important;border:1px solid #e0e8f1!important;border-radius:12px!important;box-shadow:none!important}
+body[data-page="age-calculator"] .extras h3 {color:#52677f!important;font-size:14px!important}
+body[data-page="age-calculator"] .extras .big {color:#18324d!important;font-size:25px!important;font-weight:800!important}
+body[data-page="age-calculator"] .extras p {color:#718198!important}
+body[data-page="age-calculator"] .extras .bar {background:#edf2f7!important;border-radius:99px!important}
+body[data-page="age-calculator"] .extras .bar i {background:linear-gradient(90deg,#3978d8,#159b8c)!important}
+body[data-page="age-calculator"] .age-guide {box-shadow:none!important}
+@media(max-width:620px){
+ body[data-page="age-calculator"] .calc-card,
+ body[data-page="age-calculator"] .results .age-card {padding:17px!important}
+ body[data-page="age-calculator"] .extras {grid-template-columns:1fr!important}
+}
