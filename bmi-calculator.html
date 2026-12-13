@@ -384,6 +384,7 @@ body[data-page="bmi-calculator"] .hero> .container .badge i{
 (function(){
   var $ = function(i){return document.getElementById(i)};
   var hCm=$('hCm'),wKg=$('wKg'),hFt=$('hFt'),hIn=$('hIn'),wLb=$('wLb');
+  var resultsEl=$('results');
   var segBtns=document.querySelectorAll('.seg button');
   var unit='metric';
   function showUnit(u){
@@ -417,12 +418,45 @@ body[data-page="bmi-calculator"] .hero> .container .badge i{
     var isMetric = unit==='metric';
     if(isMetric){
       var cm=+hCm.value, kg=+wKg.value;
-      if(!cm||!kg)return;
+      hCm.setCustomValidity('');
+      wKg.setCustomValidity('');
+      if(hCm.value===''||!hCm.checkValidity()){
+        hCm.setCustomValidity('Enter a height between 50 and 250 cm.');
+        hCm.reportValidity();
+        hCm.setCustomValidity('');
+        return;
+      }
+      if(wKg.value===''||!wKg.checkValidity()){
+        wKg.setCustomValidity('Enter a weight between 10 and 300 kg.');
+        wKg.reportValidity();
+        wKg.setCustomValidity('');
+        return;
+      }
       bmi=bmiMetric(kg,cm);
     }else{
       var ft=+hFt.value, in_=+hIn.value, lb=+wLb.value;
-      if(!ft||!in_||!lb)return;
-      var totalIn=ft*12+ in_;
+      hFt.setCustomValidity('');
+      hIn.setCustomValidity('');
+      wLb.setCustomValidity('');
+      if(hFt.value===''||!hFt.checkValidity()){
+        hFt.setCustomValidity('Enter a height between 2 and 8 feet.');
+        hFt.reportValidity();
+        hFt.setCustomValidity('');
+        return;
+      }
+      if(hIn.value===''||!hIn.checkValidity()){
+        hIn.setCustomValidity('Enter inches from 0 to 11.');
+        hIn.reportValidity();
+        hIn.setCustomValidity('');
+        return;
+      }
+      if(wLb.value===''||!wLb.checkValidity()){
+        wLb.setCustomValidity('Enter a weight between 20 and 600 lb.');
+        wLb.reportValidity();
+        wLb.setCustomValidity('');
+        return;
+      }
+      var totalIn=ft*12+in_;
       bmi=bmiImperial(lb,totalIn);
     }
     var cat=bmiCat(bmi);
@@ -437,7 +471,6 @@ body[data-page="bmi-calculator"] .hero> .container .badge i{
       el.classList.toggle('active',el.getAttribute('data-cat')===cat);
     });
     var needle=$('needle');
-    var resultsEl=$('results');
     var tOf=function(b){return Math.min(180,Math.max(0,(b-10)*180/30))};
     needle.style.transform='rotate(0deg)';
     resultsEl.hidden=false;
@@ -456,7 +489,6 @@ body[data-page="bmi-calculator"] .hero> .container .badge i{
     $('rHeight').textContent=isMetric?hCm.value+' cm':hFt.value+"' "+hIn.value+'"';
     $('rWeight').textContent=isMetric?wKg.value+' kg':wLb.value+' lb';
     resultsEl.hidden=false;
-    var needle=$('needle');
     needle.style.transform='rotate(0deg)';
     void needle.getBoundingClientRect();
     needle.style.transform='rotate('+tOf(bmi)+'deg)';
