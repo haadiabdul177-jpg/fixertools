@@ -416,3 +416,39 @@ body[data-page="age-calculator"] .calc-card .field .input{padding:0 13px!importa
  body[data-page="duplicate-text-remover"] .calculator-card .fields,
  body[data-page="word-character-counter"] .calculator-card .fields{grid-template-columns:1fr!important;gap:11px!important}
 }
+
+
+/* Final structural alignment for the Age and JSON forms and shared inner width. */
+body[data-page="age-difference-calculator"] main#main-content>.wrap,
+body[data-page="discount-calculator"] main#main-content>.wrap,
+body[data-page="tip-calculator"] main#main-content>.wrap,
+body[data-page="time-calculator"] main#main-content>.wrap,
+body[data-page="days-between-dates"] main#main-content>.wrap,
+body[data-page="percentage-increase-calculator"] main#main-content>.wrap,
+body[data-page="text-reverser"] main#main-content>.wrap,
+body[data-page="remove-extra-spaces"] main#main-content>.wrap,
+body[data-page="duplicate-text-remover"] main#main-content>.wrap,
+body[data-page="word-character-counter"] main#main-content>.wrap{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+body[data-page="age-calculator"] .calc-card .fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+body[data-page="age-calculator"] .calc-card .fields>.field{min-width:0!important;margin:0!important}
+body[data-page="age-calculator"] .age-form-heading p{margin:0!important;color:#718198!important;font-size:13px!important}
+body[data-page="age-calculator"] .calc-card .hint{margin:6px 0 0!important;color:#8795a5!important;font-size:11px!important}
+body[data-page="age-calculator"] .calc-card .link-btn{margin:7px 0 0!important;padding:0!important;border:0!important;background:transparent!important;color:#2876bf!important;font-size:12px!important;font-weight:700!important}
+body[data-page="age-calculator"] .calc-card .btns{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+body[data-page="age-calculator"] .calc-card .btn{margin:18px 8px 0 0!important}
+body[data-page="json-formatter"] .json-tool-card{
+ position:relative!important;display:block!important;overflow:hidden!important;margin:0 0 16px!important;padding:22px 23px 20px!important;
+ border:1px solid #e0e8f1!important;border-radius:17px!important;background:#fff!important;color:#18324d!important;
+ box-shadow:0 5px 20px rgba(29,58,91,.045)!important;text-align:left!important
+}
+body[data-page="json-formatter"] .json-tool-card:before{content:""!important;position:absolute!important;inset:0 auto 0 0!important;width:3px!important;background:linear-gradient(180deg,#3978d8,#20a895)!important;opacity:.8!important;pointer-events:none!important}
+body[data-page="json-formatter"] .json-tool-card>.ed{position:relative!important;margin:0 0 12px!important;padding:0!important;border:1px solid #e0e8f1!important;border-radius:12px!important;background:#fff!important;box-shadow:none!important}
+body[data-page="json-formatter"] .json-tool-card>.ed:before{display:none!important}
+body[data-page="json-formatter"] .json-tool-card>.ed:last-of-type{margin-bottom:12px!important}
+body[data-page="json-formatter"] .json-tool-card .bar,
+body[data-page="json-formatter"] .json-tool-card .row2{position:relative!important;z-index:1}
+body[data-page="json-formatter"] .json-tool-card .status{position:relative!important;z-index:1}
+@media(max-width:620px){
+ body[data-page="age-calculator"] .calc-card .fields{grid-template-columns:1fr!important;gap:11px!important}
+ body[data-page="json-formatter"] .json-tool-card{padding:19px 16px 17px!important}
+}
