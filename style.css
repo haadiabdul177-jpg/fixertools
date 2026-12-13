@@ -1925,3 +1925,19 @@ body[data-page] footer a.brand .brand-mark{
   box-shadow:none!important;
   border:0!important;
 }
+
+
+/* Original logo image only. Brand text styling unchanged. */
+.brand-mark {
+  overflow: hidden;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.brand-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: inherit;
+}
