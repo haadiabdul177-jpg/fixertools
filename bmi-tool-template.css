@@ -362,3 +362,57 @@ body[data-page="json-formatter"] .status{margin:0 0 14px!important;padding:12px 
  body[data-page="age-difference-calculator"] .calculator-card,body[data-page="discount-calculator"] .calculator-card,body[data-page="tip-calculator"] .calculator-card,body[data-page="time-calculator"] .calculator-card,body[data-page="days-between-dates"] .calculator-card,body[data-page="percentage-increase-calculator"] .calculator-card{ }
  body[data-page="json-formatter"] textarea.code,body[data-page="json-formatter"] pre.code{min-height:150px!important}
 }
+
+
+/* Same two-column input grid as BMI's .fields. */
+body[data-page="age-difference-calculator"] .calculator-card .fields,
+body[data-page="discount-calculator"] .calculator-card .fields,
+body[data-page="tip-calculator"] .calculator-card .fields,
+body[data-page="time-calculator"] .calculator-card .fields,
+body[data-page="days-between-dates"] .calculator-card .fields,
+body[data-page="percentage-increase-calculator"] .calculator-card .fields,
+body[data-page="text-reverser"] .calculator-card .fields,
+body[data-page="remove-extra-spaces"] .calculator-card .fields,
+body[data-page="duplicate-text-remover"] .calculator-card .fields,
+body[data-page="word-character-counter"] .calculator-card .fields{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;min-width:0!important
+}
+body[data-page="age-difference-calculator"] .calculator-card .fields>div,
+body[data-page="discount-calculator"] .calculator-card .fields>div,
+body[data-page="tip-calculator"] .calculator-card .fields>div,
+body[data-page="time-calculator"] .calculator-card .fields>div,
+body[data-page="days-between-dates"] .calculator-card .fields>div,
+body[data-page="percentage-increase-calculator"] .calculator-card .fields>div,
+body[data-page="text-reverser"] .calculator-card .fields>div,
+body[data-page="remove-extra-spaces"] .calculator-card .fields>div,
+body[data-page="duplicate-text-remover"] .calculator-card .fields>div,
+body[data-page="word-character-counter"] .calculator-card .fields>div{min-width:0!important}
+body[data-page="age-difference-calculator"] .calculator-card .fields input,
+body[data-page="discount-calculator"] .calculator-card .fields input,
+body[data-page="tip-calculator"] .calculator-card .fields input,
+body[data-page="time-calculator"] .calculator-card .fields input,
+body[data-page="days-between-dates"] .calculator-card .fields input,
+body[data-page="percentage-increase-calculator"] .calculator-card .fields input,
+body[data-page="text-reverser"] .calculator-card .fields textarea,
+body[data-page="remove-extra-spaces"] .calculator-card .fields textarea,
+body[data-page="duplicate-text-remover"] .calculator-card .fields textarea,
+body[data-page="word-character-counter"] .calculator-card .fields textarea{width:100%!important}
+body[data-page="remove-extra-spaces"] .calculator-card .options,
+body[data-page="duplicate-text-remover"] .calculator-card .options,
+body[data-page="word-character-counter"] .calculator-card .options{display:flex!important;flex-wrap:wrap!important;gap:12px 18px!important;margin:2px 0 10px!important}
+body[data-page="remove-extra-spaces"] .calculator-card .options label,
+body[data-page="duplicate-text-remover"] .calculator-card .options label,
+body[data-page="word-character-counter"] .calculator-card .options label{display:flex!important;align-items:center!important;gap:7px!important;font-size:12px!important}
+body[data-page="age-calculator"] .calc-card .field .input{padding:0 13px!important}
+@media(max-width:620px){
+ body[data-page="age-difference-calculator"] .calculator-card .fields,
+ body[data-page="discount-calculator"] .calculator-card .fields,
+ body[data-page="tip-calculator"] .calculator-card .fields,
+ body[data-page="time-calculator"] .calculator-card .fields,
+ body[data-page="days-between-dates"] .calculator-card .fields,
+ body[data-page="percentage-increase-calculator"] .calculator-card .fields,
+ body[data-page="text-reverser"] .calculator-card .fields,
+ body[data-page="remove-extra-spaces"] .calculator-card .fields,
+ body[data-page="duplicate-text-remover"] .calculator-card .fields,
+ body[data-page="word-character-counter"] .calculator-card .fields{grid-template-columns:1fr!important;gap:11px!important}
+}
