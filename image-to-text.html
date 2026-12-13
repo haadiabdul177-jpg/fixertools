@@ -41,6 +41,7 @@
 <details><summary>Why is some text missing or incorrect?</summary><p>Blur, glare, low resolution, unusual fonts, skewed pages and complex layouts can affect recognition. Try a sharper, brighter image with the text aligned horizontally.</p></details>
 <details><summary>Does the tool support PDF files?</summary><p>This page accepts image files. To work with a PDF, convert the relevant page to an image first, or use a suitable PDF-to-image tool.</p></details></section><div id="related-tools"></div></div></main>
 <style>
+body[data-page="image-to-text"] #ocr-file{display:none!important}
 body[data-page="image-to-text"] .ocr-preview-wrap{margin-top:22px;padding:16px;border:1px solid var(--line2,rgba(148,163,184,.28));border-radius:16px;background:var(--panel2,#121d33)}
 body[data-page="image-to-text"] .ocr-preview-head,body[data-page="image-to-text"] .ocr-result-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 body[data-page="image-to-text"] #ocr-preview{display:block;max-width:100%;max-height:420px;margin:0 auto;border-radius:10px;object-fit:contain;background:#080d1b}
@@ -81,7 +82,7 @@ var selected=null,objectUrl=null,busy=false;
 function say(m){status.textContent=m;}
 function resetResult(){output.value="";copy.disabled=true;copyStatus.textContent="Review the result for OCR mistakes before using it.";}
 function setFile(file){if(!file)return;if(!/^image\/(jpeg|png|webp|bmp|gif)$/i.test(file.type)){say("Please select a JPG, PNG, WebP, BMP or GIF image.");return;}if(file.size>20*1024*1024){say("Please choose an image smaller than 20 MB.");return;}selected=file;if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=URL.createObjectURL(file);preview.src=objectUrl;previewWrap.hidden=false;drop.hidden=true;fileName.textContent=file.name+" · "+(file.size/1024/1024).toFixed(2)+" MB";run.disabled=false;resetResult();say("Image selected. Check the preview, then choose Extract Text.");}
-fileInput.addEventListener("change",function(){setFile(fileInput.files&&fileInput.files[0]);});change.addEventListener("click",function(){fileInput.click();});
+fileInput.addEventListener("change",function(){setFile(fileInput.files&&fileInput.files[0]);});drop.addEventListener("click",function(e){e.preventDefault();fileInput.click();});change.addEventListener("click",function(){fileInput.click();});
 drop.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();fileInput.click();}});
 ["dragenter","dragover"].forEach(function(n){drop.addEventListener(n,function(e){e.preventDefault();drop.classList.add("dragover");});});
 ["dragleave","drop"].forEach(function(n){drop.addEventListener(n,function(e){e.preventDefault();drop.classList.remove("dragover");});});
