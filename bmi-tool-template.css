@@ -452,3 +452,12 @@ body[data-page="json-formatter"] .json-tool-card .status{position:relative!impor
  body[data-page="age-calculator"] .calc-card .fields{grid-template-columns:1fr!important;gap:11px!important}
  body[data-page="json-formatter"] .json-tool-card{padding:19px 16px 17px!important}
 }
+
+
+/* The Age page keeps its original container nodes but uses BMI's exact 900px content column. */
+body[data-page="age-calculator"] main#main-content .hero>.container,
+body[data-page="age-calculator"] main#main-content .results>.container,
+body[data-page="age-calculator"] main#main-content .age-guide>.container{
+ width:100%!important;max-width:none!important;margin:0!important;padding:0!important
+}
+body[data-page="age-calculator"] main#main-content .results{width:100%!important;margin:0!important}
