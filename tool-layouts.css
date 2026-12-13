@@ -2829,3 +2829,82 @@ html body[data-page="youtube-thumbnail-downloader"] .ytd-status.err{color:#b4233
 html body[data-page="youtube-thumbnail-downloader"] .ytd-missing{
   background:#fff7e8!important;border-color:#f1d39a!important;color:#80510b!important
 }
+
+
+/* YouTube Thumbnail Downloader — sky-blue result cards and readable black text */
+html body[data-page="youtube-thumbnail-downloader"]{
+  color:#000!important;
+  background:#f7fbff!important;
+}
+html body[data-page="youtube-thumbnail-downloader"] *{
+  color:#000!important;
+  -webkit-text-fill-color:#000!important;
+}
+html body[data-page="youtube-thumbnail-downloader"] .hero{
+  background:linear-gradient(135deg,#ffffff 0%,#eff8ff 58%,#e0f2fe 100%)!important;
+  border:1px solid #bae6fd!important;
+  box-shadow:0 16px 42px rgba(2,132,199,.08)!important;
+}
+html body[data-page="youtube-thumbnail-downloader"] .hero:after{
+  border-color:#bae6fd!important;
+  background:rgba(255,255,255,.45)!important;
+}
+html body[data-page="youtube-thumbnail-downloader"] .ytd-workspace{
+  background:#ffffff!important;border:1px solid #cfe8f8!important;
+  box-shadow:0 14px 36px rgba(15,50,80,.07)!important;
+}
+html body[data-page="youtube-thumbnail-downloader"] .ytd-workspace textarea,
+html body[data-page="youtube-thumbnail-downloader"] #ytUrl{
+  background:#ffffff!important;color:#000!important;border-color:#b9d8ec!important;
+}
+html body[data-page="youtube-thumbnail-downloader"] #ytUrl::placeholder{
+  color:#64748b!important;-webkit-text-fill-color:#64748b!important;opacity:1!important;
+}
+html body[data-page="youtube-thumbnail-downloader"] .ytd-result{
+  background:#f0f9ff!important;border:1px solid #bae6fd!important;
+}
+html body[data-page="youtube-thumbnail-downloader"] .ytd-card{
+  background:linear-gradient(145deg,#e0f2fe 0%,#bae6fd 100%)!important;
+  border:1px solid #7dd3fc!important;
+  box-shadow:0 8px 22px rgba(2,132,199,.09)!important;
+}
+html body[data-page="youtube-thumbnail-downloader"] .ytd-card:hover{
+  background:linear-gradient(145deg,#d7efff 0%,#a5dcfb 100%)!important;
+  border-color:#38bdf8!important;
+}
+html body[data-page="youtube-thumbnail-downloader"] .ytd-card img,
+html body[data-page="youtube-thumbnail-downloader"] .ytd-best{
+  background:#ffffff!important;border-color:#bae6fd!important;
+}
+html body[data-page="youtube-thumbnail-downloader"] .ytd-tag{
+  background:#ffffff!important;border:1px solid #7dd3fc!important;
+}
+html body[data-page="youtube-thumbnail-downloader"] .ytd-info .btn,
+html body[data-page="youtube-thumbnail-downloader"] .ytd-workspace .btn,
+html body[data-page="youtube-thumbnail-downloader"] .nav-cta{
+  color:#000!important;-webkit-text-fill-color:#000!important;
+}
+html body[data-page="youtube-thumbnail-downloader"] .note,
+html body[data-page="youtube-thumbnail-downloader"] .steps>div,
+html body[data-page="youtube-thumbnail-downloader"] .tablewrap,
+html body[data-page="youtube-thumbnail-downloader"] main#main-content>section details,
+html body[data-page="youtube-thumbnail-downloader"] main#main-content>section details[open]{
+  background:#ffffff!important;border-color:#cfe8f8!important;
+}
+html body[data-page="youtube-thumbnail-downloader"] th{
+  background:#e0f2fe!important;
+}
+html body[data-page="youtube-thumbnail-downloader"] .msg,
+html body[data-page="youtube-thumbnail-downloader"] #ytMsg,
+html body[data-page="youtube-thumbnail-downloader"] #ytMsg.show.ok{
+  background:#eff8ff!important;border-color:#bae6fd!important;
+}
+html body[data-page="youtube-thumbnail-downloader"] input,
+html body[data-page="youtube-thumbnail-downloader"] textarea,
+html body[data-page="youtube-thumbnail-downloader"] select{
+  color:#000!important;-webkit-text-fill-color:#000!important;
+}
+html body[data-page="youtube-thumbnail-downloader"] input::placeholder,
+html body[data-page="youtube-thumbnail-downloader"] textarea::placeholder{
+  color:#64748b!important;-webkit-text-fill-color:#64748b!important;opacity:1!important;
+}
