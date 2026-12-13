@@ -103,6 +103,7 @@
 <script src="./tools-data.js" defer></script>
 <script src="./tools.js" defer></script>
 <link href="/tool-layouts.css?v=20261212crumb1" rel="stylesheet"/><link href="/style.css?v=20261212faq1" rel="stylesheet"/><link rel="stylesheet" href="/tool-standard.css?v=20261213">
+<link rel="stylesheet" href="/bmi-tool-template.css?v=20261213">
 </head>
 <body data-page="age-difference-calculator">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -126,7 +127,7 @@
 <div class="calculator-container">
   <div class="calculator-card">
     <h2>Calculate Age Difference</h2>
-    <div class="input-group">
+    <div class="fields"><div class="input-group">
       <label for="person1-name">Person 1 Name</label>
       <input type="text" id="person1-name" placeholder="Enter name">
     </div>
@@ -141,7 +142,7 @@
     <div class="input-group">
       <label for="person2-dob">Date of Birth</label>
       <input type="date" id="person2-dob">
-    </div>
+    </div></div>
     <button class="primary-btn" onclick="calculateAgeDifference()">Calculate Difference</button>
     <button class="secondary-btn" onclick="resetAgeDifference()">Reset</button>
     <div class="result-area" id="age-difference-result">
