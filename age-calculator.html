@@ -488,53 +488,6 @@
   $('copyAgeResult').addEventListener('click',function(){if(!lastAgeSummary)return;copyAgeText(lastAgeSummary).then(function(){$('ageActionStatus').textContent='Result copied.';}).catch(function(){$('ageActionStatus').textContent='Copy is not available in this browser.';});});
   $('shareAgeResult').addEventListener('click',function(){if(!lastAgeSummary)return;if(navigator.share){navigator.share({title:'My exact age',text:lastAgeSummary}).then(function(){$('ageActionStatus').textContent='Share sheet opened.';}).catch(function(){});}else{copyAgeText(lastAgeSummary).then(function(){$('ageActionStatus').textContent='Sharing unavailable; result copied instead.';}).catch(function(){$('ageActionStatus').textContent='Sharing is not available in this browser.';});}});
 
-  // Confetti (runs only after the person presses Calculate)
-  function burst(count) {
-    if (rm) return;
-    var c = $('confetti');
-    var ctx = c.getContext('2d');
-    c.width = window.innerWidth;
-    c.height = window.innerHeight;
-    var colors = ['#ff5fa2', '#ffc83d', '#22e6d0', '#8b5cf6', '#3b82f6', '#ffffff'];
-    var ps = [];
-    for (var i = 0; i < count; i++) {
-      ps.push({
-        x: c.width / 2 + (Math.random() - 0.5) * c.width * 0.5,
-        y: c.height * 0.4,
-        vx: (Math.random() - 0.5) * 14,
-        vy: -Math.random() * 14 - 4,
-        w: 6 + Math.random() * 6,
-        h: 4 + Math.random() * 6,
-        r: Math.random() * 6.28,
-        vr: (Math.random() - 0.5) * 0.4,
-        c: colors[i % colors.length]
-      });
-    }
-    var start = performance.now();
-    function frame(t) {
-      var e = t - start;
-      ctx.clearRect(0, 0, c.width, c.height);
-      for (var k = 0; k < ps.length; k++) {
-        var p = ps[k];
-        p.vy += 0.35;
-        p.vx *= 0.99;
-        p.x += p.vx;
-        p.y += p.vy;
-        p.r += p.vr;
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.r);
-        ctx.globalAlpha = Math.max(0, 1 - e / 3000);
-        ctx.fillStyle = p.c;
-        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-        ctx.restore();
-      }
-      if (e < 3000) { requestAnimationFrame(frame); }
-      else { ctx.clearRect(0, 0, c.width, c.height); }
-    }
-    requestAnimationFrame(frame);
-  }
-
   $('year').textContent = new Date().getFullYear();
 })();
 </script>
