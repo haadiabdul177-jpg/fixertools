@@ -1,0 +1,135 @@
+
+name: Apply Original FixerTools Logo
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/apply-original-logo.yml
+
+permissions:
+  contents: write
+
+jobs:
+  standardize-logo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate logo assets and update branding
+        run: |
+          python -m pip install --quiet pillow
+
+          cat > /tmp/apply_logo.py <<'PY'
+          from pathlib import Path
+          from PIL import Image
+
+          root = Path(".")
+          logo_path = root / "logo.png"
+
+          if not logo_path.exists():
+              raise SystemExit("Original logo.png is missing.")
+
+          image = Image.open(logo_path).convert("RGBA")
+
+          if image.size != (480, 480):
+              raise SystemExit(
+                  f"Expected original logo 480x480, got {image.size}"
+              )
+
+          for size, name in [
+              (16, "favicon-16x16.png"),
+              (32, "favicon-32x32.png"),
+              (48, "favicon-48x48.png"),
+              (180, "apple-touch-icon.png"),
+          ]:
+              image.resize(
+                  (size, size), Image.Resampling.LANCZOS
+              ).save(root / name, "PNG")
+
+          image.save(
+              root / "favicon.ico",
+              format="ICO",
+              sizes=[(16,16), (32,32), (48,48), (64,64)]
+          )
+
+          import base64
+
+          logo_b64 = base64.b64encode(
+              logo_path.read_bytes()
+          ).decode("ascii")
+
+          svg = (
+              '<svg xmlns="http://www.w3.org/2000/svg" '
+              'viewBox="0 0 480 480">'
+              f'<image width="480" height="480" '
+              f'href="data:image/png;base64,{logo_b64}"/>'
+              '</svg>'
+          )
+
+          (root / "favicon.svg").write_text(
+              svg, encoding="utf-8"
+          )
+
+          old = '<span class="brand-mark">⌁</span>'
+          new = (
+              '<span class="brand-mark">'
+              '<img src="/logo.png" alt="" width="38" height="38">'
+              '</span>'
+          )
+
+          changed = []
+
+          for page in root.glob("*.html"):
+              content = page.read_text(encoding="utf-8")
+              updated = content.replace(old, new)
+
+              if updated != content:
+                  page.write_text(updated, encoding="utf-8")
+                  changed.append(page.name)
+
+          css_path = root / "style.css"
+
+          if css_path.exists():
+              css = css_path.read_text(encoding="utf-8")
+
+              css += """
+
+          /* Original logo image only. Brand text styling unchanged. */
+          .brand-mark {
+            overflow: hidden;
+            background: transparent !important;
+            box-shadow: none !important;
+          }
+
+          .brand-mark img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: inherit;
+          }
+          """
+
+              css_path.write_text(css, encoding="utf-8")
+
+          print("Updated pages:", changed)
+          print("Logo assets generated successfully.")
+          PY
+
+          python /tmp/apply_logo.py
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add logo.png favicon.svg favicon.ico favicon-16x16.png favicon-32x32.png favicon-48x48.png apple-touch-icon.png style.css *.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Standardize FixerTools original logo"
+            git push
+          else
+            echo "No changes detected."
+          fi
