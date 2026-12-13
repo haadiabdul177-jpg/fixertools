@@ -101,45 +101,7 @@
 <nav class="side-links"><a href="/privacy-policy">Privacy Policy</a><a href="/terms-and-conditions">Terms &amp; Conditions</a><a href="/disclaimer">Disclaimer</a><a href="/cookie-policy">Cookie Policy</a></nav>
 </div>
 </aside>
-<script>
-(function(){
-  var $=function(i){return document.getElementById(i)};
-  var mb=$('menuBtn'),sb=$('sidebar');
-  function side(on){document.body.classList.toggle('side-open',on);sb.setAttribute('aria-hidden',String(!on));mb.setAttribute('aria-expanded',String(on));if(!on)mb.focus();}
-  mb.addEventListener('click',function(){side(true)});$('sideClose').addEventListener('click',function(){side(false)});$('overlay').addEventListener('click',function(){side(false)});
-  sb.addEventListener('click',function(e){if(e.target.closest('a'))side(false)});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('side-open'))side(false)});
-  $('year').textContent=new Date().getFullYear();
-})();
-</script>
-<script>
-(function(){
-  var $=function(i){return document.getElementById(i)},MAIL='supportfixertools@gmail.com';
-  function flash(msg){var o=$('ok');o.textContent=msg;o.classList.add('show')}
-  function copy(text,done){
-    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,fallback)}else fallback();
-    function fallback(){var t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(t)}
-  }
-  $('copyMail').addEventListener('click',function(){var b=this;copy(MAIL,function(){var o=b.textContent;b.textContent='✓ Copied';setTimeout(function(){b.textContent=o},1800)})});
-  function build(){
-    var n=$('c_name').value.trim(),e=$('c_email'),em=e.value.trim(),t=$('c_topic').value,m=$('c_msg').value.trim(),er=$('err');
-    er.classList.remove('show');$('c_msg').classList.remove('bad');e.classList.remove('bad');
-    if(!m){er.textContent='Please write a message first.';er.classList.add('show');$('c_msg').classList.add('bad');$('c_msg').focus();return null}
-    if(em&&!e.checkValidity()){er.textContent='That email address does not look right. Please check it or leave it empty.';er.classList.add('show');e.classList.add('bad');e.focus();return null}
-    var body=m+'\n\n— '+(n||'Anonymous')+(em?' ('+em+')':'');
-    if($('c_tech').checked)body+='\n\n---\nBrowser: '+navigator.userAgent+'\nScreen: '+screen.width+'x'+screen.height;
-    return {subject:'FixerTools: '+t,body:body};
-  }
-  $('send').addEventListener('click',function(){
-    var d=build();if(!d)return;
-    location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(d.subject)+'&body='+encodeURIComponent(d.body);
-    flash('Opening your email app… If nothing opens, use “Copy message” and send it to '+MAIL+'.');
-  });
-  $('copyMsg').addEventListener('click',function(){
-    var d=build();if(!d)return;
-    copy('To: '+MAIL+'\nSubject: '+d.subject+'\n\n'+d.body,function(){flash('Message copied. Paste it into any email app and send it to '+MAIL+'.')});
-  });
-})();
-</script>
+<script src="/assets/js/contact-inline-1.js"></script>
+<script src="/assets/js/contact-inline-2.js"></script>
 </body>
 </html>

@@ -110,8 +110,8 @@
         Case sensitive
       </label>
     </div>
-    <button class="primary-btn" onclick="removeDuplicates()">Remove Duplicates</button>
-    <button class="secondary-btn" onclick="resetText()">Reset</button>
+    <button class="primary-btn" data-ft-click="removeDuplicates">Remove Duplicates</button>
+    <button class="secondary-btn" data-ft-click="resetText">Reset</button>
     <div class="result-area" id="remove-result">
       <!-- Result will be inserted here -->
     </div>
@@ -170,71 +170,8 @@
 <nav class="side-links"><a href="/privacy-policy">Privacy Policy</a><a href="/terms-and-conditions">Terms &amp; Conditions</a><a href="/disclaimer">Disclaimer</a><a href="/cookie-policy">Cookie Policy</a></nav>
 </div>
 </aside>
-<script>
-(function(){
-  var $=function(i){return document.getElementById(i)};
-  var mb=document.getElementById('menuBtn'),sb=document.getElementById('sidebar');
-  function side(on){document.body.classList.toggle('side-open',on);sb.setAttribute('aria-hidden',String(!on));mb.setAttribute('aria-expanded',String(on));if(!on)mb.focus();}
-  mb.addEventListener('click',function(){side(true)});document.getElementById('sideClose').addEventListener('click',function(){side(false)});document.getElementById('overlay').addEventListener('click',function(){side(false)});
-  sb.addEventListener('click',function(e){if(e.target.closest('a'))side(false)});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('side-open'))side(false)});
-  document.getElementById('year').textContent=new Date().getFullYear();
-})();
-</script>
-<script>
-function removeDuplicates() {
-  var input = document.getElementById('text-input').value;
-  var caseSensitive = document.getElementById('case-sensitive').checked;
-  
-  if (!input || input.trim() === '') {
-    showError('Please enter some text.');
-    return;
-  }
-  
-  var lines = input.split('\n');
-  var uniqueLines = [];
-  var seen = new Set();
-  
-  lines.forEach(function(line) {
-    var key = caseSensitive ? line : line.toLowerCase();
-    if (!seen.has(key)) {
-      seen.add(key);
-      uniqueLines.push(line);
-    }
-  });
-  
-  var result = uniqueLines.join('\n');
-  
-  var resultHtml = '<div class="result-box"><h3>Unique Text</h3>';
-  resultHtml += '<p><strong>Original lines:</strong> ' + lines.length + '</p>';
-  resultHtml += '<p><strong>Unique lines:</strong> ' + uniqueLines.length + '</p>';
-  resultHtml += '<p><strong>Removed:</strong> ' + (lines.length - uniqueLines.length) + '</p>';
-  resultHtml += '<p><strong>Result:</strong></p>';
-  resultHtml += '<pre id="unique-result" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>';
-  resultHtml += '<p class="sub-text">Duplicate lines removed successfully</p></div>';
-  
-  document.getElementById('remove-result').innerHTML = resultHtml;
-  document.getElementById('unique-result').textContent = result;
-  showSuccess('Duplicates removed successfully.');
-}
-
-function resetText() {
-  document.getElementById('text-input').value = '';
-  document.getElementById('case-sensitive').checked = true;
-  document.getElementById('remove-result').innerHTML = '';
-  showSuccess('Form reset.');
-}
-
-function showError(msg) {
-  alert('Error: ' + msg);
-}
-
-function showSuccess(msg) {
-  var result = document.getElementById('remove-result');
-  if (result) {
-    result.style.color = '#2ecc71';
-  }
-}
-</script>
+<script src="/assets/js/duplicate-text-remover-inline-1.js"></script>
+<script src="/assets/js/duplicate-text-remover-inline-2.js"></script>
+<script src="/assets/js/legacy-actions.js"></script>
 </body>
 </html>

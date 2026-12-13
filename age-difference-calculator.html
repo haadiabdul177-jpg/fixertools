@@ -143,8 +143,8 @@
       <label for="person2-dob">Date of Birth</label>
       <input type="date" id="person2-dob">
     </div></div>
-    <button class="primary-btn" onclick="calculateAgeDifference()">Calculate Difference</button>
-    <button class="secondary-btn" onclick="resetAgeDifference()">Reset</button>
+    <button class="primary-btn" data-ft-click="calculateAgeDifference">Calculate Difference</button>
+    <button class="secondary-btn" data-ft-click="resetAgeDifference">Reset</button>
     <div class="result-area" id="age-difference-result">
       <!-- Result will be inserted here -->
     </div>
@@ -217,62 +217,8 @@
 <nav class="side-links"><a href="/privacy-policy">Privacy Policy</a><a href="/terms-and-conditions">Terms &amp; Conditions</a><a href="/disclaimer">Disclaimer</a><a href="/cookie-policy">Cookie Policy</a></nav>
 </div>
 </aside>
-<script>
-(function(){
-  var $=function(i){return document.getElementById(i)};
-  var mb=document.getElementById('menuBtn'),sb=document.getElementById('sidebar');
-  function side(on){document.body.classList.toggle('side-open',on);sb.setAttribute('aria-hidden',String(!on));mb.setAttribute('aria-expanded',String(on));if(!on)mb.focus();}
-  mb.addEventListener('click',function(){side(true)});document.getElementById('sideClose').addEventListener('click',function(){side(false)});document.getElementById('overlay').addEventListener('click',function(){side(false)});
-  sb.addEventListener('click',function(e){if(e.target.closest('a'))side(false)});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('side-open'))side(false)});
-  document.getElementById('year').textContent=new Date().getFullYear();
-})();
-</script>
-<script>
-function calculateAgeDifference() {
-  var dob1 = new Date(document.getElementById('person1-dob').value);
-  var dob2 = new Date(document.getElementById('person2-dob').value);
-  var name1 = document.getElementById('person1-name').value || 'Person 1';
-  var name2 = document.getElementById('person2-name').value || 'Person 2';
-  
-  if (Number.isNaN(dob1.getTime()) || Number.isNaN(dob2.getTime())) {
-    showError('Please enter both dates of birth.');
-    return;
-  }
-  
-  var msDiff = Math.abs(dob2 - dob1);
-  var years = Math.floor(msDiff / (1000 * 60 * 60 * 24 * 365.25));
-  var months = Math.floor((msDiff % (1000 * 60 * 60 * 24 * 365.25)) / (1000 * 60 * 60 * 24 * 30.44));
-  var days = Math.floor((msDiff % (1000 * 60 * 60 * 24 * 30.44)) / (1000 * 60 * 60 * 24));
-  
-  var resultHtml = '<div class="result-box"><h3>' + (years > 0 ? years + ' years ' : '') + (months > 0 ? months + ' months ' : '') + days + ' days</h3>';
-  resultHtml += '<p class="sub-text">Age difference between ' + name1 + ' and ' + name2 + '</p>';
-  resultHtml += '<div class="details">' + (dob1 > dob2 ? name1 + ' is older' : name2 + ' is older') + '</div></div>';
-  
-  document.getElementById('age-difference-result').innerHTML = resultHtml;
-  showSuccess('Age difference calculated successfully.');
-}
-
-function resetAgeDifference() {
-  document.getElementById('age-difference-result').innerHTML = '';
-  document.getElementById('person1-name').value = '';
-  document.getElementById('person1-dob').value = '';
-  document.getElementById('person2-name').value = '';
-  document.getElementById('person2-dob').value = '';
-  showSuccess('Form reset.');
-}
-
-function showError(msg) {
-  alert('Error: ' + msg);
-}
-
-function showSuccess(msg) {
-  // Simple success feedback
-  var result = document.getElementById('age-difference-result');
-  if (result) {
-    result.style.color = '#2ecc71';
-  }
-}
-</script>
+<script src="/assets/js/age-difference-calculator-inline-1.js"></script>
+<script src="/assets/js/age-difference-calculator-inline-2.js"></script>
+<script src="/assets/js/legacy-actions.js"></script>
 </body>
 </html>

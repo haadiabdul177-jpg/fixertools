@@ -109,8 +109,8 @@
       <label for="new-value">New Value</label>
       <input type="number" id="new-value" placeholder="Enter new value">
     </div></div>
-    <button class="primary-btn" onclick="calculatePercentage()">Calculate Change</button>
-    <button class="secondary-btn" onclick="resetPercentage()">Reset</button>
+    <button class="primary-btn" data-ft-click="calculatePercentage">Calculate Change</button>
+    <button class="secondary-btn" data-ft-click="resetPercentage">Reset</button>
     <div class="result-area" id="percentage-result">
       <!-- Result will be inserted here -->
     </div>
@@ -160,56 +160,8 @@
 <nav class="side-links"><a href="/privacy-policy">Privacy Policy</a><a href="/terms-and-conditions">Terms &amp; Conditions</a><a href="/disclaimer">Disclaimer</a><a href="/cookie-policy">Cookie Policy</a></nav>
 </div>
 </aside>
-<script>
-(function(){
-  var $=function(i){return document.getElementById(i)};
-  var mb=document.getElementById('menuBtn'),sb=document.getElementById('sidebar');
-  function side(on){document.body.classList.toggle('side-open',on);sb.setAttribute('aria-hidden',String(!on));mb.setAttribute('aria-expanded',String(on));if(!on)mb.focus();}
-  mb.addEventListener('click',function(){side(true)});document.getElementById('sideClose').addEventListener('click',function(){side(false)});document.getElementById('overlay').addEventListener('click',function(){side(false)});
-  sb.addEventListener('click',function(e){if(e.target.closest('a'))side(false)});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('side-open'))side(false)});
-  document.getElementById('year').textContent=new Date().getFullYear();
-})();
-</script>
-<script>
-function calculatePercentage() {
-  var original = parseFloat(document.getElementById('original-value').value);
-  var newVal = parseFloat(document.getElementById('new-value').value);
-  
-  if (isNaN(original) || isNaN(newVal) || original === 0) {
-    showError('Please enter valid values (original cannot be 0).');
-    return;
-  }
-  
-  var change = ((newVal - original) / original) * 100;
-  var absChange = Math.abs(change);
-  
-  var resultHtml = '<div class="result-box"><h3>' + (change >= 0 ? 'Increase' : 'Decrease') + '</h3>';
-  resultHtml += '<p>' + absChange.toFixed(2) + '% ' + (change >= 0 ? 'increase' : 'decrease') + '</p>';
-  resultHtml += '<p>From: ' + original.toFixed(2) + ' To: ' + newVal.toFixed(2) + '</p>';
-  resultHtml += '<p class="sub-text">Percentage change calculation</p></div>';
-  
-  document.getElementById('percentage-result').innerHTML = resultHtml;
-  showSuccess('Percentage change calculated successfully.');
-}
-
-function resetPercentage() {
-  document.getElementById('percentage-result').innerHTML = '';
-  document.getElementById('original-value').value = '';
-  document.getElementById('new-value').value = '';
-  showSuccess('Form reset.');
-}
-
-function showError(msg) {
-  alert('Error: ' + msg);
-}
-
-function showSuccess(msg) {
-  var result = document.getElementById('percentage-result');
-  if (result) {
-    result.style.color = '#2ecc71';
-  }
-}
-</script>
+<script src="/assets/js/percentage-increase-calculator-inline-1.js"></script>
+<script src="/assets/js/percentage-increase-calculator-inline-2.js"></script>
+<script src="/assets/js/legacy-actions.js"></script>
 </body>
 </html>

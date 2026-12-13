@@ -118,8 +118,8 @@
         Collapse duplicate spaces
       </label>
     </div>
-    <button class="primary-btn" onclick="cleanText()">Clean Text</button>
-    <button class="secondary-btn" onclick="resetText()">Reset</button>
+    <button class="primary-btn" data-ft-click="cleanText">Clean Text</button>
+    <button class="secondary-btn" data-ft-click="resetText">Reset</button>
     <div class="result-area" id="clean-result">
       <!-- Result will be inserted here -->
     </div>
@@ -168,69 +168,8 @@
 <nav class="side-links"><a href="/privacy-policy">Privacy Policy</a><a href="/terms-and-conditions">Terms &amp; Conditions</a><a href="/disclaimer">Disclaimer</a><a href="/cookie-policy">Cookie Policy</a></nav>
 </div>
 </aside>
-<script>
-(function(){
-  var $=function(i){return document.getElementById(i)};
-  var mb=document.getElementById('menuBtn'),sb=document.getElementById('sidebar');
-  function side(on){document.body.classList.toggle('side-open',on);sb.setAttribute('aria-hidden',String(!on));mb.setAttribute('aria-expanded',String(on));if(!on)mb.focus();}
-  mb.addEventListener('click',function(){side(true)});document.getElementById('sideClose').addEventListener('click',function(){side(false)});document.getElementById('overlay').addEventListener('click',function(){side(false)});
-  sb.addEventListener('click',function(e){if(e.target.closest('a'))side(false)});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('side-open'))side(false)});
-  document.getElementById('year').textContent=new Date().getFullYear();
-})();
-</script>
-<script>
-function cleanText() {
-  var input = document.getElementById('text-input').value;
-  var removeLeading = document.getElementById('remove-leading').checked;
-  var removeTrailing = document.getElementById('remove-trailing').checked;
-  var collapseDuplicates = document.getElementById('collapse-duplicates').checked;
-  
-  if (!input || input.trim() === '') {
-    showError('Please enter some text.');
-    return;
-  }
-  
-  var result = input;
-  
-  if (removeLeading) {
-    result = result.replace(/^\s+/, '');
-  }
-  if (removeTrailing) {
-    result = result.replace(/\s+$/, '');
-  }
-  if (collapseDuplicates) {
-    result = result.replace(/\s+/g, ' ');
-  }
-  
-  var resultHtml = '<div class="result-box"><h3>Cleaned Text</h3>';
-  resultHtml += '<p><strong>Original:</strong> ' + input + '</p>';
-  resultHtml += '<p><strong>Cleaned:</strong> ' + result + '</p>';
-  resultHtml += '<p class="sub-text">Extra spaces removed successfully</p></div>';
-  
-  document.getElementById('clean-result').innerHTML = resultHtml;
-  showSuccess('Text cleaned successfully.');
-}
-
-function resetText() {
-  document.getElementById('text-input').value = '';
-  document.getElementById('remove-leading').checked = true;
-  document.getElementById('remove-trailing').checked = true;
-  document.getElementById('collapse-duplicates').checked = true;
-  document.getElementById('clean-result').innerHTML = '';
-  showSuccess('Form reset.');
-}
-
-function showError(msg) {
-  alert('Error: ' + msg);
-}
-
-function showSuccess(msg) {
-  var result = document.getElementById('clean-result');
-  if (result) {
-    result.style.color = '#2ecc71';
-  }
-}
-</script>
+<script src="/assets/js/remove-extra-spaces-inline-1.js"></script>
+<script src="/assets/js/remove-extra-spaces-inline-2.js"></script>
+<script src="/assets/js/legacy-actions.js"></script>
 </body>
 </html>

@@ -130,29 +130,7 @@
 <nav class="side-links"><a href="/privacy-policy">Privacy Policy</a><a href="/terms-and-conditions">Terms &amp; Conditions</a><a href="/disclaimer">Disclaimer</a><a href="/cookie-policy">Cookie Policy</a></nav>
 </div>
 </aside>
-<script>
-(function(){
-  var $=function(i){return document.getElementById(i)};
-  var mb=$('menuBtn'),sb=$('sidebar');
-  function side(on){document.body.classList.toggle('side-open',on);sb.setAttribute('aria-hidden',String(!on));mb.setAttribute('aria-expanded',String(on));if(!on)mb.focus();}
-  mb.addEventListener('click',function(){side(true)});$('sideClose').addEventListener('click',function(){side(false)});$('overlay').addEventListener('click',function(){side(false)});
-  sb.addEventListener('click',function(e){if(e.target.closest('a'))side(false)});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('side-open'))side(false)});
-  $('year').textContent=new Date().getFullYear();
-})();
-</script>
-<script>
-(function(){
-  var toc=document.getElementById('toc'),links=[].slice.call(toc.querySelectorAll('a'));
-  var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});
-  function mark(id){links.forEach(function(a){var on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);
-    if(on&&toc.scrollWidth>toc.clientWidth&&getComputedStyle(toc).flexDirection==='row'){toc.scrollTo({left:a.offsetLeft-20,behavior:'smooth'})}})}
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)mark(e.target.id)})},{rootMargin:'-20% 0px -70% 0px'});
-    secs.forEach(function(s){io.observe(s)});
-  }
-  mark('overview');
-})();
-</script>
+<script src="/assets/js/privacy-policy-inline-1.js"></script>
+<script src="/assets/js/privacy-policy-inline-2.js"></script>
 </body>
 </html>
