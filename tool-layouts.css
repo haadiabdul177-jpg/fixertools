@@ -1794,114 +1794,109 @@ body[data-page="youtube-thumbnail-downloader"] .steps li{font-size:14px}
 @media(max-width:560px){body[data-page="youtube-thumbnail-downloader"] .steps{grid-template-columns:1fr}body[data-page="youtube-thumbnail-downloader"] .ytd-form .primary,body[data-page="youtube-thumbnail-downloader"] .ytd-form .secondary{flex:1 1 100%}body[data-page="youtube-thumbnail-downloader"] .ytd-grid{grid-template-columns:1fr}}
 
 
-/* YouTube Thumbnail Downloader: restore readable contrast in dynamically-created result cards.
-   Scoped to this tool only; keeps the existing page theme and layout intact. */
-body[data-page="youtube-thumbnail-downloader"] main#main-content .ytd-result {
-  color:#18324d!important;
+
+/* YouTube Thumbnail Downloader: improve text contrast while retaining its original dark theme and card design. */
+html body[data-page="youtube-thumbnail-downloader"] main#main-content .ytd-result {
+  color:#eaf2fb!important;
+  background:linear-gradient(145deg,#111e34,#0c1729)!important;
+  border-color:#263c57!important;
 }
-body[data-page="youtube-thumbnail-downloader"] main#main-content .ytd-result .ytd-vid,
-body[data-page="youtube-thumbnail-downloader"] main#main-content .ytd-result .ytd-missing {
-  color:#52677f!important;
+html body[data-page="youtube-thumbnail-downloader"] main#main-content .ytd-result .ytd-vid,
+html body[data-page="youtube-thumbnail-downloader"] main#main-content .ytd-result .ytd-missing {
+  color:#b9c8da!important;
 }
-body[data-page="youtube-thumbnail-downloader"] main#main-content .ytd-result .ytd-vid b {
-  color:#18324d!important;
+html body[data-page="youtube-thumbnail-downloader"] main#main-content .ytd-result .ytd-vid b {
+  color:#f2f7ff!important;
 }
-body[data-page="youtube-thumbnail-downloader"] main#main-content .ytd-grid {
+html body[data-page="youtube-thumbnail-downloader"] main#main-content .ytd-grid {
   grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));
   align-items:start;
 }
-body[data-page="youtube-thumbnail-downloader"] main#main-content .ytd-card {
+html body[data-page="youtube-thumbnail-downloader"] main#main-content .ytd-card {
   min-width:0;
   overflow:hidden;
   display:flex;
   flex-direction:column;
   gap:0;
-  padding:12px;
-  border:1px solid #dce5ef;
-  border-radius:13px;
-  background:#fff!important;
-  color:#18324d!important;
-  box-shadow:0 3px 12px rgba(29,58,91,.045);
+  padding:0;
+  border:1px solid #2b405b!important;
+  border-radius:16px;
+  background:linear-gradient(150deg,#172740,#101d31)!important;
+  color:#eaf3fc!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.13);
 }
-body[data-page="youtube-thumbnail-downloader"] main#main-content .ytd-card img {
+html body[data-page="youtube-thumbnail-downloader"] main#main-content .ytd-card img {
   display:block;
   width:100%;
   height:auto;
   aspect-ratio:16/9;
   object-fit:contain;
-  background:#f1f5f9;
-  border:1px solid #e5ebf2;
-  border-radius:8px;
+  background:#07101e;
+  border-radius:0;
 }
-body[data-page="youtube-thumbnail-downloader"] main#main-content .ytd-info {
+html body[data-page="youtube-thumbnail-downloader"] main#main-content .ytd-info {
   min-width:0;
   display:grid;
   grid-template-columns:minmax(0,1fr) auto;
   align-items:center;
   gap:10px;
-  padding:12px 2px 2px;
-  color:#18324d!important;
+  padding:14px;
+  color:#eaf3fc!important;
 }
-body[data-page="youtube-thumbnail-downloader"] main#main-content .ytd-size {
+html body[data-page="youtube-thumbnail-downloader"] main#main-content .ytd-size {
   min-width:0;
   display:flex;
   flex-wrap:wrap;
   align-items:center;
   gap:6px;
-  color:#18324d!important;
+  color:#f1f6fc!important;
   font-size:14px;
   line-height:1.45;
-  font-weight:750;
+  font-weight:800;
   overflow-wrap:anywhere;
 }
-body[data-page="youtube-thumbnail-downloader"] main#main-content .ytd-tag {
+html body[data-page="youtube-thumbnail-downloader"] main#main-content .ytd-tag {
   display:inline-flex;
   align-items:center;
-  border:1px solid #bfdbfe;
+  border:1px solid #4de4ce55;
   border-radius:999px;
-  padding:2px 8px;
-  background:#eff6ff!important;
-  color:#1d4ed8!important;
+  padding:3px 8px;
+  background:#4de4ce18!important;
+  color:#8af0df!important;
   font-size:11px;
   font-weight:750;
 }
-body[data-page="youtube-thumbnail-downloader"] main#main-content .ytd-info .btn.main {
-  min-height:38px;
+html body[data-page="youtube-thumbnail-downloader"] main#main-content .ytd-info .btn.main {
+  min-height:39px;
   padding:8px 13px;
-  border:1px solid #2f70c9;
-  border-radius:8px;
-  background:#3978d8!important;
-  color:#fff!important;
+  border:0;
+  border-radius:10px;
+  background:linear-gradient(110deg,#4de4ce,#82d8f1)!important;
+  color:#09202b!important;
   font-size:13px;
-  font-weight:700;
+  font-weight:850;
   line-height:1.25;
   white-space:nowrap;
   box-shadow:none;
 }
-body[data-page="youtube-thumbnail-downloader"] main#main-content .ytd-info .btn.main:hover {
-  background:#285fae!important;
-}
-body[data-page="youtube-thumbnail-downloader"] main#main-content .ytd-status {
+html body[data-page="youtube-thumbnail-downloader"] main#main-content .ytd-status {
   grid-column:1/-1;
   min-height:18px;
   margin:0;
-  color:#52677f!important;
+  color:#b9c8da!important;
   font-size:12px;
   line-height:1.45;
   overflow-wrap:anywhere;
 }
-body[data-page="youtube-thumbnail-downloader"] main#main-content .ytd-status.ok {color:#167044!important}
-body[data-page="youtube-thumbnail-downloader"] main#main-content .ytd-status.err {color:#b42318!important}
-body[data-page="youtube-thumbnail-downloader"] main#main-content .ytd-status.warn {color:#925b08!important}
-body[data-page="youtube-thumbnail-downloader"] main#main-content .ytd-result .btn {
-  color:#36516d;
-}
+html body[data-page="youtube-thumbnail-downloader"] main#main-content .ytd-status.ok {color:#8ce7cf!important}
+html body[data-page="youtube-thumbnail-downloader"] main#main-content .ytd-status.err {color:#ff9da5!important}
+html body[data-page="youtube-thumbnail-downloader"] main#main-content .ytd-status.warn {color:#f3d69a!important}
 @media(max-width:560px) {
-  body[data-page="youtube-thumbnail-downloader"] main#main-content .ytd-grid {
+  html body[data-page="youtube-thumbnail-downloader"] main#main-content .ytd-grid {
     grid-template-columns:minmax(0,1fr);
     gap:12px;
   }
-  body[data-page="youtube-thumbnail-downloader"] main#main-content .ytd-info {
+  html body[data-page="youtube-thumbnail-downloader"] main#main-content .ytd-info {
     grid-template-columns:minmax(0,1fr) auto;
     gap:8px;
   }
