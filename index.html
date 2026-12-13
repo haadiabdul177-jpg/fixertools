@@ -218,12 +218,12 @@
     const built=fromData(window.FIXERTOOLS);
     if(built){
       TOOLS=built.list;const wrap=document.querySelector('.filters');wrap.replaceChildren();
-      [['All','All tools']].concat(built.names.filter(n=>!['Converters','Other Tools'].includes(n)&&TOOLS.some(t=>t.cat===n)).map(n=>[n,n])).forEach(([k,label])=>{const b=document.createElement('button');b.type='button';b.className='filter';b.dataset.filter=k;b.textContent=label;b.addEventListener('click',()=>setFilter(k));wrap.append(b)});
+      [['All','All tools']].concat(built.names.filter(n=>TOOLS.some(t=>t.cat===n)).map(n=>[n,n])).forEach(([k,label])=>{const b=document.createElement('button');b.type='button';b.className='filter';b.dataset.filter=k;b.textContent=label;b.addEventListener('click',()=>setFilter(k));wrap.append(b)});
       topIn.placeholder='Search '+TOOLS.length+' tools: age, QR, JSON, BMI, PDF...';
     }else TOOLS=fromPage();
     document.querySelectorAll('[data-jump]').forEach(link=>link.addEventListener('click',()=>setFilter(link.dataset.jump)));
     document.querySelectorAll('[data-count]').forEach(el=>{const k=el.dataset.count,n=TOOLS.filter(t=>t.cat===k).length;el.textContent=n+(n===1?' tool':' tools')});
-    document.querySelectorAll('.feature').forEach(el=>{if(['Converters','Other Tools'].includes(el.dataset.jump))el.hidden=true;else{const n=TOOLS.filter(t=>t.cat===el.dataset.jump).length;el.querySelector('[data-count]').textContent=n+' tools'}});
+    document.querySelectorAll('.feature').forEach(el=>{const n=TOOLS.filter(t=>t.cat===el.dataset.jump).length;el.hidden=n===0;const count=el.querySelector('[data-count]');if(count)count.textContent=n+(n===1?' tool':' tools')});
     setFilter('All');
     document.querySelectorAll('.library-view').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.view;document.querySelectorAll('.library-view').forEach(x=>{const on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on))});render()}));
   }
