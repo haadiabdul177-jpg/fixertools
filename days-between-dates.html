@@ -85,6 +85,7 @@
 }
 </script>
 <link rel="stylesheet" href="/tool-standard.css?v=20261213">
+<link rel="stylesheet" href="/bmi-tool-template.css?v=20261213">
 </head>
 <body data-page="days-between-dates">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -108,14 +109,14 @@
 <div class="calculator-container">
   <div class="calculator-card">
     <h2>Calculate Days Between</h2>
-    <div class="input-group">
+    <div class="fields"><div class="input-group">
       <label for="start-date">Start Date</label>
       <input type="date" id="start-date">
     </div>
     <div class="input-group">
       <label for="end-date">End Date</label>
       <input type="date" id="end-date">
-    </div>
+    </div></div>
     <button class="primary-btn" onclick="calculateDays()">Calculate Days</button>
     <button class="secondary-btn" onclick="resetDays()">Reset</button>
     <div class="result-area" id="days-result">
