@@ -1,0 +1,364 @@
+/* Exact BMI Calculator visual system for the 12 explicitly selected tool pages.
+   Presentation only. Existing page copy, tool controls, IDs, scripts and SEO content stay intact. */
+:where(body[data-page="age-calculator"],body[data-page="age-difference-calculator"],body[data-page="discount-calculator"],body[data-page="tip-calculator"],body[data-page="time-calculator"],body[data-page="days-between-dates"],body[data-page="percentage-increase-calculator"],body[data-page="text-reverser"],body[data-page="remove-extra-spaces"],body[data-page="duplicate-text-remover"],body[data-page="word-character-counter"],body[data-page="json-formatter"]){--pc-blue:#3978d8;--pc-teal:#159b8c;--pc-ink:#18324d;--pc-muted:#718198}
+body[data-page="age-calculator"] main.narrow,
+body[data-page="age-difference-calculator"] main.narrow,
+body[data-page="discount-calculator"] main.narrow,
+body[data-page="tip-calculator"] main.narrow,
+body[data-page="time-calculator"] main.narrow,
+body[data-page="days-between-dates"] main.narrow,
+body[data-page="percentage-increase-calculator"] main.narrow,
+body[data-page="text-reverser"] main.narrow,
+body[data-page="remove-extra-spaces"] main.narrow,
+body[data-page="duplicate-text-remover"] main.narrow,
+body[data-page="word-character-counter"] main.narrow,
+body[data-page="json-formatter"] main.narrow{
+ box-sizing:border-box!important;display:block!important;width:min(900px,calc(100% - 40px))!important;max-width:900px!important;margin:0 auto!important;padding:20px 0 64px!important;text-align:left!important
+}
+body[data-page="age-calculator"] .crumbs,
+body[data-page="age-difference-calculator"] .crumbs,
+body[data-page="discount-calculator"] .crumbs,
+body[data-page="tip-calculator"] .crumbs,
+body[data-page="time-calculator"] .crumbs,
+body[data-page="days-between-dates"] .crumbs,
+body[data-page="percentage-increase-calculator"] .crumbs,
+body[data-page="text-reverser"] .crumbs,
+body[data-page="remove-extra-spaces"] .crumbs,
+body[data-page="duplicate-text-remover"] .crumbs,
+body[data-page="word-character-counter"] .crumbs,
+body[data-page="json-formatter"] .crumbs{
+ display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:9px!important;width:auto!important;min-height:0!important;margin:0 0 28px!important;padding:10px 2px 12px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#7c8b9b!important;font-size:13px!important;line-height:1.7!important;text-align:left!important
+}
+body[data-page="age-calculator"] .crumbs a,
+body[data-page="age-difference-calculator"] .crumbs a,
+body[data-page="discount-calculator"] .crumbs a,
+body[data-page="tip-calculator"] .crumbs a,
+body[data-page="time-calculator"] .crumbs a,
+body[data-page="days-between-dates"] .crumbs a,
+body[data-page="percentage-increase-calculator"] .crumbs a,
+body[data-page="text-reverser"] .crumbs a,
+body[data-page="remove-extra-spaces"] .crumbs a,
+body[data-page="duplicate-text-remover"] .crumbs a,
+body[data-page="word-character-counter"] .crumbs a,
+body[data-page="json-formatter"] .crumbs a{color:#159b8c!important;text-decoration:none!important}
+body[data-page="age-calculator"] .crumbs i,
+body[data-page="age-difference-calculator"] .crumbs i,
+body[data-page="discount-calculator"] .crumbs i,
+body[data-page="tip-calculator"] .crumbs i,
+body[data-page="time-calculator"] .crumbs i,
+body[data-page="days-between-dates"] .crumbs i,
+body[data-page="percentage-increase-calculator"] .crumbs i,
+body[data-page="text-reverser"] .crumbs i,
+body[data-page="remove-extra-spaces"] .crumbs i,
+body[data-page="duplicate-text-remover"] .crumbs i,
+body[data-page="word-character-counter"] .crumbs i,
+body[data-page="json-formatter"] .crumbs i{font-style:normal!important;color:#7c8b9b!important}
+body[data-page="age-calculator"] .crumbs b,
+body[data-page="age-difference-calculator"] .crumbs b,
+body[data-page="discount-calculator"] .crumbs b,
+body[data-page="tip-calculator"] .crumbs b,
+body[data-page="time-calculator"] .crumbs b,
+body[data-page="days-between-dates"] .crumbs b,
+body[data-page="percentage-increase-calculator"] .crumbs b,
+body[data-page="text-reverser"] .crumbs b,
+body[data-page="remove-extra-spaces"] .crumbs b,
+body[data-page="duplicate-text-remover"] .crumbs b,
+body[data-page="word-character-counter"] .crumbs b,
+body[data-page="json-formatter"] .crumbs b{color:#52677f!important;font-weight:750!important}
+
+/* BMI heading rhythm and typography, mapped to each page's existing title/description. */
+body[data-page="age-difference-calculator"] .page-header,
+body[data-page="discount-calculator"] .page-header,
+body[data-page="tip-calculator"] .page-header,
+body[data-page="time-calculator"] .page-header,
+body[data-page="days-between-dates"] .page-header,
+body[data-page="percentage-increase-calculator"] .page-header,
+body[data-page="text-reverser"] .page-header,
+body[data-page="remove-extra-spaces"] .page-header,
+body[data-page="duplicate-text-remover"] .page-header,
+body[data-page="word-character-counter"] .page-header{display:block!important;margin:0 0 27px!important;padding:0!important;text-align:left!important}
+body[data-page="age-difference-calculator"] .page-header h1,
+body[data-page="discount-calculator"] .page-header h1,
+body[data-page="tip-calculator"] .page-header h1,
+body[data-page="time-calculator"] .page-header h1,
+body[data-page="days-between-dates"] .page-header h1,
+body[data-page="percentage-increase-calculator"] .page-header h1,
+body[data-page="text-reverser"] .page-header h1,
+body[data-page="remove-extra-spaces"] .page-header h1,
+body[data-page="duplicate-text-remover"] .page-header h1,
+body[data-page="word-character-counter"] .page-header h1,
+body[data-page="age-calculator"] h1,
+body[data-page="json-formatter"] h1{
+ max-width:780px!important;margin:15px 0 10px!important;color:#18324d!important;font-size:clamp(32px,5vw,46px)!important;line-height:1.12!important;letter-spacing:-1.5px!important;font-weight:850!important;text-align:left!important
+}
+body[data-page="age-difference-calculator"] .sub-text,
+body[data-page="discount-calculator"] .sub-text,
+body[data-page="tip-calculator"] .sub-text,
+body[data-page="time-calculator"] .sub-text,
+body[data-page="days-between-dates"] .sub-text,
+body[data-page="percentage-increase-calculator"] .sub-text,
+body[data-page="text-reverser"] .sub-text,
+body[data-page="remove-extra-spaces"] .sub-text,
+body[data-page="duplicate-text-remover"] .sub-text,
+body[data-page="word-character-counter"] .sub-text,
+body[data-page="age-calculator"] .lead,
+body[data-page="json-formatter"] .lead{
+ max-width:680px!important;margin:0 0 27px!important;color:#6b7c91!important;font-size:15px!important;line-height:1.7!important;text-align:left!important
+}
+body[data-page="age-calculator"] .hero,
+body[data-page="age-calculator"] .hero-grid,
+body[data-page="json-formatter"] .hero{display:block!important;margin:0 0 25px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#18324d!important;box-shadow:none!important;overflow:visible!important}
+body[data-page="age-calculator"] .hero-grid>div:first-child{display:block!important}
+body[data-page="age-calculator"] .age-hero-highlights,
+body[data-page="age-calculator"] .balloons{display:none!important}
+body[data-page="age-calculator"] .age-birthday-badge,
+body[data-page="json-formatter"] .badge{
+ display:inline-flex!important;align-items:center!important;gap:8px!important;width:max-content!important;max-width:100%!important;min-height:0!important;margin:0!important;padding:7px 12px!important;border:1px solid #d9e9fb!important;border-radius:30px!important;background:#edf5ff!important;color:#3269b2!important;font-size:12px!important;font-weight:750!important;letter-spacing:0!important;box-shadow:none!important
+}
+body[data-page="age-calculator"] .age-birthday-badge i,
+body[data-page="json-formatter"] .badge i{width:7px!important;height:7px!important;flex:0 0 7px!important;border-radius:50%!important;background:#21a895!important;box-shadow:none!important}
+body[data-page="age-calculator"] h1 .grad,
+body[data-page="json-formatter"] h1 .grad{display:block!important;margin-top:7px!important;background:linear-gradient(100deg,#3978d8,#159b8c)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;font-size:.67em!important;letter-spacing:-.7px!important}
+
+/* BMI calculator card, field, button and result language. */
+body[data-page="age-difference-calculator"] .calculator-container,
+body[data-page="discount-calculator"] .calculator-container,
+body[data-page="tip-calculator"] .calculator-container,
+body[data-page="time-calculator"] .calculator-container,
+body[data-page="days-between-dates"] .calculator-container,
+body[data-page="percentage-increase-calculator"] .calculator-container,
+body[data-page="text-reverser"] .calculator-container,
+body[data-page="remove-extra-spaces"] .calculator-container,
+body[data-page="duplicate-text-remover"] .calculator-container,
+body[data-page="word-character-counter"] .calculator-container{margin:0 0 16px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+body[data-page="age-difference-calculator"] .calculator-card,
+body[data-page="discount-calculator"] .calculator-card,
+body[data-page="tip-calculator"] .calculator-card,
+body[data-page="time-calculator"] .calculator-card,
+body[data-page="days-between-dates"] .calculator-card,
+body[data-page="percentage-increase-calculator"] .calculator-card,
+body[data-page="text-reverser"] .calculator-card,
+body[data-page="remove-extra-spaces"] .calculator-card,
+body[data-page="duplicate-text-remover"] .calculator-card,
+body[data-page="word-character-counter"] .calculator-card,
+body[data-page="age-calculator"] .calc-card,
+body[data-page="json-formatter"] .ed{
+ position:relative!important;display:block!important;overflow:hidden!important;margin:0 0 16px!important;padding:22px 23px 20px!important;border:1px solid #e0e8f1!important;border-radius:17px!important;background:#fff!important;color:#18324d!important;box-shadow:0 5px 20px rgba(29,58,91,.045)!important;text-align:left!important
+}
+body[data-page="age-difference-calculator"] .calculator-card:before,
+body[data-page="discount-calculator"] .calculator-card:before,
+body[data-page="tip-calculator"] .calculator-card:before,
+body[data-page="time-calculator"] .calculator-card:before,
+body[data-page="days-between-dates"] .calculator-card:before,
+body[data-page="percentage-increase-calculator"] .calculator-card:before,
+body[data-page="text-reverser"] .calculator-card:before,
+body[data-page="remove-extra-spaces"] .calculator-card:before,
+body[data-page="duplicate-text-remover"] .calculator-card:before,
+body[data-page="word-character-counter"] .calculator-card:before,
+body[data-page="age-calculator"] .calc-card:before,
+body[data-page="json-formatter"] .ed:before{
+ content:""!important;position:absolute!important;inset:0 auto 0 0!important;width:3px!important;background:linear-gradient(180deg,#3978d8,#20a895)!important;opacity:.8!important;pointer-events:none!important
+}
+body[data-page="age-difference-calculator"] .calculator-card h2,
+body[data-page="discount-calculator"] .calculator-card h2,
+body[data-page="tip-calculator"] .calculator-card h2,
+body[data-page="time-calculator"] .calculator-card h2,
+body[data-page="days-between-dates"] .calculator-card h2,
+body[data-page="percentage-increase-calculator"] .calculator-card h2,
+body[data-page="text-reverser"] .calculator-card h2,
+body[data-page="remove-extra-spaces"] .calculator-card h2,
+body[data-page="duplicate-text-remover"] .calculator-card h2,
+body[data-page="word-character-counter"] .calculator-card h2,
+body[data-page="age-calculator"] .age-form-heading h2{
+ display:flex!important;align-items:center!important;gap:11px!important;margin:0 0 8px!important;color:#203b57!important;font-size:17px!important;line-height:1.35!important;font-weight:800!important;letter-spacing:-.25px!important
+}
+body[data-page="age-difference-calculator"] .calculator-card h2:before,
+body[data-page="discount-calculator"] .calculator-card h2:before,
+body[data-page="tip-calculator"] .calculator-card h2:before,
+body[data-page="time-calculator"] .calculator-card h2:before,
+body[data-page="days-between-dates"] .calculator-card h2:before,
+body[data-page="percentage-increase-calculator"] .calculator-card h2:before,
+body[data-page="text-reverser"] .calculator-card h2:before,
+body[data-page="remove-extra-spaces"] .calculator-card h2:before,
+body[data-page="duplicate-text-remover"] .calculator-card h2:before,
+body[data-page="word-character-counter"] .calculator-card h2:before,
+body[data-page="age-calculator"] .age-form-heading h2:before{
+ content:"1"!important;display:grid!important;place-items:center!important;flex:0 0 32px!important;width:32px!important;height:32px!important;border:1px solid #d8e8fb!important;border-radius:10px!important;background:linear-gradient(145deg,#edf5ff,#eaf8f5)!important;color:#3474c4!important;font-size:13px!important;font-weight:850!important
+}
+body[data-page="age-difference-calculator"] .calculator-card .input-group,
+body[data-page="discount-calculator"] .calculator-card .input-group,
+body[data-page="tip-calculator"] .calculator-card .input-group,
+body[data-page="time-calculator"] .calculator-card .input-group,
+body[data-page="days-between-dates"] .calculator-card .input-group,
+body[data-page="percentage-increase-calculator"] .calculator-card .input-group,
+body[data-page="text-reverser"] .calculator-card .input-group,
+body[data-page="remove-extra-spaces"] .calculator-card .input-group,
+body[data-page="duplicate-text-remover"] .calculator-card .input-group,
+body[data-page="word-character-counter"] .calculator-card .input-group{margin:0 0 14px!important;min-width:0!important}
+body[data-page="age-difference-calculator"] .calculator-card label,
+body[data-page="discount-calculator"] .calculator-card label,
+body[data-page="tip-calculator"] .calculator-card label,
+body[data-page="time-calculator"] .calculator-card label,
+body[data-page="days-between-dates"] .calculator-card label,
+body[data-page="percentage-increase-calculator"] .calculator-card label,
+body[data-page="text-reverser"] .calculator-card label,
+body[data-page="remove-extra-spaces"] .calculator-card label,
+body[data-page="duplicate-text-remover"] .calculator-card label,
+body[data-page="word-character-counter"] .calculator-card label,
+body[data-page="age-calculator"] .calc-card .field label{
+ display:block!important;margin:0 0 7px!important;color:#52677f!important;font-size:12px!important;font-weight:750!important
+}
+body[data-page="age-difference-calculator"] .calculator-card input:not([type=checkbox]),
+body[data-page="discount-calculator"] .calculator-card input:not([type=checkbox]),
+body[data-page="tip-calculator"] .calculator-card input:not([type=checkbox]),
+body[data-page="time-calculator"] .calculator-card input:not([type=checkbox]),
+body[data-page="days-between-dates"] .calculator-card input:not([type=checkbox]),
+body[data-page="percentage-increase-calculator"] .calculator-card input:not([type=checkbox]),
+body[data-page="text-reverser"] .calculator-card textarea,
+body[data-page="remove-extra-spaces"] .calculator-card textarea,
+body[data-page="duplicate-text-remover"] .calculator-card textarea,
+body[data-page="word-character-counter"] .calculator-card textarea,
+body[data-page="age-calculator"] .calc-card .input,
+body[data-page="age-calculator"] .calc-card select{
+ box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:49px!important;padding:10px 13px!important;border:1px solid #dce5ef!important;border-radius:11px!important;background:#f8fafd!important;color:#203b57!important;box-shadow:none!important;font:600 15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important
+}
+body[data-page="age-difference-calculator"] .calculator-card input:focus,
+body[data-page="discount-calculator"] .calculator-card input:focus,
+body[data-page="tip-calculator"] .calculator-card input:focus,
+body[data-page="time-calculator"] .calculator-card input:focus,
+body[data-page="days-between-dates"] .calculator-card input:focus,
+body[data-page="percentage-increase-calculator"] .calculator-card input:focus,
+body[data-page="text-reverser"] .calculator-card textarea:focus,
+body[data-page="remove-extra-spaces"] .calculator-card textarea:focus,
+body[data-page="duplicate-text-remover"] .calculator-card textarea:focus,
+body[data-page="word-character-counter"] .calculator-card textarea:focus,
+body[data-page="age-calculator"] .calc-card .input:focus-within{
+ border-color:#78a5df!important;background:#fff!important;outline:0!important;box-shadow:0 0 0 3px rgba(57,120,216,.11)!important
+}
+body[data-page="age-difference-calculator"] .calculator-card .primary-btn,
+body[data-page="discount-calculator"] .calculator-card .primary-btn,
+body[data-page="tip-calculator"] .calculator-card .primary-btn,
+body[data-page="time-calculator"] .calculator-card .primary-btn,
+body[data-page="days-between-dates"] .calculator-card .primary-btn,
+body[data-page="percentage-increase-calculator"] .calculator-card .primary-btn,
+body[data-page="text-reverser"] .calculator-card .primary-btn,
+body[data-page="remove-extra-spaces"] .calculator-card .primary-btn,
+body[data-page="duplicate-text-remover"] .calculator-card .primary-btn,
+body[data-page="word-character-counter"] .calculator-card .primary-btn,
+body[data-page="age-calculator"] .calc-card .btn-primary{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:43px!important;margin:18px 8px 0 0!important;padding:10px 17px!important;border:1px solid transparent!important;border-radius:10px!important;background:linear-gradient(135deg,#3978d8,#159b8c)!important;color:#fff!important;font-size:13px!important;font-weight:750!important;box-shadow:0 6px 15px rgba(57,120,216,.15)!important;cursor:pointer!important
+}
+body[data-page="age-difference-calculator"] .calculator-card .secondary-btn,
+body[data-page="discount-calculator"] .calculator-card .secondary-btn,
+body[data-page="tip-calculator"] .calculator-card .secondary-btn,
+body[data-page="time-calculator"] .calculator-card .secondary-btn,
+body[data-page="days-between-dates"] .calculator-card .secondary-btn,
+body[data-page="percentage-increase-calculator"] .calculator-card .secondary-btn,
+body[data-page="text-reverser"] .calculator-card .secondary-btn,
+body[data-page="remove-extra-spaces"] .calculator-card .secondary-btn,
+body[data-page="duplicate-text-remover"] .calculator-card .secondary-btn,
+body[data-page="word-character-counter"] .calculator-card .secondary-btn,
+body[data-page="age-calculator"] .calc-card .btn-ghost{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:43px!important;margin:18px 8px 0 0!important;padding:10px 17px!important;border:1px solid #dce5ef!important;border-radius:10px!important;background:#fff!important;color:#52677f!important;font-size:13px!important;font-weight:750!important;cursor:pointer!important
+}
+body[data-page="age-difference-calculator"] .result-area,
+body[data-page="discount-calculator"] .result-area,
+body[data-page="tip-calculator"] .result-area,
+body[data-page="time-calculator"] .result-area,
+body[data-page="days-between-dates"] .result-area,
+body[data-page="percentage-increase-calculator"] .result-area,
+body[data-page="text-reverser"] .result-area,
+body[data-page="remove-extra-spaces"] .result-area,
+body[data-page="duplicate-text-remover"] .result-area,
+body[data-page="word-character-counter"] .result-area{margin-top:16px!important;padding:14px 15px!important;border:1px solid #dceeea!important;border-radius:11px!important;background:linear-gradient(100deg,#f0faf7,#f3f8ff)!important;color:#197d73!important;overflow-wrap:anywhere!important}
+body[data-page="age-difference-calculator"] .section,
+body[data-page="discount-calculator"] .section,
+body[data-page="tip-calculator"] .section,
+body[data-page="time-calculator"] .section,
+body[data-page="days-between-dates"] .section,
+body[data-page="percentage-increase-calculator"] .section,
+body[data-page="text-reverser"] .section,
+body[data-page="remove-extra-spaces"] .section,
+body[data-page="duplicate-text-remover"] .section,
+body[data-page="word-character-counter"] .section,
+body[data-page="age-calculator"] .age-guide,
+body[data-page="json-formatter"] .section{
+ margin:16px 0!important;padding:23px!important;border:1px solid #e2eaf2!important;border-radius:17px!important;background:#fff!important;color:#18324d!important;box-shadow:0 4px 18px rgba(29,58,91,.035)!important;text-align:left!important
+}
+body[data-page="age-difference-calculator"] .section h2,
+body[data-page="discount-calculator"] .section h2,
+body[data-page="tip-calculator"] .section h2,
+body[data-page="time-calculator"] .section h2,
+body[data-page="days-between-dates"] .section h2,
+body[data-page="percentage-increase-calculator"] .section h2,
+body[data-page="text-reverser"] .section h2,
+body[data-page="remove-extra-spaces"] .section h2,
+body[data-page="duplicate-text-remover"] .section h2,
+body[data-page="word-character-counter"] .section h2,
+body[data-page="age-calculator"] .age-guide h2,
+body[data-page="json-formatter"] .section h2{margin:0 0 16px!important;color:#203b57!important;font-size:21px!important;font-weight:850!important;letter-spacing:-.45px!important;text-align:left!important}
+body[data-page="age-difference-calculator"] .section details,
+body[data-page="discount-calculator"] .section details,
+body[data-page="tip-calculator"] .section details,
+body[data-page="time-calculator"] .section details,
+body[data-page="days-between-dates"] .section details,
+body[data-page="percentage-increase-calculator"] .section details,
+body[data-page="text-reverser"] .section details,
+body[data-page="remove-extra-spaces"] .section details,
+body[data-page="duplicate-text-remover"] .section details,
+body[data-page="word-character-counter"] .section details,
+body[data-page="age-calculator"] .age-guide details{margin:10px 0 0!important;padding:13px 15px!important;border:1px solid #e3eaf2!important;border-radius:12px!important;background:#fbfcfe!important}
+body[data-page="age-difference-calculator"] .section details summary,
+body[data-page="discount-calculator"] .section details summary,
+body[data-page="tip-calculator"] .section details summary,
+body[data-page="time-calculator"] .section details summary,
+body[data-page="days-between-dates"] .section details summary,
+body[data-page="percentage-increase-calculator"] .section details summary,
+body[data-page="text-reverser"] .section details summary,
+body[data-page="remove-extra-spaces"] .section details summary,
+body[data-page="duplicate-text-remover"] .section details summary,
+body[data-page="word-character-counter"] .section details summary,
+body[data-page="age-calculator"] .age-guide details summary{color:#38536f!important;font-size:13px!important;font-weight:750!important;line-height:1.5!important;cursor:pointer!important}
+body[data-page="age-difference-calculator"] .section p,
+body[data-page="discount-calculator"] .section p,
+body[data-page="tip-calculator"] .section p,
+body[data-page="time-calculator"] .section p,
+body[data-page="days-between-dates"] .section p,
+body[data-page="percentage-increase-calculator"] .section p,
+body[data-page="text-reverser"] .section p,
+body[data-page="remove-extra-spaces"] .section p,
+body[data-page="duplicate-text-remover"] .section p,
+body[data-page="word-character-counter"] .section p,
+body[data-page="age-calculator"] .age-guide p{color:#687b90!important;font-size:13px!important;line-height:1.75!important}
+body[data-page="age-calculator"] .age-form-heading{margin:0 0 18px!important}
+body[data-page="age-calculator"] .age-form-icon{display:none!important}
+body[data-page="age-calculator"] .calc-card .field{margin:0 0 14px!important}
+body[data-page="age-calculator"] .calc-card .input{display:flex!important;align-items:center!important}
+body[data-page="age-calculator"] .calc-card .input input{width:100%!important;min-width:0!important;min-height:45px!important;padding:8px 0!important;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;color:#203b57!important;font-size:16px!important;font-weight:700!important}
+body[data-page="age-calculator"] .results .age-card,
+body[data-page="age-calculator"] .results .stat,
+body[data-page="age-calculator"] .results .extras .box{border:1px solid #e2eaf2!important;border-radius:17px!important;background:#fff!important;box-shadow:0 4px 18px rgba(29,58,91,.035)!important}
+body[data-page="age-calculator"] .age-guide{padding:23px!important}
+body[data-page="age-calculator"] .age-guide .container{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+body[data-page="age-calculator"] .age-guide-soft{background:transparent!important;border:0!important;box-shadow:none!important}
+
+/* JSON editor adopts the same BMI card and controls without changing its editor behavior. */
+body[data-page="json-formatter"] .ed{margin:0 0 16px!important;padding:0!important}
+body[data-page="json-formatter"] .ed-top{min-height:44px!important;padding:10px 14px!important;border:0!important;border-bottom:1px solid #e8eef4!important;border-radius:0!important;background:#f8fafd!important;color:#52677f!important}
+body[data-page="json-formatter"] textarea.code,
+body[data-page="json-formatter"] pre.code{display:block!important;box-sizing:border-box!important;width:100%!important;min-height:180px!important;margin:0!important;padding:15px!important;border:0!important;border-radius:0!important;background:#fff!important;color:#203b57!important;box-shadow:none!important;resize:vertical!important;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important}
+body[data-page="json-formatter"] .bar,
+body[data-page="json-formatter"] .row2{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:9px!important;margin:12px 0 14px!important;padding:0!important;border:0!important;background:transparent!important}
+body[data-page="json-formatter"] .bar button,
+body[data-page="json-formatter"] .row2 button{min-height:43px!important;padding:10px 17px!important;border:1px solid #dce5ef!important;border-radius:10px!important;background:#fff!important;color:#52677f!important;font-size:13px!important;font-weight:750!important;box-shadow:none!important}
+body[data-page="json-formatter"] .bar button.main,
+body[data-page="json-formatter"] .row2 button.main{border-color:transparent!important;background:linear-gradient(135deg,#3978d8,#159b8c)!important;color:#fff!important;box-shadow:0 6px 15px rgba(57,120,216,.15)!important}
+body[data-page="json-formatter"] .bar select{min-height:43px!important;padding:9px 12px!important;border:1px solid #dce5ef!important;border-radius:10px!important;background:#f8fafd!important;color:#52677f!important}
+body[data-page="json-formatter"] .status{margin:0 0 14px!important;padding:12px 14px!important;border:1px solid #e2eaf2!important;border-radius:11px!important;background:#f8fafd!important;color:#52677f!important}
+@media(max-width:620px){
+ body[data-page="age-calculator"] main.narrow,body[data-page="age-difference-calculator"] main.narrow,body[data-page="discount-calculator"] main.narrow,body[data-page="tip-calculator"] main.narrow,body[data-page="time-calculator"] main.narrow,body[data-page="days-between-dates"] main.narrow,body[data-page="percentage-increase-calculator"] main.narrow,body[data-page="text-reverser"] main.narrow,body[data-page="remove-extra-spaces"] main.narrow,body[data-page="duplicate-text-remover"] main.narrow,body[data-page="word-character-counter"] main.narrow,body[data-page="json-formatter"] main.narrow{width:calc(100% - 28px)!important;padding-top:16px!important}
+ body[data-page="age-difference-calculator"] .calculator-card,body[data-page="discount-calculator"] .calculator-card,body[data-page="tip-calculator"] .calculator-card,body[data-page="time-calculator"] .calculator-card,body[data-page="days-between-dates"] .calculator-card,body[data-page="percentage-increase-calculator"] .calculator-card,body[data-page="text-reverser"] .calculator-card,body[data-page="remove-extra-spaces"] .calculator-card,body[data-page="duplicate-text-remover"] .calculator-card,body[data-page="word-character-counter"] .calculator-card,body[data-page="age-calculator"] .calc-card,body[data-page="json-formatter"] .ed{padding:19px 16px 17px!important}
+ body[data-page="age-difference-calculator"] .section,body[data-page="discount-calculator"] .section,body[data-page="tip-calculator"] .section,body[data-page="time-calculator"] .section,body[data-page="days-between-dates"] .section,body[data-page="percentage-increase-calculator"] .section,body[data-page="text-reverser"] .section,body[data-page="remove-extra-spaces"] .section,body[data-page="duplicate-text-remover"] .section,body[data-page="word-character-counter"] .section,body[data-page="age-calculator"] .age-guide,body[data-page="json-formatter"] .section{padding:19px 16px!important}
+ body[data-page="age-difference-calculator"] .calculator-card,body[data-page="discount-calculator"] .calculator-card,body[data-page="tip-calculator"] .calculator-card,body[data-page="time-calculator"] .calculator-card,body[data-page="days-between-dates"] .calculator-card,body[data-page="percentage-increase-calculator"] .calculator-card{ }
+ body[data-page="json-formatter"] textarea.code,body[data-page="json-formatter"] pre.code{min-height:150px!important}
+}
