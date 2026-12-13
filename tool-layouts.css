@@ -2908,3 +2908,8 @@ html body[data-page="youtube-thumbnail-downloader"] input::placeholder,
 html body[data-page="youtube-thumbnail-downloader"] textarea::placeholder{
   color:#64748b!important;-webkit-text-fill-color:#64748b!important;opacity:1!important;
 }
+
+
+/* QR preview fix: keep the generated canvas visible; download uses the same canvas. */
+html body[data-page="qr-code-generator"] .frame #qr canvas{display:block!important;width:100%!important;height:100%!important;max-width:100%;object-fit:contain;image-rendering:pixelated}
+html body[data-page="qr-code-generator"] .frame #qr img{display:none!important}
