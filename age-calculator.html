@@ -138,116 +138,8 @@
 
 <script src="./tools-data.js" defer></script>
 <script src="./tools.js" defer></script>
-<link href="/tool-layouts.css?v=20261213age1" rel="stylesheet"/><link href="/style.css?v=20261213age1" rel="stylesheet"/><link href="/tool-polish.css?v=20261213age1" rel="stylesheet" data-ft-polish="true"/>
-<style>
-/* Matching premium birthday pills: breadcrumb + hero eyebrow */
-body[data-page="age-calculator"] .crumbs,
-body[data-page="age-calculator"] .age-birthday-badge{
-  display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px;
-  width:fit-content;max-width:100%;min-height:36px;
-  padding:8px 13px;border:1px solid rgba(222,190,211,.78);
-  border-radius:999px;
-  background:linear-gradient(105deg,#fff7fa 0%,#f7f2ff 100%);
-  box-shadow:0 4px 14px rgba(111,75,112,.07);
-  color:#805f7d;font-size:12px;font-weight:750;
-  letter-spacing:.12px;line-height:1.5;
-}
-body[data-page="age-calculator"] .crumbs{margin:0 0 18px}
-body[data-page="age-calculator"] .crumbs a{
-  color:#98638c;text-decoration:none;transition:color .18s ease;
-}
-body[data-page="age-calculator"] .crumbs a:hover{
-  color:#bd568e;text-decoration:underline;text-underline-offset:3px;
-}
-body[data-page="age-calculator"] .crumbs i{
-  color:#c5a8bd;font-style:normal;font-size:15px;font-weight:500;
-}
-body[data-page="age-calculator"] .crumbs b{color:#684b68;font-weight:850}
-body[data-page="age-calculator"] .age-birthday-badge{
-  gap:8px;margin:0 0 13px;color:#80547b;
-}
-body[data-page="age-calculator"] .age-birthday-badge i{
-  display:inline-block;width:7px;height:7px;flex:0 0 7px;
-  border-radius:50%;background:#d875a8;
-  box-shadow:0 0 0 4px rgba(216,117,168,.13);
-}
-@media(max-width:520px){
-  body[data-page="age-calculator"] .crumbs,
-  body[data-page="age-calculator"] .age-birthday-badge{
-    min-height:34px;padding:7px 11px;font-size:11px;gap:7px;
-  }
-  body[data-page="age-calculator"] .crumbs{margin-bottom:16px}
-}
-
-/* Premium age page styles, scoped to preserve the rest of FixerTools. */
-body[data-page="age-calculator"] .hero{background:radial-gradient(circle at 8% 12%,rgba(67,198,173,.12),transparent 32%),radial-gradient(circle at 88% 10%,rgba(72,168,233,.12),transparent 30%),var(--ft-bg);padding:46px 0 54px}
-body[data-page="age-calculator"] .hero-grid{align-items:center;gap:clamp(28px,5vw,64px)}
-body[data-page="age-calculator"] .hero h1{max-width:680px;font-size:clamp(2.35rem,5vw,4rem);line-height:1.08;letter-spacing:-.055em;font-weight:850}
-body[data-page="age-calculator"] .hero h1 .grad{background:linear-gradient(100deg,var(--ft-teal),#48a8e9);-webkit-background-clip:text;background-clip:text;color:transparent}
-body[data-page="age-calculator"] .hero .lead{max-width:620px;font-size:clamp(1rem,1.6vw,1.12rem);line-height:1.8}
-body[data-page="age-calculator"] .age-hero-highlights{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
-body[data-page="age-calculator"] .age-hero-highlights span{padding:8px 12px;border:1px solid #dce9ed;border-radius:999px;background:#fff;color:#31536a;font-size:12px;font-weight:700;box-shadow:0 4px 14px rgba(16,36,59,.045)}
-body[data-page="age-calculator"] .calc-card{border:1px solid #dce8ee;border-radius:22px;background:#fff;box-shadow:0 22px 60px rgba(16,36,59,.11);padding:clamp(20px,3vw,30px)}
-body[data-page="age-calculator"] .age-form-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#e3f7f3,#eaf4ff);font-size:23px}
-body[data-page="age-calculator"] .calc-card .field{margin-bottom:18px}
-body[data-page="age-calculator"] .calc-card .input{min-height:54px;border:1px solid #d7e3ea;border-radius:12px;background:#f8fbfd;box-shadow:none}
-body[data-page="age-calculator"] .calc-card .input:focus-within{border-color:var(--ft-teal);box-shadow:0 0 0 4px rgba(8,127,140,.1)}
-body[data-page="age-calculator"] .calc-card input{color:#13263d}
-body[data-page="age-calculator"] .btn-primary{background:linear-gradient(110deg,#087f8c,#239eaa);box-shadow:0 8px 20px rgba(8,127,140,.2)}
-body[data-page="age-calculator"] .btn-ghost{border:1px solid #dce6ec;background:#fff;color:#43566b}
-body[data-page="age-calculator"] .results{padding:34px 0 12px}
-body[data-page="age-calculator"] .age-card{border:1px solid #d8e9e9;border-radius:22px;background:linear-gradient(135deg,#fff 0%,#f1fbf9 100%);box-shadow:0 18px 44px rgba(16,36,59,.08);padding:clamp(22px,4vw,38px)}
-body[data-page="age-calculator"] .age-numbers{gap:12px}
-body[data-page="age-calculator"] .age-numbers .num{border:1px solid #dcebe9;border-radius:16px;background:#fff;padding:18px 10px;box-shadow:0 5px 18px rgba(16,36,59,.04)}
-body[data-page="age-calculator"] .age-numbers .num strong{color:#087f8c;font-size:clamp(2rem,4vw,3rem);font-weight:850}
-body[data-page="age-calculator"] .stats{gap:12px;margin-top:16px}
-body[data-page="age-calculator"] .stat{border:1px solid #e0e9ef;border-radius:14px;background:#fff;padding:16px;box-shadow:0 5px 16px rgba(16,36,59,.035)}
-body[data-page="age-calculator"] .stat span{color:#64788b;font-size:12px;font-weight:650}
-body[data-page="age-calculator"] .stat strong{display:block;color:#13263d;font-size:clamp(1.15rem,2vw,1.45rem);font-weight:800;overflow-wrap:anywhere}
-body[data-page="age-calculator"] .extras .box{border:1px solid #e0e9ef;border-radius:17px;background:#fff;box-shadow:0 8px 24px rgba(16,36,59,.045);padding:20px}
-body[data-page="age-calculator"] .age-result-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}
-body[data-page="age-calculator"] #ageActionStatus{color:#087f8c;font-size:13px;font-weight:700}
-body[data-page="age-calculator"] .age-guide{padding:48px 0}
-body[data-page="age-calculator"] .age-guide h2{font-size:clamp(1.55rem,3vw,2.1rem);margin:0 0 14px;letter-spacing:-.035em}
-body[data-page="age-calculator"] .age-section-kicker{margin:0 0 8px;color:#087f8c;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
-body[data-page="age-calculator"] .age-section-intro{max-width:780px;margin:0 0 24px;font-size:16px;line-height:1.8}
-body[data-page="age-calculator"] .age-guide p{line-height:1.8}
-body[data-page="age-calculator"] .age-guide-soft{background:linear-gradient(180deg,#eef7f8,#f6f8fb);border-block:1px solid #e3edf0}
-body[data-page="age-calculator"] .age-steps,body[data-page="age-calculator"] .age-fact-grid,body[data-page="age-calculator"] .age-use-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-body[data-page="age-calculator"] .age-step,body[data-page="age-calculator"] .age-fact-grid article,body[data-page="age-calculator"] .age-use-grid article{padding:21px;border:1px solid #dfe9ee;border-radius:17px;background:#fff;box-shadow:0 8px 24px rgba(16,36,59,.045)}
-body[data-page="age-calculator"] .age-step>span{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#e5f6f2;color:#087f8c;font-weight:850}
-body[data-page="age-calculator"] .age-step h3,body[data-page="age-calculator"] .age-fact-grid h3,body[data-page="age-calculator"] .age-use-grid h3{margin:13px 0 6px;font-size:17px}
-body[data-page="age-calculator"] .age-step p,body[data-page="age-calculator"] .age-fact-grid p,body[data-page="age-calculator"] .age-use-grid p{margin:0;font-size:14px}
-body[data-page="age-calculator"] .age-content-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:28px;align-items:start}
-body[data-page="age-calculator"] .age-example{padding:24px;border:1px solid #d9e8ed;border-radius:18px;background:#fff;box-shadow:0 10px 30px rgba(16,36,59,.06)}
-body[data-page="age-calculator"] .age-example-label{color:#087f8c;font-size:11px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
-body[data-page="age-calculator"] .age-example h3{margin:8px 0 16px;font-size:19px}
-body[data-page="age-calculator"] .age-example dl{margin:0}
-body[data-page="age-calculator"] .age-example dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #edf1f4}
-body[data-page="age-calculator"] .age-example dt{color:#68798d}
-body[data-page="age-calculator"] .age-example dd{margin:0;color:#14263d;font-weight:750;text-align:right}
-body[data-page="age-calculator"] .age-example .age-example-result dd{color:#087f8c}
-body[data-page="age-calculator"] .age-example>p{font-size:13px}
-body[data-page="age-calculator"] .age-table-wrap{overflow-x:auto;border:1px solid #dfe8ee;border-radius:15px;background:#fff}
-body[data-page="age-calculator"] .age-reference-table{width:100%;border-collapse:collapse;min-width:520px}
-body[data-page="age-calculator"] .age-reference-table th,body[data-page="age-calculator"] .age-reference-table td{padding:13px 16px;border-bottom:1px solid #edf1f4;text-align:left}
-body[data-page="age-calculator"] .age-reference-table th{background:#eef7f8;color:#24465a;font-size:13px}
-body[data-page="age-calculator"] .age-reference-table td{color:#526579}
-body[data-page="age-calculator"] .age-table-note,body[data-page="age-calculator"] .age-disclaimer{font-size:13px}
-body[data-page="age-calculator"] .age-fact-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-body[data-page="age-calculator"] .age-fact-icon{font-size:22px}
-body[data-page="age-calculator"] .age-use-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-body[data-page="age-calculator"] .age-faq-section .faq{display:grid;gap:10px}
-body[data-page="age-calculator"] .age-faq-section .faq details{border:1px solid #dfe8ee;border-radius:14px;background:#fff;padding:0 18px;box-shadow:0 4px 14px rgba(16,36,59,.035)}
-body[data-page="age-calculator"] .age-faq-section .faq summary{padding:17px 28px 17px 0;color:#172b40;font-weight:750;cursor:pointer}
-body[data-page="age-calculator"] .age-faq-section .faq details p{margin:0;padding:0 0 17px;color:#5e7184;font-size:14px}
-body[data-page="age-calculator"] .age-faq-section .faq summary i{float:right;color:#087f8c}
-body[data-page="age-calculator"] [hidden]{display:none!important}
-@media(max-width:800px){body[data-page="age-calculator"] .age-content-grid,body[data-page="age-calculator"] .age-steps,body[data-page="age-calculator"] .age-fact-grid{grid-template-columns:1fr}}
-@media(max-width:560px){body[data-page="age-calculator"] .hero{padding:30px 0 38px}body[data-page="age-calculator"] .age-use-grid{grid-template-columns:1fr}body[data-page="age-calculator"] .age-result-actions .btn{flex:1 1 130px}body[data-page="age-calculator"] .age-guide{padding:36px 0}body[data-page="age-calculator"] .age-example dl div{align-items:flex-start;flex-direction:column;gap:2px}body[data-page="age-calculator"] .age-example dd{text-align:left}}
-
-</style>
-<link rel="stylesheet" href="/tool-standard.css?v=20261213">
+<link href="/tool-layouts.css?v=20261213age1" rel="stylesheet"/><link href="/style.css?v=20261213age1" rel="stylesheet"/><link rel="stylesheet" href="/tool-standard.css?v=20261213">
+<link rel="stylesheet" href="/bmi-tool-template.css?v=20261213">
 </head>
 <body data-page="age-calculator">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -284,7 +176,7 @@ body[data-page="age-calculator"] [hidden]{display:none!important}
 <div class="calc-card">
 <div class="age-form-heading"><span class="age-form-icon" aria-hidden="true">🎂</span><div><h2>Your birthday details</h2><p>A few details to make your moment count.</p></div></div>
 <form id="ageForm" novalidate="">
-<div class="field">
+<div class="fields"><div class="field">
 <label for="dob">When were you born?</label>
 <div class="input">
 <i class="fa-solid fa-cake-candles"></i>
@@ -300,7 +192,7 @@ body[data-page="age-calculator"] [hidden]{display:none!important}
 </div>
 <button class="link-btn" id="todayBtn" type="button">Use today's date</button>
 <p class="hint">Format: YYYY-MM-DD (defaults to today)</p>
-</div>
+</div></div>
 <p class="error" id="err" role="alert"></p>
 <div class="btns">
 <button class="btn btn-primary" type="submit"><i class="fa-solid fa-wand-magic-sparkles"></i> Calculate age</button>
