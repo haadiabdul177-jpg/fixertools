@@ -2663,3 +2663,26 @@ html body[data-page="json-formatter"] main#main-content .hero .crumbs a{
 html body[data-page="json-formatter"] main#main-content .hero .crumbs b{
   background:#e0f2fe!important;border-color:#7dd3fc!important;
 }
+
+/* FIXERTOOLS — improve breadcrumb contrast without changing layout or component styling.
+   JSON Formatter keeps its intentionally styled breadcrumb treatment. */
+html body[data-page]:not([data-page="json-formatter"]) main#main-content .crumbs,
+html body[data-page]:not([data-page="json-formatter"]) main#main-content .crumb,
+html body[data-page]:not([data-page="json-formatter"]) main#main-content nav[aria-label="Breadcrumb"]{
+  color:#111827!important;
+}
+html body[data-page]:not([data-page="json-formatter"]) main#main-content .crumbs a,
+html body[data-page]:not([data-page="json-formatter"]) main#main-content .crumb a,
+html body[data-page]:not([data-page="json-formatter"]) main#main-content nav[aria-label="Breadcrumb"] a{
+  color:#334155!important;
+}
+html body[data-page]:not([data-page="json-formatter"]) main#main-content .crumbs b,
+html body[data-page]:not([data-page="json-formatter"]) main#main-content .crumbs span,
+html body[data-page]:not([data-page="json-formatter"]) main#main-content nav[aria-label="Breadcrumb"] b{
+  color:#111827!important;
+}
+html body[data-page]:not([data-page="json-formatter"]) main#main-content .crumbs i,
+html body[data-page]:not([data-page="json-formatter"]) main#main-content nav[aria-label="Breadcrumb"] i{
+  color:#64748b!important;
+}
+
