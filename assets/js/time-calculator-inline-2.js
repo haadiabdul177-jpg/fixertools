@@ -1,42 +1,34 @@
 function calculateTime() {
-  var value = parseFloat(document.getElementById('time-value').value);
-  var operation = document.getElementById('operation').value;
+  var input = document.getElementById('time-value');
+  var value = Number(input.value);
   var unit = document.getElementById('unit').value;
-  
-  if (isNaN(value) || value < 0) {
-    showError('Please enter a valid time value.');
+  var result = document.getElementById('time-result');
+
+  if (input.value.trim() === '' || !Number.isFinite(value) || value < 0) {
+    showError('Please enter a valid duration of zero or more.');
+    input.focus();
     return;
   }
-  
-  var msBase = value * (unit === 'hours' ? 3600000 : unit === 'minutes' ? 60000 : 1000);
-  
-  var resultMs;
-  if (operation === 'add') {
-    resultMs = msBase;
-  } else {
-    resultMs = -msBase;
-  }
-  
-  var totalSeconds = Math.round(resultMs / 1000);
-  var hours = Math.floor(Math.abs(totalSeconds) / 3600);
-  var minutes = Math.floor((Math.abs(totalSeconds) % 3600) / 60);
-  var seconds = Math.abs(totalSeconds) % 60;
-  
-  var resultHtml = '<div class="result-box"><h3>Result</h3>';
-  resultHtml += '<p>' + (operation === 'add' ? 'Added' : 'Subtracted') + ' ' + value + ' ' + unit;
-  resultHtml += '<br>' + (hours > 0 ? hours + ' hours ' : '');
-  resultHtml += (minutes > 0 ? minutes + ' minutes ' : '');
-  resultHtml += (seconds > 0 ? seconds + ' seconds' : '') + '</p>';
-  resultHtml += '<p class="sub-text">Operation: ' + operation + '</p></div>';
-  
-  document.getElementById('time-result').innerHTML = resultHtml;
-  showSuccess('Time calculated successfully.');
+
+  var totalSeconds = Math.round(value * (unit === 'hours' ? 3600 : unit === 'minutes' ? 60 : 1));
+  var hours = Math.floor(totalSeconds / 3600);
+  var minutes = Math.floor((totalSeconds % 3600) / 60);
+  var seconds = totalSeconds % 60;
+  var parts = [];
+  if (hours) parts.push(hours + ' ' + (hours === 1 ? 'hour' : 'hours'));
+  if (minutes) parts.push(minutes + ' ' + (minutes === 1 ? 'minute' : 'minutes'));
+  if (seconds || parts.length === 0) parts.push(seconds + ' ' + (seconds === 1 ? 'second' : 'seconds'));
+
+  result.innerHTML =
+    '<div class="result-box"><h3>Converted Duration</h3>' +
+    '<p>' + parts.join(' ') + '</p>' +
+    '<p class="sub-text">Equivalent to ' + totalSeconds.toLocaleString() + ' seconds.</p></div>';
+  showSuccess('Duration converted.');
 }
 
 function resetTime() {
   document.getElementById('time-result').innerHTML = '';
   document.getElementById('time-value').value = '';
-  document.getElementById('operation').selectedIndex = 0;
   document.getElementById('unit').selectedIndex = 0;
   showSuccess('Form reset.');
 }
@@ -47,7 +39,5 @@ function showError(msg) {
 
 function showSuccess(msg) {
   var result = document.getElementById('time-result');
-  if (result) {
-    result.style.color = '#2ecc71';
-  }
+  if (result) result.style.color = '#2ecc71';
 }
