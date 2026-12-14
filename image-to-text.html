@@ -32,7 +32,7 @@
     <p id="ocr-file-help" class="hint">The file picker opens directly from the button above. Your image stays in this browser for OCR processing.</p>
    </section>
    <section id="ocr-preview-section" class="ocr-preview-section" hidden aria-live="polite">
-    <div class="ocr-preview-head"><b>Image preview</b><button id="ocr-change" class="secondary" type="button">Choose another</button></div>
+    <div class="ocr-preview-head"><b>Image preview</b><label for="ocr-file" class="secondary ocr-change-label">Choose another</label></div>
     <img id="ocr-preview" alt="Preview of selected image">
     <p id="ocr-file-name" class="hint"></p>
    </section>
@@ -76,6 +76,7 @@ body[data-page="image-to-text"] .ocr-file-input{display:block;width:min(100%,360
 body[data-page="image-to-text"] .ocr-file-input::file-selector-button{min-height:32px;margin-right:10px;padding:6px 12px;border:0;border-radius:8px;background:var(--primary,#6558e8);color:#fff;font-weight:700}
 body[data-page="image-to-text"] .ocr-preview-section{margin:8px 0 14px;padding:14px;border:1px solid var(--line2,rgba(148,163,184,.28));border-radius:16px;background:var(--panel2,#121d33)}
 body[data-page="image-to-text"] [hidden]{display:none!important}
+body[data-page="image-to-text"] .ocr-change-label{display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;border:1px solid var(--line2,rgba(148,163,184,.35));border-radius:10px;cursor:pointer;font-weight:600}
 body[data-page="image-to-text"] .ocr-preview-head,body[data-page="image-to-text"] .ocr-result-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 body[data-page="image-to-text"] #ocr-preview{display:block;max-width:100%;max-height:420px;margin:0 auto;border-radius:10px;object-fit:contain;background:#080d1b}
 body[data-page="image-to-text"] .ocr-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 18px}
@@ -122,7 +123,6 @@ var preview=document.getElementById("ocr-preview");
 var fileName=document.getElementById("ocr-file-name");
 var runButton=document.getElementById("ocr-run");
 var clearButton=document.getElementById("ocr-clear");
-var changeButton=document.getElementById("ocr-change");
 var output=document.getElementById("ocr-output");
 var resultSection=document.getElementById("ocr-result");
 var copyButton=document.getElementById("ocr-copy");
@@ -171,12 +171,11 @@ function acceptFile(file){
  reader.readAsDataURL(file);
 }
 fileInput.addEventListener("change",function(){var chosen=fileInput.files&&fileInput.files[0];if(chosen)acceptFile(chosen);});
-changeButton.addEventListener("click",function(){if(!isBusy){fileInput.focus();}});
 clearButton.addEventListener("click",function(){if(!isBusy)resetTool();});
 runButton.addEventListener("click",async function(){
  if(!currentFile||isBusy)return;
  if(!window.Tesseract||typeof window.Tesseract.recognize!=="function"){message("OCR engine did not load. Check your internet connection and refresh the page.");return;}
- isBusy=true;runButton.disabled=true;clearButton.disabled=true;changeButton.disabled=true;fileInput.disabled=true;
+ isBusy=true;runButton.disabled=true;clearButton.disabled=true;fileInput.disabled=true;
  clearResult();progressSection.hidden=false;progressBar.style.width="0%";progressLabel.textContent="Preparing OCR…";message("Extracting text… please wait.");
  try{
   var result=await window.Tesseract.recognize(currentFile,"eng",{logger:function(info){
@@ -188,7 +187,7 @@ runButton.addEventListener("click",async function(){
   copyStatus.textContent=text?"Text is ready. Tap Copy text to copy it.":"No text was recognised in this image.";
   progressBar.style.width="100%";message(text?"Text extracted successfully.":"No readable text found. Try a clearer image.");
  }catch(error){console.error("OCR failed:",error);message("Text extraction failed. Check your internet connection and try again.");}
- finally{isBusy=false;runButton.disabled=!currentFile;clearButton.disabled=false;changeButton.disabled=false;fileInput.disabled=false;}
+ finally{isBusy=false;runButton.disabled=!currentFile;clearButton.disabled=false;fileInput.disabled=false;}
 });
 copyButton.addEventListener("click",async function(){
  if(!output.value.trim())return;
