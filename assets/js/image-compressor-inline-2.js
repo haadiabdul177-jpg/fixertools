@@ -67,7 +67,7 @@ async function run(){
       it.keep=r.blob.size>=it.file.size;
       it.final=it.keep?it.file:r.blob;
       it.name=it.keep?it.file.name:baseName(it.file.name)+'-compressed.'+(type==='image/webp'?'webp':'jpg');
-      it.outUrl=URL.createObjectURL(it.final);it.ow=r.w;it.oh=r.h;it.state='done';it.dirty=false;it.err='';
+      it.outUrl=URL.createObjectURL(it.final);it.ow=it.keep?it.w:r.w;it.oh=it.keep?it.h:r.h;it.state='done';it.dirty=false;it.err='';
     }catch(e){
       if(my!==runId)return;
       if(items.indexOf(it)===-1)continue;
