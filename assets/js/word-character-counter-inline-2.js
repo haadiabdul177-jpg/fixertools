@@ -1,27 +1,34 @@
 function countText() {
   var input = document.getElementById('text-input').value;
-  
+  var includeSpaces = document.getElementById('include-spaces').checked;
+  var includeParagraphs = document.getElementById('include-paragraphs').checked;
+
   if (!input || input.trim() === '') {
     showError('Please enter some text.');
     return;
   }
-  
+
   var words = input.trim().split(/\s+/).length;
-  var charsWithSpaces = input.length;
-  var charsWithoutSpaces = input.replace(/\s/g, '').length;
-  var paragraphs = input.split(/\n\s*\n/).filter(function(p) { return p.trim().length > 0; }).length;
-  var charsWithSpacesPerParagraph = paragraphs > 0 ? Math.ceil(charsWithSpaces / paragraphs) : 0;
-  var charsWithoutSpacesPerParagraph = paragraphs > 0 ? Math.ceil(charsWithoutSpaces / paragraphs) : 0;
-  
+  var charsWithSpaces = Array.from(input).length;
+  var charsWithoutSpaces = Array.from(input.replace(/\s/g, '')).length;
+  var paragraphs = input.split(/\n\s*\n/).filter(function(p) { return p.trim().length > 0; });
+  var selectedChars = includeSpaces ? charsWithSpaces : charsWithoutSpaces;
   var resultHtml = '<div class="result-box"><h3>Counting Results</h3>';
   resultHtml += '<p><strong>Words:</strong> ' + words + '</p>';
-  resultHtml += '<p><strong>Characters (with spaces):</strong> ' + charsWithSpaces + '</p>';
-  resultHtml += '<p><strong>Characters (without spaces):</strong> ' + charsWithoutSpaces + '</p>';
-  resultHtml += '<p><strong>Paragraphs:</strong> ' + paragraphs + '</p>';
-  resultHtml += '<p><strong>Avg. chars per paragraph (with spaces):</strong> ' + charsWithSpacesPerParagraph + '</p>';
-  resultHtml += '<p><strong>Avg. chars per paragraph (without spaces):</strong> ' + charsWithoutSpacesPerParagraph + '</p>';
+  resultHtml += '<p><strong>Characters (' + (includeSpaces ? 'with spaces' : 'without spaces') + '):</strong> ' + selectedChars + '</p>';
+
+  if (includeParagraphs) {
+    var paragraphCharCounts = paragraphs.map(function(p) {
+      return Array.from(includeSpaces ? p : p.replace(/\s/g, '')).length;
+    });
+    var totalParagraphChars = paragraphCharCounts.reduce(function(total, count) { return total + count; }, 0);
+    var averageChars = paragraphCharCounts.length ? (totalParagraphChars / paragraphCharCounts.length).toFixed(1) : '0';
+    resultHtml += '<p><strong>Paragraphs:</strong> ' + paragraphs.length + '</p>';
+    resultHtml += '<p><strong>Average characters per paragraph:</strong> ' + averageChars + '</p>';
+  }
+
   resultHtml += '<p class="sub-text">Text analytics generated successfully</p></div>';
-  
+
   document.getElementById('count-result').innerHTML = resultHtml;
   showSuccess('Text counted successfully.');
 }
