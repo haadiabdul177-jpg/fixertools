@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 var $=function(i){return document.getElementById(i)};
-var MAX_FILES=20,MAX_BYTES=30*1024*1024;
+var MAX_FILES=20,MAX_BYTES=30*1024*1024,MAX_TOTAL_BYTES=100*1024*1024;
 var items=[],uid=0,runId=0,timer=null;
 var drop=$('drop'),input=$('file'),list=$('files'),msg=$('msg'),qEl=$('quality'),qVal=$('qval'),fmtEl=$('format'),dimEl=$('maxdim'),tbar=$('tbar'),tsum=$('tsum'),dlall=$('dlall');
 
@@ -15,14 +15,15 @@ function save(blob,name){var u=URL.createObjectURL(blob),a=document.createElemen
 
 /* ---------- adding files ---------- */
 function addFiles(fl){
-  var skipped=[];
+  var skipped=[],totalBytes=items.reduce(function(sum,it){return sum+it.file.size;},0);
   [].slice.call(fl).forEach(function(f){
     var t=(f.type||'').toLowerCase();
     var ok=/^image\/(jpeg|png|webp|bmp|avif)$/.test(t)||(!t&&/\.(jpe?g|png|webp|bmp|avif)$/i.test(f.name));
     if(!ok){skipped.push(f.name+' (unsupported type)');return}
     if(f.size>MAX_BYTES){skipped.push(f.name+' (over 30 MB)');return}
+    if(totalBytes+f.size>MAX_TOTAL_BYTES){skipped.push(f.name+' (total upload limit is 100 MB)');return}
     if(items.length>=MAX_FILES){skipped.push(f.name+' (limit is '+MAX_FILES+' images)');return}
-    var it={id:++uid,file:f,state:'loading',dirty:true};items.push(it);load(it);
+    var it={id:++uid,file:f,state:'loading',dirty:true};items.push(it);totalBytes+=f.size;load(it);
   });
   notice(skipped.length?'Skipped: '+skipped.join(', ')+'.':'',skipped.length?'warn':'');
   render();
