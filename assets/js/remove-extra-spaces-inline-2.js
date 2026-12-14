@@ -18,13 +18,13 @@ function cleanText() {
   var result = input;
   
   if (removeLeading) {
-    result = result.replace(/^\s+/, '');
+    result = result.replace(/^[^\S\r\n]+/gm, '');
   }
   if (removeTrailing) {
-    result = result.replace(/\s+$/, '');
+    result = result.replace(/[^\S\r\n]+$/gm, '');
   }
   if (collapseDuplicates) {
-    result = result.replace(/\s+/g, ' ');
+    result = result.replace(/[^\S\r\n]{2,}/g, ' ');
   }
   
   var resultHtml = '<div class="result-box"><h3>Cleaned Text</h3>';
