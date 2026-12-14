@@ -15,7 +15,7 @@ var UNITS=[{"id": "l", "n": "Liters", "s": "L", "l": 1}, {"id": "ml", "n": "Mill
   }
   function update(){
     var x=v.value===''?NaN:+v.value,a=f.value,b=t.value;
-    if(isNaN(x)||x<0){out.innerHTML='<div class="bad-msg">'+(v.value!==''&&x<0?'Enter a value of 0 or more.':'Enter a number to convert.')+'</div>';eq.textContent='';last='';tiles.innerHTML='';return}
+    if(!Number.isFinite(x)||x<0){out.innerHTML='<div class="bad-msg">'+(v.value!==''&&x<0?'Enter a value of 0 or more.':'Enter a number to convert.')+'</div>';eq.textContent='';last='';tiles.innerHTML='';return}
     var r=conv(x,a,b);
     out.innerHTML='<div class="big"></div>';
     var big=out.firstChild;big.textContent=fmt(x)+' '+by[a].s+' = ';
