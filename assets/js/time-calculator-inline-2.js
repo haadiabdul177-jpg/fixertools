@@ -11,6 +11,11 @@ function calculateTime() {
   }
 
   var totalSeconds = Math.round(value * (unit === 'hours' ? 3600 : unit === 'minutes' ? 60 : 1));
+  if (!Number.isSafeInteger(totalSeconds)) {
+    showError('This duration is too large to convert accurately. Please enter a smaller value.');
+    input.focus();
+    return;
+  }
   var hours = Math.floor(totalSeconds / 3600);
   var minutes = Math.floor((totalSeconds % 3600) / 60);
   var seconds = totalSeconds % 60;
