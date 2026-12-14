@@ -1,10 +1,16 @@
 function calculateTip() {
   var bill = parseFloat(document.getElementById('bill-amount').value);
   var percent = parseFloat(document.getElementById('tip-percent').value);
-  var people = parseInt(document.getElementById('people-splitting').value) || 1;
-  
-  if (isNaN(bill) || isNaN(percent) || bill < 0) {
-    showError('Please enter valid bill amount.');
+  var peopleInput = document.getElementById('people-splitting').value.trim();
+  var people = Number(peopleInput);
+
+  if (!Number.isFinite(bill) || !Number.isFinite(percent) || bill < 0 || percent < 0) {
+    showError('Enter a valid non-negative bill amount and tip percentage.');
+    return;
+  }
+
+  if (peopleInput === '' || !Number.isInteger(people) || people < 1) {
+    showError('Enter a whole number of people (1 or more).');
     return;
   }
   
