@@ -2,8 +2,8 @@ function calculateDiscount() {
   var price = parseFloat(document.getElementById('original-price').value);
   var percent = parseFloat(document.getElementById('discount-percent').value);
   
-  if (isNaN(price) || isNaN(percent) || price < 0 || percent < 0) {
-    showError('Please enter valid positive numbers.');
+  if (isNaN(price) || isNaN(percent) || price < 0 || percent < 0 || percent > 100) {
+    showError('Enter a non-negative price and a discount percentage from 0 to 100.');
     return;
   }
   
