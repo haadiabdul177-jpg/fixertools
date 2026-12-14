@@ -21,7 +21,7 @@
 <main id="main-content">
 <div class="wrap phero"><p class="crumb"><a href="/">Home</a> / <a href="/#categories">Image Tools</a> / Image to Text</p><div class="eyebrow"><span class="dot"></span> Image tools</div><h1>Image to <span class="gradient">Text Converter</span></h1><p class="lead">Extract editable text from screenshots, photos and scanned image files with OCR. Preview your image, recognise the text and copy the result — right in your browser.</p><div class="badges"><span><b>&checkmark;</b>Free to use</span><span><b>&checkmark;</b>Image preview</span><span><b>&checkmark;</b>Copy extracted text</span><span><b>&checkmark;</b>Browser-based OCR</span></div></div>
 <div class="wrap"><div class="card">
-<div aria-label="Choose an image for text extraction" class="drop" id="ocr-drop"><span class="ic">🖼️</span><b>Choose an image to extract text</b><span class="t dd">or drag and drop an image here</span><span class="t">JPG, PNG, WebP, BMP or GIF</span><button class="primary" id="ocr-select" type="button">Select image</button><input accept=".jpg,.jpeg,.png,.webp,.bmp,.gif,image/jpeg,image/png,image/webp,image/bmp,image/gif" class="ocr-file-input" id="ocr-file" type="file" aria-label="Select an image" hidden/></div>
+<div aria-label="Choose an image for text extraction" class="drop" id="ocr-drop"><span class="ic">🖼️</span><b>Choose an image to extract text</b><span class="t dd">or drag and drop an image here</span><span class="t">JPG, PNG, WebP, BMP or GIF</span><label class="primary ocr-file-trigger" id="ocr-select" for="ocr-file">Select image</label><input accept=".jpg,.jpeg,.png,.webp,.bmp,.gif,image/jpeg,image/png,image/webp,image/bmp,image/gif" class="ocr-file-input" id="ocr-file" type="file" aria-label="Select an image"/></div>
 <div id="ocr-preview-wrap" class="ocr-preview-wrap" hidden><div class="ocr-preview-head"><b>Selected image</b><button class="secondary" id="ocr-change" type="button">Choose another</button></div><img id="ocr-preview" alt="Selected image preview"/><p class="hint" id="ocr-file-name"></p></div>
 <div class="ocr-actions"><button class="primary" id="ocr-run" type="button" disabled>Extract Text</button><button class="secondary" id="ocr-clear" type="button">Clear</button></div>
 <div class="msg" id="ocr-status" role="status" aria-live="polite"></div><div class="ocr-progress" id="ocr-progress-wrap" hidden><div class="ocr-progress-track"><span id="ocr-progress"></span></div><small id="ocr-progress-label">Preparing OCR…</small></div>
@@ -43,6 +43,9 @@
 body[data-page="image-to-text"] .drop{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0 0 12px;padding:28px 18px;border:2px dashed var(--line2,rgba(148,163,184,.35));border-radius:16px;text-align:center}
 body[data-page="image-to-text"] .drop[hidden],body[data-page="image-to-text"] .ocr-preview-wrap[hidden],body[data-page="image-to-text"] .ocr-progress[hidden],body[data-page="image-to-text"] .ocr-result[hidden],body[data-page="image-to-text"] .ocr-file-input[hidden]{display:none!important}
 body[data-page="image-to-text"] .ocr-preview-wrap{margin:8px 0 14px;padding:14px;border:1px solid var(--line2,rgba(148,163,184,.28));border-radius:16px;background:var(--panel2,#121d33)}
+ body[data-page="image-to-text"] .ocr-file-input{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;opacity:0}
+ body[data-page="image-to-text"] .ocr-file-trigger{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;user-select:none}
+ body[data-page="image-to-text"] .ocr-file-input:focus-visible+.ocr-file-trigger{outline:2px solid var(--accent,#8b5cf6);outline-offset:3px}
 body[data-page="image-to-text"] .ocr-preview-head,body[data-page="image-to-text"] .ocr-result-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 body[data-page="image-to-text"] #ocr-preview{display:block;max-width:100%;max-height:420px;margin:0 auto;border-radius:10px;object-fit:contain;background:#080d1b}
 body[data-page="image-to-text"] .ocr-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 18px}
@@ -99,7 +102,6 @@ function resetResult(){output.value="";copy.disabled=true;resultWrap.hidden=true
 function releasePreview(){if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null;}preview.onload=null;preview.onerror=null;preview.removeAttribute("src");}
 function showUploader(){previewWrap.hidden=true;drop.hidden=false;}
 function chooseFile(){if(!busy)fileInput.click();}
-selectBtn.addEventListener("click",chooseFile);
 change.addEventListener("click",chooseFile);
 fileInput.addEventListener("change",function(){var file=fileInput.files&&fileInput.files[0];fileInput.value="";if(file)setFile(file);});
 function setFile(file){
