@@ -47,13 +47,15 @@ function compress(){
   if(!state.file){showMsg('Please choose a PDF first.','err');return;}
   state.busy=true;
   var btn=$('start');btn.disabled=true;btn.innerHTML='<span class="spin"></span>Compressing…';
+  $('reset').disabled=true;$('again').disabled=true;$('clearPdf').disabled=true;
   $('result').hidden=true;$('prog').hidden=false;$('progTxt').hidden=false;setProgress(0);clearMsg();
 
   var cfg=LEVELS[state.level];var orig=state.file.size;
   (async function(){
     try{
-      var buf=await state.file.arrayBuffer();
-      var jsDoc;
+      var file=state.file;
+      var buf=await file.arrayBuffer();
+      var jsDoc=null,canvas=null;
       try{jsDoc=await pdfjsLib.getDocument({data:buf.slice(0)}).promise;}
       catch(e){throw new Error('Could not read this PDF. It may be password-protected or corrupted.');}
       var numPages=jsDoc.numPages;
@@ -65,13 +67,15 @@ function compress(){
         var page=await jsDoc.getPage(i);
         var vp=page.getViewport({scale:cfg.scale});
         if(!Number.isFinite(vp.width)||!Number.isFinite(vp.height)||vp.width*vp.height>20000000){throw new Error('A page is too large to render safely. Try a smaller PDF or split the document.');}
-        var canvas=document.createElement('canvas');
+        canvas=document.createElement('canvas');
         canvas.width=Math.max(1,Math.floor(vp.width));canvas.height=Math.max(1,Math.floor(vp.height));
         var ctx=canvas.getContext('2d');
         if(!ctx)throw new Error('Your browser could not allocate the memory needed to process this PDF.');
         await page.render({canvasContext:ctx,viewport:vp}).promise;
         var dataUrl=canvas.toDataURL('image/jpeg',cfg.quality);
         var jpg=await out.embedJpg(dataUrlToU8(dataUrl));
+        canvas.width=0;canvas.height=0;canvas=null;
+        await page.cleanup();
         var p=out.addPage([vp.width,vp.height]);
         p.drawImage(jpg,{x:0,y:0,width:vp.width,height:vp.height});
         rendered=true;
@@ -88,7 +92,7 @@ function compress(){
           else{method='none';outBytes=buf;}
         }catch(e){method='none';outBytes=buf;}
       }
-      state.outBytes=outBytes;state.method=method;state.outName=(method==='none'?state.file.name:state.file.name.replace(/\.pdf$/i,'')+'-compressed.pdf');
+      state.outBytes=outBytes;state.method=method;state.outName=(method==='none'?file.name:file.name.replace(/\.pdf$/i,'')+'-compressed.pdf');
       var saved=orig-outBytes.length;
       $('rBefore').textContent=fmt(orig);
       $('rAfter').textContent=fmt(outBytes.length);
@@ -105,8 +109,11 @@ function compress(){
     }catch(err){
       showMsg(err.message||'Something went wrong while compressing this PDF.','err');
     }finally{
+      if(canvas){canvas.width=0;canvas.height=0;canvas=null;}
+      if(jsDoc){try{await jsDoc.destroy();}catch(e){}}
       state.busy=false;
       btn.disabled=false;btn.innerHTML='Compress PDF';
+      $('reset').disabled=false;$('again').disabled=false;$('clearPdf').disabled=false;
       $('prog').hidden=true;$('progTxt').hidden=true;
     }
   })();
