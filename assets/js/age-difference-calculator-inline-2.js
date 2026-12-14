@@ -1,8 +1,14 @@
+function escapeHtml(value) {
+  return String(value).replace(/[&<>\"']/g, function (char) {
+    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', "'": '&#39;' })[char];
+  });
+}
+
 function calculateAgeDifference() {
   var dob1 = new Date(document.getElementById('person1-dob').value);
   var dob2 = new Date(document.getElementById('person2-dob').value);
-  var name1 = document.getElementById('person1-name').value || 'Person 1';
-  var name2 = document.getElementById('person2-name').value || 'Person 2';
+  var name1 = escapeHtml(document.getElementById('person1-name').value || 'Person 1');
+  var name2 = escapeHtml(document.getElementById('person2-name').value || 'Person 2');
   
   if (Number.isNaN(dob1.getTime()) || Number.isNaN(dob2.getTime())) {
     showError('Please enter both dates of birth.');
