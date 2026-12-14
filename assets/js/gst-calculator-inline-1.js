@@ -5,7 +5,7 @@ $('#year').textContent=new Date().getFullYear();
 
 const S={mode:'add'};
 const fmt=n=>n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
-const num=v=>{const s=String(v).replace(/,/g,'').trim();if(!/^(?:\\d+(?:\\.\\d*)?|\\.\\d+)$/.test(s))return 0;const n=Number(s);return Number.isFinite(n)&&n>0?n:0;};
+const num=v=>{const s=String(v).replace(/,/g,'').trim();if(!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(s))return 0;const n=Number(s);return Number.isFinite(n)&&n>0?n:0;};
 const pct=n=>String(+n.toFixed(2));
 
 function calc(){
