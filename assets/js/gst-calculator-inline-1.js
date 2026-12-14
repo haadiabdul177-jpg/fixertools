@@ -11,8 +11,13 @@ const pct=n=>String(+n.toFixed(2));
 function calc(){
   const a=num($('#amount').value),r=num($('#rate').value);
   let net,tax,total;
-  if(S.mode==='add'){net=a;tax=a*r/100;total=net+tax;}
+  if(S.mode==='add'){net=a;tax=a*(r/100);total=net+tax;}
   else{total=a;net=total/(1+r/100);tax=total-net;}
+  if(!Number.isFinite(net)||!Number.isFinite(tax)||!Number.isFinite(total)){
+    $('#net').textContent='Value too large';$('#gst').textContent='Value too large';$('#total').textContent='Value too large';
+    $('#bn').style.width='0%';$('#bt').style.width='0%';$('#pn').textContent='—';$('#pt').textContent='—';
+    return {net:NaN,tax:NaN,total:NaN,r};
+  }
   $('#net').textContent=fmt(net);$('#gst').textContent=fmt(tax);$('#total').textContent=fmt(total);
   $('#lTax').textContent='Tax '+pct(r)+'%';$('#stamp').textContent='TAX '+pct(r)+'%';
   $('#modeTxt').textContent=S.mode==='add'?'Tax added to price':'Tax removed from total';
