@@ -9,43 +9,73 @@
 <script src="./tools-data.js" defer></script><script src="./tools.js" defer></script><link href="/tool-layouts.css?v=20261214imgtxt1" rel="stylesheet"/><link href="/style.css?v=20261214imgtxt1" rel="stylesheet"/><link rel="stylesheet" href="/tool-standard.css?v=20261214imgtxt1"><script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
 </head>
 <body data-page="image-to-text">
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+<a href="#main-content" class="skip-link">Skip to main content</a>
 <header class="topbar">
-<div class="wrap nav">
-<a aria-label="FixerTools home" class="brand" href="/"><span class="brand-mark"><img src="/logo.png" alt="" width="38" height="38"></span><span>Fixer<span>Tools</span></span></a>
-<nav aria-label="Main navigation" class="navlinks"><a href="/#tools">All Tools</a><a href="/#categories">Categories</a><a href="/#why-us">Why FixerTools</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
-<a class="nav-cta" href="/#tools">Explore Tools <span>&rarr;</span></a>
-<button aria-expanded="false" aria-label="Open navigation" class="menu-btn" id="menuBtn">☰</button>
-</div>
+ <div class="wrap nav">
+  <a aria-label="FixerTools home" class="brand" href="/"><span class="brand-mark"><img src="/logo.png" alt="" width="38" height="38"></span><span>Fixer<span>Tools</span></span></a>
+  <nav aria-label="Main navigation" class="navlinks"><a href="/#tools">All Tools</a><a href="/#categories">Categories</a><a href="/#why-us">Why FixerTools</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
+  <a class="nav-cta" href="/#tools">Explore Tools <span>&rarr;</span></a>
+  <button aria-expanded="false" aria-label="Open navigation" class="menu-btn" id="menuBtn">☰</button>
+ </div>
 </header>
 <main id="main-content">
-<div class="wrap phero"><p class="crumb"><a href="/">Home</a> / <a href="/#categories">Image Tools</a> / Image to Text</p><div class="eyebrow"><span class="dot"></span> Image tools</div><h1>Image to <span class="gradient">Text Converter</span></h1><p class="lead">Extract editable text from screenshots, photos and scanned image files with OCR. Preview your image, recognise the text and copy the result — right in your browser.</p><div class="badges"><span><b>&checkmark;</b>Free to use</span><span><b>&checkmark;</b>Image preview</span><span><b>&checkmark;</b>Copy extracted text</span><span><b>&checkmark;</b>Browser-based OCR</span></div></div>
-<div class="wrap"><div class="card">
-<div aria-label="Choose an image for text extraction" class="drop" id="ocr-drop"><span class="ic">🖼️</span><b>Choose an image to extract text</b><span class="t dd">or drag and drop an image here</span><span class="t">JPG, PNG, WebP, BMP or GIF</span><label class="primary ocr-file-trigger" id="ocr-select" for="ocr-file">Select image</label><input accept=".jpg,.jpeg,.png,.webp,.bmp,.gif,image/jpeg,image/png,image/webp,image/bmp,image/gif" class="ocr-file-input" id="ocr-file" type="file" aria-label="Select an image"/></div>
-<div id="ocr-preview-wrap" class="ocr-preview-wrap" hidden><div class="ocr-preview-head"><b>Selected image</b><button class="secondary" id="ocr-change" type="button">Choose another</button></div><img id="ocr-preview" alt="Selected image preview"/><p class="hint" id="ocr-file-name"></p></div>
-<div class="ocr-actions"><button class="primary" id="ocr-run" type="button" disabled>Extract Text</button><button class="secondary" id="ocr-clear" type="button">Clear</button></div>
-<div class="msg" id="ocr-status" role="status" aria-live="polite"></div><div class="ocr-progress" id="ocr-progress-wrap" hidden><div class="ocr-progress-track"><span id="ocr-progress"></span></div><small id="ocr-progress-label">Preparing OCR…</small></div>
-<div class="ocr-result" id="ocr-result" hidden><div class="ocr-result-head"><label for="ocr-output">Extracted text</label><button class="secondary" id="ocr-copy" type="button" disabled>Copy text</button></div><textarea id="ocr-output" rows="10" placeholder="Your extracted text will appear here. You can also edit it before copying." spellcheck="false"></textarea><p class="hint" id="ocr-copy-status">Review the result for OCR mistakes before using it.</p></div>
-<div class="priv"><b>🔒</b> OCR runs in your browser. Your selected image is not intentionally uploaded to FixerTools. The OCR engine and language data may be downloaded from the CDN when first used.</div>
-</div>
-<section class="sec"><h2>How to convert an image to text</h2><p class="sub">Use this free online OCR tool to turn text in a picture into editable text.</p><ol class="steps"><li><b>Select an image</b>Choose a JPG, PNG, WebP, BMP or GIF image from your phone or computer.</li><li><b>Check the preview</b>Make sure the correct screenshot, photo or scanned page is selected.</li><li><b>Extract the text</b>Select Extract Text and wait while OCR recognises the visible printed text.</li><li><b>Copy the result</b>Review the editable text and use Copy text to place it on your clipboard.</li></ol></section>
-<section class="sec seo-content"><h2>Extract text from screenshots, photos and scanned images</h2><p>An image to text converter uses optical character recognition (OCR) to identify letters and words inside an image. It can help turn a screenshot, receipt, printed note, form or scanned page into text you can edit, search or reuse.</p><p>For better results, use a sharp image with good lighting, strong contrast and straight, clearly visible text. OCR may not reproduce the original layout exactly, and it can make mistakes with handwriting, small fonts, columns or decorative type.</p><h3>Image to text for everyday tasks</h3><p>Use OCR to capture a paragraph from a screenshot, copy details from a printed notice, or make text in a photo easier to edit. For image file size reduction, try the <a href="/image-compressor">Image Compressor</a>. To count or review the extracted text, use the <a href="/word-counter">Word Counter</a> or <a href="/word-character-counter">Word &amp; Character Counter</a>. You can also clean formatting with the <a href="/remove-extra-spaces">Remove Extra Spaces</a> tool.</p></section>
-<section class="sec"><h2>Frequently asked questions</h2><p class="sub">Answers about image OCR, supported files and text extraction.</p>
-<details><summary>How do I convert an image to text?</summary><p>Choose an image from your device, check the preview, and select Extract Text. OCR reads the visible characters and places the result in the text box, where you can copy it.</p></details>
-<details><summary>Which image formats are supported?</summary><p>Common browser image formats such as JPG, PNG, WebP, BMP and GIF are supported. Very large or unusual files may not work on every device.</p></details>
-<details><summary>Can I extract text from a screenshot or photo?</summary><p>Yes. The tool can recognise readable printed text in screenshots, photographs, scans and document images. Clear, well-lit images usually produce better results.</p></details>
-<details><summary>Is this image to text converter free?</summary><p>Yes. FixerTools provides this OCR tool free to use, with no account or sign-up required.</p></details>
-<details><summary>Are my images uploaded or stored?</summary><p>OCR is performed in your browser using Tesseract.js. The selected image is processed on your device and is not intentionally uploaded to FixerTools. The OCR engine and language data are downloaded from a CDN when needed.</p></details>
-<details><summary>Can OCR read handwriting?</summary><p>OCR works best with clear printed text. Handwriting recognition is less reliable, especially with cursive writing or low-quality images.</p></details>
-<details><summary>Why is some text missing or incorrect?</summary><p>Blur, glare, low resolution, unusual fonts, skewed pages and complex layouts can affect recognition. Try a sharper, brighter image with the text aligned horizontally.</p></details>
-<details><summary>Does the tool support PDF files?</summary><p>This page accepts image files. To work with a PDF, convert the relevant page to an image first, or use a suitable PDF-to-image tool.</p></details></section><div id="related-tools"></div></div></main>
+ <div class="wrap phero"><p class="crumb"><a href="/">Home</a> / <a href="/#categories">Image Tools</a> / Image to Text</p><div class="eyebrow"><span class="dot"></span> Image tools</div><h1>Image to <span class="gradient">Text Converter</span></h1><p class="lead">Extract editable text from screenshots, photos and scanned image files with OCR. Preview your image, recognise the text and copy the result — right in your browser.</p><div class="badges"><span><b>&checkmark;</b>Free to use</span><span><b>&checkmark;</b>Image preview</span><span><b>&checkmark;</b>Copy extracted text</span><span><b>&checkmark;</b>Browser-based OCR</span></div></div>
+ <div class="wrap">
+  <div class="card" id="image-to-text-tool">
+   <section class="ocr-picker" aria-labelledby="ocr-picker-title">
+    <div class="ocr-picker-icon" aria-hidden="true">🖼️</div>
+    <h2 id="ocr-picker-title">Choose an image to extract text</h2>
+    <p class="t">Select an image from your phone or computer</p>
+    <p class="ocr-formats">JPG, PNG, WebP, BMP or GIF · Maximum 20 MB</p>
+    <label class="ocr-input-label" for="ocr-file">Select image</label>
+    <input id="ocr-file" class="ocr-file-input" type="file" accept="image/jpeg,image/png,image/webp,image/bmp,image/gif,.jpg,.jpeg,.png,.webp,.bmp,.gif" aria-describedby="ocr-file-help">
+    <p id="ocr-file-help" class="hint">The file picker opens directly from the button above. Your image stays in this browser for OCR processing.</p>
+   </section>
+   <section id="ocr-preview-section" class="ocr-preview-section" hidden aria-live="polite">
+    <div class="ocr-preview-head"><b>Image preview</b><button id="ocr-change" class="secondary" type="button">Choose another</button></div>
+    <img id="ocr-preview" alt="Preview of selected image">
+    <p id="ocr-file-name" class="hint"></p>
+   </section>
+   <div class="ocr-actions">
+    <button id="ocr-run" class="primary" type="button" disabled>Extract Text</button>
+    <button id="ocr-clear" class="secondary" type="button">Clear</button>
+   </div>
+   <p id="ocr-status" class="msg" role="status" aria-live="polite">Choose an image to get started.</p>
+   <section id="ocr-progress-wrap" class="ocr-progress" hidden aria-live="polite">
+    <div class="ocr-progress-track"><span id="ocr-progress"></span></div><small id="ocr-progress-label">Preparing OCR…</small>
+   </section>
+   <section id="ocr-result" class="ocr-result" hidden>
+    <div class="ocr-result-head"><label for="ocr-output">Extracted text</label><button id="ocr-copy" class="secondary" type="button" disabled>Copy text</button></div>
+    <textarea id="ocr-output" rows="10" placeholder="Your extracted text will appear here. You can also edit it before copying." spellcheck="false"></textarea>
+    <p id="ocr-copy-status" class="hint">Review the result for OCR mistakes before using it.</p>
+   </section>
+   <p class="priv"><b>🔒</b> OCR runs in your browser using Tesseract.js. Your selected image is processed on your device and is not intentionally uploaded to FixerTools. The OCR engine and language data may be downloaded from a CDN when first used.</p>
+  </div>
+  <section class="sec"><h2>How to convert an image to text</h2><p class="sub">Use this free online OCR tool to turn text in a picture into editable text.</p><ol class="steps"><li><b>Select an image</b>Choose a JPG, PNG, WebP, BMP or GIF image from your phone or computer.</li><li><b>Check the preview</b>Make sure the correct screenshot, photo or scanned page is selected.</li><li><b>Extract the text</b>Select Extract Text and wait while OCR recognises the visible printed text.</li><li><b>Copy the result</b>Review the editable text and use Copy text to place it on your clipboard.</li></ol></section>
+  <section class="sec seo-content"><h2>Extract text from screenshots, photos and scanned images</h2><p>An image to text converter uses optical character recognition (OCR) to identify letters and words inside an image. It can help turn a screenshot, receipt, printed note, form or scanned page into text you can edit, search or reuse.</p><p>For better results, use a sharp image with good lighting, strong contrast and straight, clearly visible text. OCR may not reproduce the original layout exactly, and it can make mistakes with handwriting, small fonts, columns or decorative type.</p><h3>Image to text for everyday tasks</h3><p>Use OCR to capture a paragraph from a screenshot, copy details from a printed notice, or make text in a photo easier to edit. For image file size reduction, try the <a href="/image-compressor">Image Compressor</a>. To count or review the extracted text, use the <a href="/word-counter">Word Counter</a> or <a href="/word-character-counter">Word &amp; Character Counter</a>. You can also clean formatting with the <a href="/remove-extra-spaces">Remove Extra Spaces</a> tool.</p></section>
+  <section class="sec"><h2>Frequently asked questions</h2><p class="sub">Answers about image OCR, supported files and text extraction.</p>
+   <details><summary>How do I convert an image to text?</summary><p>Choose an image from your device, check the preview, and select Extract Text. OCR reads the visible characters and places the result in the text box, where you can copy it.</p></details>
+   <details><summary>Which image formats are supported?</summary><p>Common browser image formats such as JPG, PNG, WebP, BMP and GIF are supported. Very large or unusual files may not work on every device.</p></details>
+   <details><summary>Can I extract text from a screenshot or photo?</summary><p>Yes. The tool can recognise readable printed text in screenshots, photographs, scans and document images. Clear, well-lit images usually produce better results.</p></details>
+   <details><summary>Is this image to text converter free?</summary><p>Yes. FixerTools provides this OCR tool free to use, with no account or sign-up required.</p></details>
+   <details><summary>Are my images uploaded or stored?</summary><p>OCR is performed in your browser using Tesseract.js. The selected image is processed on your device and is not intentionally uploaded to FixerTools. The OCR engine and language data are downloaded from a CDN when needed.</p></details>
+   <details><summary>Can OCR read handwriting?</summary><p>OCR works best with clear printed text. Handwriting recognition is less reliable, especially with cursive writing or low-quality images.</p></details>
+   <details><summary>Why is some text missing or incorrect?</summary><p>Blur, glare, low resolution, unusual fonts, skewed pages and complex layouts can affect recognition. Try a sharper, brighter image with the text aligned horizontally.</p></details>
+   <details><summary>Does the tool support PDF files?</summary><p>This page accepts image files. To work with a PDF, convert the relevant page to an image first, or use a suitable PDF-to-image tool.</p></details>
+  </section>
+  <div id="related-tools"></div>
+ </div>
+</main>
 <style>
-body[data-page="image-to-text"] .drop{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0 0 12px;padding:28px 18px;border:2px dashed var(--line2,rgba(148,163,184,.35));border-radius:16px;text-align:center}
-body[data-page="image-to-text"] .drop[hidden],body[data-page="image-to-text"] .ocr-preview-wrap[hidden],body[data-page="image-to-text"] .ocr-progress[hidden],body[data-page="image-to-text"] .ocr-result[hidden],body[data-page="image-to-text"] .ocr-file-input[hidden]{display:none!important}
-body[data-page="image-to-text"] .ocr-preview-wrap{margin:8px 0 14px;padding:14px;border:1px solid var(--line2,rgba(148,163,184,.28));border-radius:16px;background:var(--panel2,#121d33)}
- body[data-page="image-to-text"] .ocr-file-input{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;opacity:0}
- body[data-page="image-to-text"] .ocr-file-trigger{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;user-select:none}
- body[data-page="image-to-text"] .ocr-file-input:focus-visible+.ocr-file-trigger{outline:2px solid var(--accent,#8b5cf6);outline-offset:3px}
+body[data-page="image-to-text"] .ocr-picker{display:flex;flex-direction:column;align-items:center;gap:10px;padding:28px 18px;margin:0 0 14px;border:2px dashed var(--line2,rgba(148,163,184,.35));border-radius:16px;text-align:center}
+body[data-page="image-to-text"] .ocr-picker h2{margin:0;font-size:1.15rem}
+body[data-page="image-to-text"] .ocr-picker-icon{font-size:2rem}
+body[data-page="image-to-text"] .ocr-formats{margin:0;color:var(--muted,#9ba9c2);font-size:.9rem}
+body[data-page="image-to-text"] .ocr-input-label{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 24px;border-radius:12px;background:var(--primary,#6558e8);color:#fff;font-weight:700}
+body[data-page="image-to-text"] .ocr-file-input{display:block;width:min(100%,360px);min-height:46px;padding:7px;border:1px solid var(--line2,rgba(148,163,184,.35));border-radius:12px;background:var(--field,#0b1324);color:var(--text,#f4f7ff);font:inherit}
+body[data-page="image-to-text"] .ocr-file-input::file-selector-button{min-height:32px;margin-right:10px;padding:6px 12px;border:0;border-radius:8px;background:var(--primary,#6558e8);color:#fff;font-weight:700}
+body[data-page="image-to-text"] .ocr-preview-section{margin:8px 0 14px;padding:14px;border:1px solid var(--line2,rgba(148,163,184,.28));border-radius:16px;background:var(--panel2,#121d33)}
+body[data-page="image-to-text"] [hidden]{display:none!important}
 body[data-page="image-to-text"] .ocr-preview-head,body[data-page="image-to-text"] .ocr-result-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 body[data-page="image-to-text"] #ocr-preview{display:block;max-width:100%;max-height:420px;margin:0 auto;border-radius:10px;object-fit:contain;background:#080d1b}
 body[data-page="image-to-text"] .ocr-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 18px}
@@ -56,7 +86,7 @@ body[data-page="image-to-text"] .ocr-progress-track{height:8px;overflow:hidden;b
 body[data-page="image-to-text"] .ocr-progress-track span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--teal,#4de4ce),var(--purple,#8b83ff));transition:width .2s}
 body[data-page="image-to-text"] .ocr-progress small{display:block;margin-top:8px;color:var(--muted,#9ba9c2)}
 body[data-page="image-to-text"] .ocr-actions button:disabled,body[data-page="image-to-text"] .ocr-result-head button:disabled{opacity:.5;cursor:not-allowed}
-@media(max-width:640px){body[data-page="image-to-text"] .ocr-preview-head,body[data-page="image-to-text"] .ocr-result-head{align-items:flex-start;flex-direction:row}}
+@media(max-width:640px){body[data-page="image-to-text"] .ocr-preview-head,body[data-page="image-to-text"] .ocr-result-head{align-items:center}}
 </style>
 <footer>
 <div class="wrap">
@@ -77,97 +107,103 @@ body[data-page="image-to-text"] .ocr-actions button:disabled,body[data-page="ima
 <nav class="side-links"><a href="/privacy-policy">Privacy Policy</a><a href="/terms-and-conditions">Terms &amp; Conditions</a><a href="/disclaimer">Disclaimer</a><a href="/cookie-policy">Cookie Policy</a></nav>
 </div>
 </aside>
-<script>(function(){
+
+<div class="overlay" id="overlay"></div>
+<aside aria-hidden="true" aria-label="Sidebar menu" class="sidebar" id="sidebar">
+ <div class="side-head"><a class="brand" href="/"><span class="brand-mark"><img src="/logo.png" alt="" width="38" height="38"></span><span>Fixer<span>Tools</span></span></a><button aria-label="Close menu" class="menu-btn" id="sideClose">✕</button></div>
+ <div class="side-body"><div class="side-label">Menu</div><nav class="side-links"><a href="/#tools">All Tools</a><a href="/#categories">Categories</a><a href="/#why-us">Why FixerTools</a><a href="/about">About</a><a href="/contact">Contact</a></nav><div class="side-label">Legal</div><nav class="side-links"><a href="/privacy-policy">Privacy Policy</a><a href="/terms-and-conditions">Terms &amp; Conditions</a><a href="/disclaimer">Disclaimer</a><a href="/cookie-policy">Cookie Policy</a></nav></div>
+</aside>
+<script>
+(function(){
 "use strict";
-var resultWrap=document.getElementById("ocr-result");
 var fileInput=document.getElementById("ocr-file");
-var selectBtn=document.getElementById("ocr-select");
-var drop=document.getElementById("ocr-drop");
-var previewWrap=document.getElementById("ocr-preview-wrap");
+var previewSection=document.getElementById("ocr-preview-section");
 var preview=document.getElementById("ocr-preview");
 var fileName=document.getElementById("ocr-file-name");
-var run=document.getElementById("ocr-run");
-var clear=document.getElementById("ocr-clear");
-var change=document.getElementById("ocr-change");
+var runButton=document.getElementById("ocr-run");
+var clearButton=document.getElementById("ocr-clear");
+var changeButton=document.getElementById("ocr-change");
 var output=document.getElementById("ocr-output");
-var copy=document.getElementById("ocr-copy");
+var resultSection=document.getElementById("ocr-result");
+var copyButton=document.getElementById("ocr-copy");
 var status=document.getElementById("ocr-status");
-var progressWrap=document.getElementById("ocr-progress-wrap");
-var progress=document.getElementById("ocr-progress");
+var progressSection=document.getElementById("ocr-progress-wrap");
+var progressBar=document.getElementById("ocr-progress");
 var progressLabel=document.getElementById("ocr-progress-label");
 var copyStatus=document.getElementById("ocr-copy-status");
-var selected=null,previewUrl=null,busy=false;
-function say(message){status.textContent=message;status.classList.add("show");}
-function resetResult(){output.value="";copy.disabled=true;resultWrap.hidden=true;copyStatus.textContent="Review the result for OCR mistakes before using it.";}
-function releasePreview(){if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null;}preview.onload=null;preview.onerror=null;preview.removeAttribute("src");}
-function showUploader(){previewWrap.hidden=true;drop.hidden=false;}
-function chooseFile(){if(!busy)fileInput.click();}
-change.addEventListener("click",chooseFile);
-fileInput.addEventListener("change",function(){var file=fileInput.files&&fileInput.files[0];fileInput.value="";if(file)setFile(file);});
-function setFile(file){
- var ext=(file.name||"").split(".").pop().toLowerCase();
- var mime=(file.type||"").toLowerCase();
- var validTypes=["image/jpeg","image/png","image/webp","image/bmp","image/gif"];
- var validExt=["jpg","jpeg","png","webp","bmp","gif"];
- if(validTypes.indexOf(mime)===-1&&validExt.indexOf(ext)===-1){say("Unsupported image. Please select a JPG, PNG, WebP, BMP or GIF file.");return;}
- if(file.size>20*1024*1024){say("Please choose an image smaller than 20 MB.");return;}
- if(!file.size){say("This image file is empty. Please choose another image.");return;}
- selected=null;run.disabled=true;resetResult();progressWrap.hidden=true;
- releasePreview();say("Loading image preview…");
- try{
-  previewUrl=URL.createObjectURL(file);
-  preview.onload=function(){
-   selected=file;previewWrap.hidden=false;drop.hidden=true;
-   fileName.textContent=(file.name||"Selected image")+" · "+(file.size/1024/1024).toFixed(2)+" MB";
-   run.disabled=false;say("Image ready. Click Extract Text.");
-  };
-  preview.onerror=function(){selected=null;run.disabled=true;releasePreview();showUploader();say("This image format could not be previewed by your browser. Please try JPG or PNG.");};
-  preview.src=previewUrl;
- }catch(error){selected=null;run.disabled=true;showUploader();say("Could not open this image. Please try another JPG or PNG file.");}
+var currentFile=null,previewUrl=null,isBusy=false,selectionVersion=0;
+function message(text){status.textContent=text;status.classList.add("show");}
+function clearResult(){output.value="";copyButton.disabled=true;resultSection.hidden=true;copyStatus.textContent="Review the result for OCR mistakes before using it.";}
+function revokePreview(){if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null;}}
+function resetTool(){
+ selectionVersion++;currentFile=null;fileInput.value="";preview.removeAttribute("src");revokePreview();
+ previewSection.hidden=true;runButton.disabled=true;progressSection.hidden=true;progressBar.style.width="0%";
+ clearResult();message("Choose an image to get started.");
 }
-["dragenter","dragover"].forEach(function(type){drop.addEventListener(type,function(event){event.preventDefault();drop.classList.add("dragover");});});
-["dragleave","drop"].forEach(function(type){drop.addEventListener(type,function(event){event.preventDefault();drop.classList.remove("dragover");});});
-drop.addEventListener("drop",function(event){var files=event.dataTransfer&&event.dataTransfer.files;if(files&&files[0])setFile(files[0]);});
-clear.addEventListener("click",function(){
- if(busy)return;
- selected=null;fileInput.value="";releasePreview();showUploader();resetResult();
- progressWrap.hidden=true;progress.style.width="0%";run.disabled=true;
- say("Choose an image to get started.");
-});
-run.addEventListener("click",async function(){
- if(!selected||busy)return;
- if(!window.Tesseract||typeof window.Tesseract.recognize!=="function"){say("OCR engine did not load. Check your internet connection and refresh the page.");return;}
- busy=true;run.disabled=true;change.disabled=true;selectBtn.disabled=true;
- resetResult();progressWrap.hidden=false;progress.style.width="0%";progressLabel.textContent="Preparing OCR…";
- say("Extracting text… please wait.");
+function acceptFile(file){
+ if(isBusy)return;
+ if(!file)return;
+ var allowed=["image/jpeg","image/png","image/webp","image/bmp","image/gif"];
+ var extension=(file.name.split(".").pop()||"").toLowerCase();
+ var allowedExtensions=["jpg","jpeg","png","webp","bmp","gif"];
+ if(allowed.indexOf(file.type)===-1&&allowedExtensions.indexOf(extension)===-1){message("Unsupported image. Please choose JPG, PNG, WebP, BMP or GIF.");fileInput.value="";return;}
+ if(file.size===0){message("This file is empty. Please choose another image.");fileInput.value="";return;}
+ if(file.size>20*1024*1024){message("Please choose an image smaller than 20 MB.");fileInput.value="";return;}
+ var thisSelection=++selectionVersion;
+ currentFile=null;runButton.disabled=true;clearResult();progressSection.hidden=true;previewSection.hidden=true;
+ revokePreview();message("Loading image preview…");
+ var reader=new FileReader();
+ reader.onload=function(event){
+  if(thisSelection!==selectionVersion)return;
+  preview.onload=function(){
+   if(thisSelection!==selectionVersion)return;
+   currentFile=file;previewSection.hidden=false;runButton.disabled=false;
+   fileName.textContent=file.name+" · "+(file.size/1048576).toFixed(2)+" MB";
+   message("Image ready. Click Extract Text.");
+  };
+  preview.onerror=function(){
+   if(thisSelection!==selectionVersion)return;
+   currentFile=null;runButton.disabled=true;message("This image could not be previewed. Please try a JPG or PNG image.");
+  };
+  preview.src=event.target.result;
+ };
+ reader.onerror=function(){if(thisSelection===selectionVersion){currentFile=null;runButton.disabled=true;message("Could not read this file. Please try another image.");}};
+ reader.readAsDataURL(file);
+}
+fileInput.addEventListener("change",function(){var chosen=fileInput.files&&fileInput.files[0];if(chosen)acceptFile(chosen);});
+changeButton.addEventListener("click",function(){if(!isBusy){fileInput.focus();}});
+clearButton.addEventListener("click",function(){if(!isBusy)resetTool();});
+runButton.addEventListener("click",async function(){
+ if(!currentFile||isBusy)return;
+ if(!window.Tesseract||typeof window.Tesseract.recognize!=="function"){message("OCR engine did not load. Check your internet connection and refresh the page.");return;}
+ isBusy=true;runButton.disabled=true;clearButton.disabled=true;changeButton.disabled=true;fileInput.disabled=true;
+ clearResult();progressSection.hidden=false;progressBar.style.width="0%";progressLabel.textContent="Preparing OCR…";message("Extracting text… please wait.");
  try{
-  var result=await window.Tesseract.recognize(selected,"eng",{logger:function(message){
-   if(message.status)progressLabel.textContent=message.status.replace(/\b\w/g,function(ch){return ch.toUpperCase();});
-   if(typeof message.progress==="number")progress.style.width=Math.round(message.progress*100)+"%";
+  var result=await window.Tesseract.recognize(currentFile,"eng",{logger:function(info){
+   if(info.status)progressLabel.textContent=info.status.replace(/\b\w/g,function(c){return c.toUpperCase();});
+   if(typeof info.progress==="number")progressBar.style.width=Math.round(info.progress*100)+"%";
   }});
-  var extracted=(result&&result.data&&result.data.text||"").trim();
-  output.value=extracted;resultWrap.hidden=false;copy.disabled=!extracted;
-  copyStatus.textContent=extracted?"Text is ready. Tap Copy text to copy it.":"No text was recognised in this image.";
-  progress.style.width="100%";
-  say(extracted?"Text extracted successfully.":"No readable text found. Try a clearer image.");
-  resultWrap.scrollIntoView({behavior:"smooth",block:"nearest"});
- }catch(error){console.error("OCR error:",error);resultWrap.hidden=true;say("Text extraction failed. Check your connection and try again.");}
- finally{busy=false;run.disabled=!selected;change.disabled=false;selectBtn.disabled=false;}
+  var text=(result&&result.data&&result.data.text||"").trim();
+  output.value=text;resultSection.hidden=false;copyButton.disabled=!text;
+  copyStatus.textContent=text?"Text is ready. Tap Copy text to copy it.":"No text was recognised in this image.";
+  progressBar.style.width="100%";message(text?"Text extracted successfully.":"No readable text found. Try a clearer image.");
+ }catch(error){console.error("OCR failed:",error);message("Text extraction failed. Check your internet connection and try again.");}
+ finally{isBusy=false;runButton.disabled=!currentFile;clearButton.disabled=false;changeButton.disabled=false;fileInput.disabled=false;}
 });
-copy.addEventListener("click",async function(){
- var text=output.value.trim();if(!text)return;
+copyButton.addEventListener("click",async function(){
+ if(!output.value.trim())return;
  try{
-  if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(output.value);}
-  else throw new Error("Clipboard API unavailable");
-  copyStatus.textContent="Copied successfully!";
+  if(!navigator.clipboard||!window.isSecureContext)throw new Error("Clipboard API unavailable");
+  await navigator.clipboard.writeText(output.value);copyStatus.textContent="Copied successfully!";
  }catch(error){
   output.focus();output.select();var copied=false;
   try{copied=document.execCommand("copy");}catch(ignore){}
   copyStatus.textContent=copied?"Copied successfully!":"Text selected. Use your device's Copy command.";
  }
 });
-output.addEventListener("input",function(){copy.disabled=!output.value.trim();});
-window.addEventListener("beforeunload",releasePreview);
-})();</script>
+output.addEventListener("input",function(){copyButton.disabled=!output.value.trim();});
+window.addEventListener("beforeunload",revokePreview);
+})();
+</script>
 </body>
 </html>
