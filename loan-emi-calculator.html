@@ -157,6 +157,7 @@ body[data-page="loan-emi-calculator"] .loan-hero-points i{display:grid;place-ite
 <div class="btnrow"><button class="btn main" id="copy">Copy summary</button><button class="btn ghost" id="reset">Reset</button></div>
 </section>
 <aside aria-label="Loan results" class="card side">
+<p class="sub" id="calcError" role="status" aria-live="polite" hidden>These values are too large to calculate reliably. Please enter a smaller loan amount or interest rate.</p>
 <div class="emi"><small>Monthly payment (EMI)</small><b id="emi">0.00</b><span id="emiNote">for 60 months</span></div>
 <div class="donut">
 <div class="interest-meter"><div class="meter-top"><span>Interest share of total</span><strong id="ipct">0%</strong></div><div class="meter-track"><span id="ringI"></span></div></div>
