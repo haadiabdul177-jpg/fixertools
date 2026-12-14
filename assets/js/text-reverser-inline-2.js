@@ -12,7 +12,7 @@ function reverseText() {
     return;
   }
   
-  var reversed = input.split('').reverse().join('');
+  var reversed = Array.from(input).reverse().join('');
   
   var resultHtml = '<div class="result-box"><h3>Reversed Text</h3>';
   resultHtml += '<p><strong>' + escapeHtml(input) + '</strong></p>';
