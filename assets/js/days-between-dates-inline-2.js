@@ -12,7 +12,10 @@ function calculateDays() {
   
   var resultHtml = '<div class="result-box"><h3>' + days + ' days</h3>';
   resultHtml += '<p class="sub-text">Between ' + start.toLocaleDateString() + ' and ' + end.toLocaleDateString() + '</p>';
-  resultHtml += '<div class="details">' + (end > start ? 'End date is later' : 'Start date is later') + '</div></div>';
+  var dateRelation = end.getTime() === start.getTime()
+    ? 'Both dates are the same'
+    : (end > start ? 'End date is later' : 'Start date is later');
+  resultHtml += '<div class="details">' + dateRelation + '</div></div>';
   
   document.getElementById('days-result').innerHTML = resultHtml;
   showSuccess('Days calculated successfully.');
