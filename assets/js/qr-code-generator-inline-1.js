@@ -29,8 +29,9 @@ function render(){
   const data=payload(),fg=$('#fg').value,bg=$('#bg').value,size=+$('#size').value;
   box.innerHTML='';note.textContent='';
   const l1=lum(fg),l2=lum(bg);
-  if(l1>l2)note.textContent='Tip: a dark code on a light background scans best.';
-  else if((l2+.05)/(l1+.05)<3)note.textContent='Low contrast. Some phones may not scan this code.';
+  const contrast=(Math.max(l1,l2)+.05)/(Math.min(l1,l2)+.05);
+  if(contrast<3)note.textContent='Low contrast. Some phones may not scan this code.';
+  else if(l1>l2)note.textContent='Tip: a dark code on a light background generally scans best.';
   if(!data){frame.classList.add('blank');dl.disabled=true;return;}
   try{
     new QRCode(box,{text:data,width:size,height:size,colorDark:fg,colorLight:bg,correctLevel:QRCode.CorrectLevel[$('#ec').value]});
