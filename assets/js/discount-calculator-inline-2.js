@@ -14,8 +14,12 @@ function calculateDiscount() {
     return;
   }
   
-  var discountAmount = (price * percent) / 100;
+  var discountAmount = price * (percent / 100);
   var finalPrice = price - discountAmount;
+  if (!Number.isFinite(discountAmount) || !Number.isFinite(finalPrice)) {
+    showError('These values are too large to calculate safely. Please enter smaller numbers.');
+    return;
+  }
   
   var resultHtml = '<div class="result-box"><h3>Savings: $' + discountAmount.toFixed(2) + '</h3>';
   resultHtml += '<p>Final Price: $' + finalPrice.toFixed(2) + '</p>';
