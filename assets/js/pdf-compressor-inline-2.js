@@ -62,11 +62,14 @@ function compress(){
       if(!numPages)throw new Error('This PDF has no pages to compress.');
        if(numPages>100){await jsDoc.destroy();throw new Error('This PDF has more than 100 pages. Please split it into smaller files to protect your browser memory.');}
       var out=await PDFLib.PDFDocument.create();
-      var rendered=false;
+      var rendered=false,totalPixels=0;
       for(var i=1;i<=numPages;i++){
         var page=await jsDoc.getPage(i);
         var vp=page.getViewport({scale:cfg.scale});
-        if(!Number.isFinite(vp.width)||!Number.isFinite(vp.height)||vp.width*vp.height>20000000){throw new Error('A page is too large to render safely. Try a smaller PDF or split the document.');}
+        var pagePixels=Math.ceil(vp.width)*Math.ceil(vp.height);
+        if(!Number.isFinite(vp.width)||!Number.isFinite(vp.height)||pagePixels>20000000){throw new Error('A page is too large to render safely. Try a smaller PDF or split the document.');}
+        totalPixels+=pagePixels;
+        if(totalPixels>80000000){throw new Error('This PDF contains too many pixels to process safely in one batch. Split it into smaller PDFs and try again.');}
         canvas=document.createElement('canvas');
         canvas.width=Math.max(1,Math.floor(vp.width));canvas.height=Math.max(1,Math.floor(vp.height));
         var ctx=canvas.getContext('2d');
