@@ -15,14 +15,37 @@ function calculateAgeDifference() {
     return;
   }
   
-  var msDiff = Math.abs(dob2 - dob1);
-  var years = Math.floor(msDiff / (1000 * 60 * 60 * 24 * 365.25));
-  var months = Math.floor((msDiff % (1000 * 60 * 60 * 24 * 365.25)) / (1000 * 60 * 60 * 24 * 30.44));
-  var days = Math.floor((msDiff % (1000 * 60 * 60 * 24 * 30.44)) / (1000 * 60 * 60 * 24));
+  var earlier = dob1 <= dob2 ? dob1 : dob2;
+  var later = dob1 <= dob2 ? dob2 : dob1;
+
+  function clampedDate(year, month, day) {
+    var normalized = new Date(Date.UTC(year, month, 1));
+    var lastDay = new Date(Date.UTC(normalized.getUTCFullYear(), normalized.getUTCMonth() + 1, 0)).getUTCDate();
+    return new Date(Date.UTC(normalized.getUTCFullYear(), normalized.getUTCMonth(), Math.min(day, lastDay)));
+  }
+
+  var years = later.getUTCFullYear() - earlier.getUTCFullYear();
+  var anniversary = clampedDate(earlier.getUTCFullYear() + years, earlier.getUTCMonth(), earlier.getUTCDate());
+  if (anniversary > later) {
+    years--;
+    anniversary = clampedDate(earlier.getUTCFullYear() + years, earlier.getUTCMonth(), earlier.getUTCDate());
+  }
+
+  var months = (later.getUTCFullYear() - anniversary.getUTCFullYear()) * 12 +
+    (later.getUTCMonth() - anniversary.getUTCMonth());
+  var monthAnchor = clampedDate(anniversary.getUTCFullYear(), anniversary.getUTCMonth() + months, anniversary.getUTCDate());
+  if (monthAnchor > later) {
+    months--;
+    monthAnchor = clampedDate(anniversary.getUTCFullYear(), anniversary.getUTCMonth() + months, anniversary.getUTCDate());
+  }
+  var days = Math.round((later.getTime() - monthAnchor.getTime()) / 86400000);
   
   var resultHtml = '<div class="result-box"><h3>' + (years > 0 ? years + ' years ' : '') + (months > 0 ? months + ' months ' : '') + days + ' days</h3>';
   resultHtml += '<p class="sub-text">Age difference between ' + name1 + ' and ' + name2 + '</p>';
-  resultHtml += '<div class="details">' + (dob1 > dob2 ? name1 + ' is older' : name2 + ' is older') + '</div></div>';
+  var ageOrder = dob1.getTime() === dob2.getTime()
+    ? 'Both have the same date of birth'
+    : (dob1 < dob2 ? name1 + ' is older' : name2 + ' is older');
+  resultHtml += '<div class="details">' + ageOrder + '</div></div>';
   
   document.getElementById('age-difference-result').innerHTML = resultHtml;
   showSuccess('Age difference calculated successfully.');
