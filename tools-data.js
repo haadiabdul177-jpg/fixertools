@@ -88,7 +88,7 @@ window.FIXERTOOLS = {
       name: "Time Calculator",
       url: "/time-calculator",
       category: "Calculators",
-      description: "Add or subtract time hours, minutes, seconds.",
+      description: "Convert a duration between hours, minutes and seconds.",
       keywords: ["time", "hours", "minutes", "seconds", "add", "subtract", "duration"],
       icon: "⏱️",
       relatedTools: ["days-between-dates", "age-calculator", "age-difference-calculator"],
