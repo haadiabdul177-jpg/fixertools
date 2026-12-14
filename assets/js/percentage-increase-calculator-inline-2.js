@@ -1,4 +1,11 @@
-function readNumericInput(value) {\n  var s = String(value).trim();\n  if (!/^[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:e[+-]?\\d+)?$/i.test(s)) return NaN;\n  var n = Number(s);\n  return Number.isFinite(n) ? n : NaN;\n}\n\nfunction calculatePercentage() {
+function readNumericInput(value) {
+  var s = String(value).trim();
+  if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(s)) return NaN;
+  var n = Number(s);
+  return Number.isFinite(n) ? n : NaN;
+}
+
+function calculatePercentage() {
   var original = readNumericInput(document.getElementById('original-value').value);
   var newVal = readNumericInput(document.getElementById('new-value').value);
   
