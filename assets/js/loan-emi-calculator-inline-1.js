@@ -4,16 +4,16 @@ menuBtn.addEventListener('click',()=>{const o=nav.classList.toggle('open');menuB
 $('#year').textContent=new Date().getFullYear();
 
 const D={amount:100000,rate:8,term:5,unit:'y'};
-const num=v=>{const n=parseFloat(String(v).replace(/,/g,''));return isFinite(n)&&n>0?n:0;};
+const num=v=>{const s=String(v).replace(/,/g,'').trim();if(!/^(?:\\d+(?:\\.\\d*)?|\\.\\d+)$/.test(s))return 0;const n=Number(s);return Number.isFinite(n)&&n>0?n:0;};
 const f0=n=>n.toLocaleString(undefined,{maximumFractionDigits:0});
 const f2=n=>n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
 let unit='y';
 
 function calc(){
   const P=num($('#amount').value),R=num($('#rate').value),T=num($('#term').value);
-  const n=Math.max(0,Math.round(unit==='y'?T*12:T)),r=R/1200;
+  const maxTerm=unit==='y'?40:480;const safeT=Math.min(T,maxTerm);if(T>maxTerm){$('#term').value=safeT;$('#termR').value=safeT;}const n=Math.max(0,Math.round(unit==='y'?safeT*12:safeT)),r=R/1200;
   let emi=0;
-  if(P>0&&n>0)emi=r===0?P/n:P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+  if(P>0&&n>0)emi=r===0?P/n:(P*r)/(1-Math.pow(1+r,-n));if(!Number.isFinite(emi))emi=0;
   const total=emi*n,intr=Math.max(0,total-P),ip=total>0?intr/total*100:0;
   $('#emi').textContent=f2(emi);$('#emiNote').textContent='for '+n+' month'+(n===1?'':'s');
   $('#prin').textContent=f0(P);$('#int').textContent=f0(intr);$('#total').textContent=f0(total);
