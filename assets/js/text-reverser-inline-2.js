@@ -1,3 +1,9 @@
+function escapeHtml(value) {
+  return String(value).replace(/[&<>\"']/g, function (char) {
+    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', "'": '&#39;' })[char];
+  });
+}
+
 function reverseText() {
   var input = document.getElementById('text-input').value;
   
@@ -9,8 +15,8 @@ function reverseText() {
   var reversed = input.split('').reverse().join('');
   
   var resultHtml = '<div class="result-box"><h3>Reversed Text</h3>';
-  resultHtml += '<p><strong>' + input + '</strong></p>';
-  resultHtml += '<p>' + reversed + '</p>';
+  resultHtml += '<p><strong>' + escapeHtml(input) + '</strong></p>';
+  resultHtml += '<p>' + escapeHtml(reversed) + '</p>';
   resultHtml += '<p class="sub-text">Original text reversed character by character</p></div>';
   
   document.getElementById('text-result').innerHTML = resultHtml;
