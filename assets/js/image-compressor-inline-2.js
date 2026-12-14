@@ -30,8 +30,8 @@ function addFiles(fl){
 }
 function load(it){
   var img=new Image();it.srcUrl=URL.createObjectURL(it.file);
-  img.onload=function(){it.img=img;it.w=img.naturalWidth;it.h=img.naturalHeight;if(!it.w||!it.h||it.w*it.h>40000000){it.state='error';it.err='This image is too large to process safely (maximum 40 megapixels).';it.dirty=false;URL.revokeObjectURL(it.srcUrl);it.srcUrl=null;render();return;}it.state='queued';render();schedule(0)};
-  img.onerror=function(){it.state='error';it.err='Could not open this image. It may be damaged or in an unsupported format.';it.dirty=false;if(it.srcUrl){URL.revokeObjectURL(it.srcUrl);it.srcUrl=null;}render()};
+  img.onload=function(){if(it.removed){if(it.srcUrl)URL.revokeObjectURL(it.srcUrl);it.srcUrl=null;return;}it.img=img;it.w=img.naturalWidth;it.h=img.naturalHeight;if(!it.w||!it.h||it.w*it.h>40000000){it.state='error';it.err='This image is too large to process safely (maximum 40 megapixels).';it.dirty=false;URL.revokeObjectURL(it.srcUrl);it.srcUrl=null;render();return;}it.state='queued';render();schedule(0)};
+  img.onerror=function(){if(it.removed)return;it.state='error';it.err='Could not open this image. It may be damaged or in an unsupported format.';it.dirty=false;if(it.srcUrl){URL.revokeObjectURL(it.srcUrl);it.srcUrl=null;}render()};
   img.src=it.srcUrl;
 }
 
@@ -62,6 +62,7 @@ async function run(){
     try{
       var r=await encode(it,q,type,maxd);
       if(my!==runId)return;
+      if(items.indexOf(it)===-1)continue;
       if(it.outUrl)URL.revokeObjectURL(it.outUrl);
       it.keep=r.blob.size>=it.file.size;
       it.final=it.keep?it.file:r.blob;
@@ -69,6 +70,7 @@ async function run(){
       it.outUrl=URL.createObjectURL(it.final);it.ow=r.w;it.oh=r.h;it.state='done';it.dirty=false;it.err='';
     }catch(e){
       if(my!==runId)return;
+      if(items.indexOf(it)===-1)continue;
       it.state='error';it.dirty=false;
       it.err=(e&&e.message==='format')?'Your browser could not create this format. Try JPEG.':'This image is too large for your device to process. Try a smaller maximum size.';
     }
@@ -108,7 +110,7 @@ function render(){
 }
 function remove(id){
   var i=items.findIndex(function(x){return x.id===id});if(i<0)return;
-  var it=items[i];if(it.srcUrl)URL.revokeObjectURL(it.srcUrl);if(it.outUrl)URL.revokeObjectURL(it.outUrl);
+  var it=items[i];it.removed=true;it.img=null;if(it.srcUrl)URL.revokeObjectURL(it.srcUrl);if(it.outUrl)URL.revokeObjectURL(it.outUrl);
   items.splice(i,1);render();
 }
 function clearAll(){runId++;clearTimeout(timer);items.forEach(function(it){if(it.srcUrl)URL.revokeObjectURL(it.srcUrl);if(it.outUrl)URL.revokeObjectURL(it.outUrl)});items=[];notice('');render()}
@@ -179,7 +181,7 @@ drop.addEventListener('drop',function(e){if(e.dataTransfer&&e.dataTransfer.files
 ['dragover','drop'].forEach(function(ev){window.addEventListener(ev,function(e){if(e.target!==drop&&!drop.contains(e.target))e.preventDefault()})});
 function presetMark(){[].forEach.call(document.querySelectorAll('.preset'),function(b){b.classList.toggle('on',b.dataset.q===qEl.value)})}
 qEl.addEventListener('input',function(){qVal.textContent=qEl.value+'%';presetMark();markAll();schedule(300)});
-[].forEach.call(document.querySelectorAll('.preset'),function(b){b.addEventListener('click',function(){b.dataset.q;qVal.textContent=qEl.value+'%';presetMark();markAll();schedule(0)})});
+[].forEach.call(document.querySelectorAll('.preset'),function(b){b.addEventListener('click',function(){qEl.value=b.dataset.q;qVal.textContent=qEl.value+'%';presetMark();markAll();schedule(0)})});
 fmtEl.addEventListener('change',function(){markAll();schedule(0)});dimEl.addEventListener('change',function(){markAll();schedule(0)});
 $('clear').addEventListener('click',clearAll);
 })();
