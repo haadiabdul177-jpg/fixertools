@@ -4,7 +4,7 @@ menuBtn.addEventListener('click',()=>{const o=nav.classList.toggle('open');menuB
 $('#year').textContent=new Date().getFullYear();
 
 const val=id=>{const t=$(id).value.trim().replace(/,/g,'');if(t===''||t==='-')return NaN;const n=Number(t);return isFinite(n)?n:NaN;};
-const f=n=>n.toLocaleString(undefined,{maximumFractionDigits:4});
+const f=n=>Number.isFinite(n)?n.toLocaleString(undefined,{maximumFractionDigits:4}):'Value too large to calculate';
 function show(k,cls,label,text){const r=$('#r'+k);r.className='res '+cls;$('#s'+k).textContent=label;$('#v'+k).textContent=text;}
 
 function calc(){
