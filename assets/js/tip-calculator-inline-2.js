@@ -21,9 +21,13 @@ function calculateTip() {
     return;
   }
   
-  var tipAmount = (bill * percent) / 100;
+  var tipAmount = bill * (percent / 100);
   var totalBill = bill + tipAmount;
   var amountPerPerson = totalBill / people;
+  if (!Number.isFinite(tipAmount) || !Number.isFinite(totalBill) || !Number.isFinite(amountPerPerson)) {
+    showError('These values are too large to calculate safely. Please enter smaller numbers.');
+    return;
+  }
   
   var resultHtml = '<div class="result-box"><h3>Tip Amount: $' + tipAmount.toFixed(2) + '</h3>';
   resultHtml += '<p>Total Bill: $' + totalBill.toFixed(2) + '</p>';
