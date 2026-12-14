@@ -207,6 +207,8 @@ function go() {
 input.addEventListener('input', hideMsg);
 goBtn.addEventListener('click', go);
 clearBtn.addEventListener('click', function () {
+  token++;
+  setLoading(false);
   input.value = '';
   hideMsg();
   resetResult();
