@@ -276,7 +276,7 @@ window.FIXERTOOLS = {
       keywords: ["image to text", "ocr", "photo to text", "picture to text", "extract text from image", "image text extractor", "screenshot to text", "jpg to text", "png to text"],
       icon: "🔤",
       relatedTools: ["image-compressor", "word-counter", "word-character-counter", "remove-extra-spaces"],
-      status: "active"
+      status: "coming-soon"
     },
 
     {
