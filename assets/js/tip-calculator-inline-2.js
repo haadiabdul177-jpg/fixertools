@@ -1,4 +1,11 @@
-function readNumericInput(value) {\n  var s = String(value).trim();\n  if (!/^[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:e[+-]?\\d+)?$/i.test(s)) return NaN;\n  var n = Number(s);\n  return Number.isFinite(n) ? n : NaN;\n}\n\nfunction calculateTip() {
+function readNumericInput(value) {
+  var s = String(value).trim();
+  if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(s)) return NaN;
+  var n = Number(s);
+  return Number.isFinite(n) ? n : NaN;
+}
+
+function calculateTip() {
   var bill = readNumericInput(document.getElementById('bill-amount').value);
   var percent = readNumericInput(document.getElementById('tip-percent').value);
   var peopleInput = document.getElementById('people-splitting').value.trim();
