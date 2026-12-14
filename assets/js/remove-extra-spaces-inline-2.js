@@ -1,3 +1,9 @@
+function escapeHtml(value) {
+  return String(value).replace(/[&<>\"']/g, function (char) {
+    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', "'": '&#39;' })[char];
+  });
+}
+
 function cleanText() {
   var input = document.getElementById('text-input').value;
   var removeLeading = document.getElementById('remove-leading').checked;
@@ -22,8 +28,8 @@ function cleanText() {
   }
   
   var resultHtml = '<div class="result-box"><h3>Cleaned Text</h3>';
-  resultHtml += '<p><strong>Original:</strong> ' + input + '</p>';
-  resultHtml += '<p><strong>Cleaned:</strong> ' + result + '</p>';
+  resultHtml += '<p><strong>Original:</strong> ' + escapeHtml(input) + '</p>';
+  resultHtml += '<p><strong>Cleaned:</strong> ' + escapeHtml(result) + '</p>';
   resultHtml += '<p class="sub-text">Extra spaces removed successfully</p></div>';
   
   document.getElementById('clean-result').innerHTML = resultHtml;
