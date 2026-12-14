@@ -4,7 +4,7 @@ menuBtn.addEventListener('click',()=>{const o=nav.classList.toggle('open');menuB
 $('#year').textContent=new Date().getFullYear();
 
 const D={amount:100000,rate:8,term:5,unit:'y'};
-const num=v=>{const s=String(v).replace(/,/g,'').trim();if(!/^(?:\\d+(?:\\.\\d*)?|\\.\\d+)$/.test(s))return 0;const n=Number(s);return Number.isFinite(n)&&n>0?n:0;};
+const num=v=>{const s=String(v).replace(/,/g,'').trim();if(!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(s))return 0;const n=Number(s);return Number.isFinite(n)&&n>0?n:0;};
 const f0=n=>n.toLocaleString(undefined,{maximumFractionDigits:0});
 const f2=n=>n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
 let unit='y';
