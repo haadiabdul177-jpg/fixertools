@@ -1,6 +1,13 @@
+function readNumericInput(value) {
+  var s = String(value).trim();
+  if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(s)) return NaN;
+  var n = Number(s);
+  return Number.isFinite(n) ? n : NaN;
+}
+
 function calculatePercentage() {
-  var original = parseFloat(document.getElementById('original-value').value);
-  var newVal = parseFloat(document.getElementById('new-value').value);
+  var original = readNumericInput(document.getElementById('original-value').value);
+  var newVal = readNumericInput(document.getElementById('new-value').value);
   
   if (isNaN(original) || isNaN(newVal) || original === 0) {
     showError('Please enter valid values (original cannot be 0).');

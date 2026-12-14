@@ -1,6 +1,13 @@
+function readNumericInput(value) {
+  var s = String(value).trim();
+  if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(s)) return NaN;
+  var n = Number(s);
+  return Number.isFinite(n) ? n : NaN;
+}
+
 function calculateDiscount() {
-  var price = parseFloat(document.getElementById('original-price').value);
-  var percent = parseFloat(document.getElementById('discount-percent').value);
+  var price = readNumericInput(document.getElementById('original-price').value);
+  var percent = readNumericInput(document.getElementById('discount-percent').value);
   
   if (isNaN(price) || isNaN(percent) || price < 0 || percent < 0 || percent > 100) {
     showError('Enter a non-negative price and a discount percentage from 0 to 100.');

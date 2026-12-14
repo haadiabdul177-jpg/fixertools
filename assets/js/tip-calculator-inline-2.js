@@ -1,6 +1,13 @@
+function readNumericInput(value) {
+  var s = String(value).trim();
+  if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(s)) return NaN;
+  var n = Number(s);
+  return Number.isFinite(n) ? n : NaN;
+}
+
 function calculateTip() {
-  var bill = parseFloat(document.getElementById('bill-amount').value);
-  var percent = parseFloat(document.getElementById('tip-percent').value);
+  var bill = readNumericInput(document.getElementById('bill-amount').value);
+  var percent = readNumericInput(document.getElementById('tip-percent').value);
   var peopleInput = document.getElementById('people-splitting').value.trim();
   var people = Number(peopleInput);
 
