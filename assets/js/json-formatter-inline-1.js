@@ -8,7 +8,7 @@ const size=s=>{const b=new TextEncoder().encode(s).length;return b<1024?b+' B':b
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 function sortKeys(v){
   if(Array.isArray(v))return v.map(sortKeys);
-  if(v&&typeof v==='object'){const o={};Object.keys(v).sort().forEach(k=>o[k]=sortKeys(v[k]));return o;}
+  if(v&&typeof v==='object'){const o=Object.create(null);Object.keys(v).sort().forEach(k=>o[k]=sortKeys(v[k]));return o;}
   return v;
 }
 function highlight(t){
