@@ -10,8 +10,8 @@
 <meta name="google-adsense-account" content="ca-pub-9122561999298447">
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta name="robots" content="index,follow"/>
-<title>Time Calculator – Add & Subtract Time | FixerTools</title>
-<meta name="description" content="Add or subtract hours, minutes and seconds with this free time calculator. Get a clear time total without manual calculations."/>
+<title>Time Duration Converter – Hours, Minutes & Seconds | FixerTools</title>
+<meta name="description" content="Convert a duration between hours, minutes and seconds with this free online time duration converter."/>
 <link href="https://fixertools.online/time-calculator" rel="canonical"/>
 <meta content="#f6f8fb" name="theme-color"/>
 <meta content="website" property="og:type"/>
@@ -23,7 +23,7 @@
 <meta content="https://fixertools.online/logo.png" name="twitter:image"/>
 <meta content="FixerTools" property="og:site_name"/>
 <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebPage","name":"Time Calculator","url":"https://fixertools.online/time-calculator","description":"Add or subtract time hours, minutes, seconds.","@author":"FixerTools"}
+  {"@context":"https://schema.org","@type":"WebPage","name":"Time Duration Converter","url":"https://fixertools.online/time-calculator","description":"Convert a duration between hours, minutes and seconds.","@author":"FixerTools"}
   </script>
 <script src="./tools-data.js" defer></script>
 <script src="./tools.js" defer></script>
@@ -35,34 +35,34 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "When should I add time durations?",
+      "name": "What does this duration converter do?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Add durations when you want to combine separate periods, such as multiple work sessions or travel segments."
+        "text": "It converts a single value entered in hours, minutes or seconds into a readable hours-minutes-seconds breakdown."
       }
     },
     {
       "@type": "Question",
-      "name": "When should I subtract time?",
+      "name": "Can I add or subtract two durations?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Subtract one duration from another when you need to find the remaining time or the difference between two durations."
+        "text": "No. This page converts one duration at a time; it does not perform arithmetic between two separate durations."
       }
     },
     {
       "@type": "Question",
-      "name": "Can I enter hours, minutes and seconds?",
+      "name": "Which units can I enter?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Use the available time fields to enter the duration values and calculate the result."
+        "text": "You can enter a duration in hours, minutes or seconds using the unit selector."
       }
     },
     {
       "@type": "Question",
-      "name": "Can I add two separate time values?",
+      "name": "Does this calculate a clock-time end point?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. The current calculator converts one entered duration at a time."
+        "text": "No. It converts a duration and does not calculate a clock-time end point."
       }
     },
     {
@@ -95,22 +95,15 @@
 <div class="crumbs"><a href="/">Home</a><i>&rsaquo;</i><a href="/#tools">Calculators</a><i>&rsaquo;</i><b>Time Calculator</b></div>
 <div class="wrap">
 <div class="page-header">
-  <h1>Time Calculator</h1>
-  <p class="sub-text">Add or subtract time values.</p>
+  <h1>Time Duration Converter</h1>
+  <p class="sub-text">Convert one duration into hours, minutes and seconds.</p>
 </div>
 <div class="calculator-container">
   <div class="calculator-card">
-    <h2>Calculate Time</h2>
+    <h2>Convert a Duration</h2>
     <div class="fields"><div class="input-group">
       <label for="time-value">Time Value</label>
       <input type="number" id="time-value" placeholder="Enter value">
-    </div>
-    <div class="input-group">
-      <label for="operation">Operation</label>
-      <select id="operation">
-        <option value="add">Add</option>
-        <option value="subtract">Subtract</option>
-      </select>
     </div>
     <div class="input-group">
       <label for="unit">Unit</label>
@@ -120,7 +113,7 @@
         <option value="seconds">Seconds</option>
       </select>
     </div></div>
-    <button class="primary-btn" data-ft-click="calculateTime">Calculate</button>
+    <button class="primary-btn" data-ft-click="calculateTime">Convert Duration</button>
     <button class="secondary-btn" data-ft-click="resetTime">Reset</button>
     <div class="result-area" id="time-result">
       <!-- Result will be inserted here -->
@@ -131,9 +124,9 @@
 
 <section class="section seo-content" aria-labelledby="seo-guide-title">
   <div class="wrap">
-    <h2 id="seo-guide-title">Add and subtract hours, minutes and seconds</h2>
-    <p>Use a time calculator when you need to combine durations or work out the difference between time values. It can help with schedules, work sessions, exercise durations, media lengths and everyday planning.</p>
-    <div class="seo-guide-detail"><h3>Convert a duration</h3><p>Enter one duration, choose hours, minutes or seconds, then select Add or Subtract. For example, 90 minutes converts to 1 hour and 30 minutes.</p><h3>Duration versus clock time</h3><p>This calculator converts one duration; it does not add two separate time entries or calculate a clock-time end point. Remember that one hour is 60 minutes and one minute is 60 seconds.</p></div>
+    <h2 id="seo-guide-title">Convert hours, minutes and seconds</h2>
+    <p>Use this converter to express one duration in hours, minutes and seconds. It can help you understand work sessions, exercise durations, media lengths and everyday time intervals.</p>
+    <div class="seo-guide-detail"><h3>Convert a duration</h3><p>Enter a non-negative duration, choose whether the value is in hours, minutes or seconds, then select Convert Duration. For example, 90 minutes converts to 1 hour and 30 minutes.</p><h3>Duration versus clock time</h3><p>This tool converts one duration. It does not add two separate durations, subtract one duration from another or calculate a clock-time end point. Remember that one hour is 60 minutes and one minute is 60 seconds.</p></div>
     <h3>Time conversion examples</h3><p>Because one hour contains 60 minutes and one minute contains 60 seconds, 2.5 hours equals 150 minutes, while 3,600 seconds equals one hour. When adding or subtracting, keep the unit selection in mind: the number 90 means 90 hours, minutes or seconds depending on the selected unit.</p><p>This page is intended for a single duration conversion at a time. For a calendar date range, use the <a href="/days-between-dates">Days Between Dates Calculator</a>; for a person&rsquo;s current age, use the <a href="/age-calculator">Age Calculator</a>.</p>
     <div class="seo-faq ft-faq-list" data-faq="true">
       <h2>Quick answers to common questions</h2>
