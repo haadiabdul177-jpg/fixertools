@@ -36,6 +36,7 @@ $('#amount').addEventListener('input',calc);$('#rate').addEventListener('input',
 
 $('#copy').addEventListener('click',async()=>{
   const d=calc();
+  if(!Number.isFinite(d.total)){ $('#copy').textContent='Values too large'; return; }
   const txt=['Tax summary','Amount before tax: '+fmt(d.net),'Tax '+pct(d.r)+'%: '+fmt(d.tax),'Total with tax: '+fmt(d.total),'fixertools.online/gst-calculator'].join('\n'),b=$('#copy');
   try{await navigator.clipboard.writeText(txt);}catch(e){const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(_){}t.remove();}
   b.textContent='Copied';setTimeout(()=>b.textContent='Copy summary',1500);
