@@ -135,7 +135,6 @@ function download(){
 $('file').addEventListener('change',function(){if(this.files&&this.files[0])setFile(this.files[0]);});
 $('clearPdf').addEventListener('click',resetUI);
 var drop=$('drop');
-drop.addEventListener('click',function(){if(!state.file)$('file').click();});
 drop.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!state.file){e.preventDefault();$('file').click();}});
 ['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
 ['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
