@@ -1,6 +1,8 @@
 function calculateDays() {
-  var start = new Date(document.getElementById('start-date').value);
-  var end = new Date(document.getElementById('end-date').value);
+  var startValue = document.getElementById('start-date').value;
+  var endValue = document.getElementById('end-date').value;
+  var start = new Date(startValue + 'T00:00:00Z');
+  var end = new Date(endValue + 'T00:00:00Z');
   
   if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) {
     showError('Please enter both dates.');
@@ -8,10 +10,10 @@ function calculateDays() {
   }
   
   var msDiff = Math.abs(end - start);
-  var days = Math.floor(msDiff / (1000 * 60 * 60 * 24));
+  var days = Math.round(msDiff / 86400000);
   
   var resultHtml = '<div class="result-box"><h3>' + days + ' days</h3>';
-  resultHtml += '<p class="sub-text">Between ' + start.toLocaleDateString() + ' and ' + end.toLocaleDateString() + '</p>';
+  resultHtml += '<p class="sub-text">Between ' + start.toLocaleDateString(undefined, {timeZone: 'UTC'}) + ' and ' + end.toLocaleDateString(undefined, {timeZone: 'UTC'}) + '</p>';
   var dateRelation = end.getTime() === start.getTime()
     ? 'Both dates are the same'
     : (end > start ? 'End date is later' : 'Start date is later');
