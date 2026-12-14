@@ -24,20 +24,15 @@ function calculateAgeDifference() {
     return new Date(Date.UTC(normalized.getUTCFullYear(), normalized.getUTCMonth(), Math.min(day, lastDay)));
   }
 
-  var years = later.getUTCFullYear() - earlier.getUTCFullYear();
-  var anniversary = clampedDate(earlier.getUTCFullYear() + years, earlier.getUTCMonth(), earlier.getUTCDate());
-  if (anniversary > later) {
-    years--;
-    anniversary = clampedDate(earlier.getUTCFullYear() + years, earlier.getUTCMonth(), earlier.getUTCDate());
-  }
-
-  var months = (later.getUTCFullYear() - anniversary.getUTCFullYear()) * 12 +
-    (later.getUTCMonth() - anniversary.getUTCMonth());
-  var monthAnchor = clampedDate(anniversary.getUTCFullYear(), anniversary.getUTCMonth() + months, anniversary.getUTCDate());
+  var totalMonths = (later.getUTCFullYear() - earlier.getUTCFullYear()) * 12 +
+    (later.getUTCMonth() - earlier.getUTCMonth());
+  var monthAnchor = clampedDate(earlier.getUTCFullYear(), earlier.getUTCMonth() + totalMonths, earlier.getUTCDate());
   if (monthAnchor > later) {
-    months--;
-    monthAnchor = clampedDate(anniversary.getUTCFullYear(), anniversary.getUTCMonth() + months, anniversary.getUTCDate());
+    totalMonths--;
+    monthAnchor = clampedDate(earlier.getUTCFullYear(), earlier.getUTCMonth() + totalMonths, earlier.getUTCDate());
   }
+  var years = Math.floor(totalMonths / 12);
+  var months = totalMonths % 12;
   var days = Math.round((later.getTime() - monthAnchor.getTime()) / 86400000);
   
   var resultHtml = '<div class="result-box"><h3>' + (years > 0 ? years + ' years ' : '') + (months > 0 ? months + ' months ' : '') + days + ' days</h3>';
