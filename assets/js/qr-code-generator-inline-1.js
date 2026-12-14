@@ -60,7 +60,7 @@ dl.addEventListener('click',()=>{
   const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='fixertools-qr-code.png';document.body.appendChild(a);a.click();a.remove();
 });
 $('#clear').addEventListener('click',()=>{
-  document.querySelectorAll('input[type=text],input[type=email],input[type=tel],textarea').forEach(i=>i.value='');
+  document.querySelectorAll('input[type=text],input[type=password],input[type=email],input[type=tel],textarea').forEach(i=>i.value='');
   render();
 });
 render();
