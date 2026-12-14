@@ -145,33 +145,6 @@ dlall.addEventListener('click',async function(){
   dlall.textContent=old;dlall.disabled=false;
 });
 
-/* ---------- related tools section ---------- */
-(function(){
-  const relatedTools = [
-    {name: 'Image Compressor', url: '/image-compressor', desc: 'Reduce image file size for easier sharing and upload.'},
-    {name: 'QR Code Generator', url: '/qr-code-generator', desc: 'Create a QR code from text or a website link.'}
-  ];
-  const relatedContainer = document.createElement('section');
-  relatedContainer.className = 'related-tools-section';
-  const heading = document.createElement('h3');
-  heading.textContent = 'Related Tools';
-  const list = document.createElement('ul');
-  relatedTools.forEach(function (tool) {
-    const item = document.createElement('li');
-    const link = document.createElement('a');
-    link.href = tool.url;
-    link.textContent = tool.name;
-    link.style.cssText = 'color:var(--ink);text-decoration:none;font-weight:600;display:block;padding:8px 0;';
-    const description = document.createElement('span');
-    description.textContent = tool.desc;
-    description.style.cssText = 'color:var(--muted);font-size:.85rem;';
-    item.append(link, description);
-    list.appendChild(item);
-  });
-  relatedContainer.append(heading, list);
-  const main = document.querySelector('main');
-  if(main) main.appendChild(relatedContainer);
-})();
 /* ---------- events ---------- */
 input.addEventListener('change',function(){if(input.files.length)addFiles(input.files);input.value=''});
 drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click()}});
