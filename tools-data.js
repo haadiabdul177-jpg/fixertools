@@ -266,20 +266,7 @@ window.FIXERTOOLS = {
       status: "active"
     },
 
-    /* ---------------- Image Tools ---------------- */
-    {
-      id: "image-to-text",
-      name: "Image to Text Converter",
-      url: "/image-to-text",
-      category: "Image Tools",
-      description: "Extract editable text from screenshots, photos and scanned images using OCR.",
-      keywords: ["image to text", "ocr", "photo to text", "picture to text", "extract text from image", "image text extractor", "screenshot to text", "jpg to text", "png to text"],
-      icon: "🔤",
-      relatedTools: ["image-compressor", "word-counter", "word-character-counter", "remove-extra-spaces"],
-      status: "coming-soon"
-    },
-
-    {
+    /* ---------------- Image Tools ---------------- */{
       id: "image-compressor",
       name: "Image Compressor",
       url: "/image-compressor",
