@@ -21,7 +21,7 @@
 <main id="main-content">
 <div class="wrap phero"><p class="crumb"><a href="/">Home</a> / <a href="/#categories">Image Tools</a> / Image to Text</p><div class="eyebrow"><span class="dot"></span> Image tools</div><h1>Image to <span class="gradient">Text Converter</span></h1><p class="lead">Extract editable text from screenshots, photos and scanned image files with OCR. Preview your image, recognise the text and copy the result — right in your browser.</p><div class="badges"><span><b>&checkmark;</b>Free to use</span><span><b>&checkmark;</b>Image preview</span><span><b>&checkmark;</b>Copy extracted text</span><span><b>&checkmark;</b>Browser-based OCR</span></div></div>
 <div class="wrap"><div class="card">
-<label aria-label="Choose an image for text extraction" class="drop" for="ocr-file" id="ocr-drop" role="button" tabindex="0"><span class="ic">🖼️</span><b>Choose an image to extract text</b><span class="t dd">or drag and drop an image here</span><span class="t">JPG, PNG, WebP, BMP or GIF</span><span class="primary">Select image</span><input accept="image/*,.jpg,.jpeg,.png,.webp,.bmp,.gif" class="ocr-file-input" id="ocr-file" type="file" aria-label="Select an image"/></label>
+<div aria-label="Choose an image for text extraction" class="drop" id="ocr-drop"><span class="ic">🖼️</span><b>Choose an image to extract text</b><span class="t dd">or drag and drop an image here</span><span class="t">JPG, PNG, WebP, BMP or GIF</span><button class="primary" id="ocr-select" type="button">Select image</button><input accept=".jpg,.jpeg,.png,.webp,.bmp,.gif,image/jpeg,image/png,image/webp,image/bmp,image/gif" class="ocr-file-input" id="ocr-file" type="file" aria-label="Select an image" hidden/></div>
 <div id="ocr-preview-wrap" class="ocr-preview-wrap" hidden><div class="ocr-preview-head"><b>Selected image</b><button class="secondary" id="ocr-change" type="button">Choose another</button></div><img id="ocr-preview" alt="Selected image preview"/><p class="hint" id="ocr-file-name"></p></div>
 <div class="ocr-actions"><button class="primary" id="ocr-run" type="button" disabled>Extract Text</button><button class="secondary" id="ocr-clear" type="button">Clear</button></div>
 <div class="msg" id="ocr-status" role="status" aria-live="polite"></div><div class="ocr-progress" id="ocr-progress-wrap" hidden><div class="ocr-progress-track"><span id="ocr-progress"></span></div><small id="ocr-progress-label">Preparing OCR…</small></div>
@@ -40,22 +40,20 @@
 <details><summary>Why is some text missing or incorrect?</summary><p>Blur, glare, low resolution, unusual fonts, skewed pages and complex layouts can affect recognition. Try a sharper, brighter image with the text aligned horizontally.</p></details>
 <details><summary>Does the tool support PDF files?</summary><p>This page accepts image files. To work with a PDF, convert the relevant page to an image first, or use a suitable PDF-to-image tool.</p></details></section><div id="related-tools"></div></div></main>
 <style>
-body[data-page="image-to-text"] .drop{position:relative;overflow:hidden;margin-bottom:28px}
-body[data-page="image-to-text"] .ocr-file-input{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important;opacity:0!important;cursor:pointer!important;z-index:5!important;border:0!important}
-body[data-page="image-to-text"] .drop[hidden],body[data-page="image-to-text"] .ocr-preview-wrap[hidden],body[data-page="image-to-text"] .ocr-progress[hidden],body[data-page="image-to-text"] .ocr-result[hidden]{display:none!important}
-body[data-page="image-to-text"] #ocr-change{position:relative;z-index:6}
-body[data-page="image-to-text"] .ocr-preview-wrap{margin-top:24px;padding:16px;border:1px solid var(--line2,rgba(148,163,184,.28));border-radius:16px;background:var(--panel2,#121d33)}
+body[data-page="image-to-text"] .drop{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0 0 12px;padding:28px 18px;border:2px dashed var(--line2,rgba(148,163,184,.35));border-radius:16px;text-align:center}
+body[data-page="image-to-text"] .drop[hidden],body[data-page="image-to-text"] .ocr-preview-wrap[hidden],body[data-page="image-to-text"] .ocr-progress[hidden],body[data-page="image-to-text"] .ocr-result[hidden],body[data-page="image-to-text"] .ocr-file-input[hidden]{display:none!important}
+body[data-page="image-to-text"] .ocr-preview-wrap{margin:8px 0 14px;padding:14px;border:1px solid var(--line2,rgba(148,163,184,.28));border-radius:16px;background:var(--panel2,#121d33)}
 body[data-page="image-to-text"] .ocr-preview-head,body[data-page="image-to-text"] .ocr-result-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 body[data-page="image-to-text"] #ocr-preview{display:block;max-width:100%;max-height:420px;margin:0 auto;border-radius:10px;object-fit:contain;background:#080d1b}
-body[data-page="image-to-text"] .ocr-actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
-body[data-page="image-to-text"] .ocr-result{margin-top:20px}
-body[data-page="image-to-text"] #ocr-output{width:100%;min-height:210px;padding:14px;border:1px solid var(--line2,rgba(148,163,184,.28));border-radius:12px;background:var(--field,#0b1324);color:var(--text,#f4f7ff);font:inherit;resize:vertical}
+body[data-page="image-to-text"] .ocr-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 18px}
+body[data-page="image-to-text"] .ocr-result{margin-top:16px}
+body[data-page="image-to-text"] #ocr-output{display:block;width:100%;min-height:210px;padding:14px;border:1px solid var(--line2,rgba(148,163,184,.28));border-radius:12px;background:var(--field,#0b1324);color:var(--text,#f4f7ff);font:inherit;resize:vertical}
 body[data-page="image-to-text"] .ocr-progress{margin:14px 0}
 body[data-page="image-to-text"] .ocr-progress-track{height:8px;overflow:hidden;border-radius:20px;background:var(--line2,rgba(148,163,184,.28))}
 body[data-page="image-to-text"] .ocr-progress-track span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--teal,#4de4ce),var(--purple,#8b83ff));transition:width .2s}
 body[data-page="image-to-text"] .ocr-progress small{display:block;margin-top:8px;color:var(--muted,#9ba9c2)}
 body[data-page="image-to-text"] .ocr-actions button:disabled,body[data-page="image-to-text"] .ocr-result-head button:disabled{opacity:.5;cursor:not-allowed}
-@media(max-width:640px){body[data-page="image-to-text"] .ocr-preview-head,body[data-page="image-to-text"] .ocr-result-head{align-items:flex-start;flex-direction:column}}
+@media(max-width:640px){body[data-page="image-to-text"] .ocr-preview-head,body[data-page="image-to-text"] .ocr-result-head{align-items:flex-start;flex-direction:row}}
 </style>
 <footer>
 <div class="wrap">
@@ -76,47 +74,98 @@ body[data-page="image-to-text"] .ocr-actions button:disabled,body[data-page="ima
 <nav class="side-links"><a href="/privacy-policy">Privacy Policy</a><a href="/terms-and-conditions">Terms &amp; Conditions</a><a href="/disclaimer">Disclaimer</a><a href="/cookie-policy">Cookie Policy</a></nav>
 </div>
 </aside>
-<script>
-(function(){
+<script>(function(){
 "use strict";
-var resultWrap=document.getElementById("ocr-result"),fileInput=document.getElementById("ocr-file"),drop=document.getElementById("ocr-drop"),previewWrap=document.getElementById("ocr-preview-wrap"),preview=document.getElementById("ocr-preview"),fileName=document.getElementById("ocr-file-name"),run=document.getElementById("ocr-run"),clear=document.getElementById("ocr-clear"),change=document.getElementById("ocr-change"),output=document.getElementById("ocr-output"),copy=document.getElementById("ocr-copy"),status=document.getElementById("ocr-status"),progressWrap=document.getElementById("ocr-progress-wrap"),progress=document.getElementById("ocr-progress"),progressLabel=document.getElementById("ocr-progress-label"),copyStatus=document.getElementById("ocr-copy-status");
+var resultWrap=document.getElementById("ocr-result");
+var fileInput=document.getElementById("ocr-file");
+var selectBtn=document.getElementById("ocr-select");
+var drop=document.getElementById("ocr-drop");
+var previewWrap=document.getElementById("ocr-preview-wrap");
+var preview=document.getElementById("ocr-preview");
+var fileName=document.getElementById("ocr-file-name");
+var run=document.getElementById("ocr-run");
+var clear=document.getElementById("ocr-clear");
+var change=document.getElementById("ocr-change");
+var output=document.getElementById("ocr-output");
+var copy=document.getElementById("ocr-copy");
+var status=document.getElementById("ocr-status");
+var progressWrap=document.getElementById("ocr-progress-wrap");
+var progress=document.getElementById("ocr-progress");
+var progressLabel=document.getElementById("ocr-progress-label");
+var copyStatus=document.getElementById("ocr-copy-status");
 var selected=null,previewUrl=null,busy=false;
 function say(message){status.textContent=message;status.classList.add("show");}
 function resetResult(){output.value="";copy.disabled=true;resultWrap.hidden=true;copyStatus.textContent="Review the result for OCR mistakes before using it.";}
-function releasePreview(){if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null;}preview.removeAttribute("src");}
-function showDrop(){previewWrap.hidden=true;drop.hidden=false;}
+function releasePreview(){if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null;}preview.onload=null;preview.onerror=null;preview.removeAttribute("src");}
+function showUploader(){previewWrap.hidden=true;drop.hidden=false;}
+function chooseFile(){if(!busy)fileInput.click();}
+selectBtn.addEventListener("click",chooseFile);
+change.addEventListener("click",chooseFile);
+fileInput.addEventListener("change",function(){var file=fileInput.files&&fileInput.files[0];fileInput.value="";if(file)setFile(file);});
 function setFile(file){
- if(!file)return;
  var ext=(file.name||"").split(".").pop().toLowerCase();
- var allowed=["jpg","jpeg","png","webp","bmp","gif","heic","heif","avif","tif","tiff"];
  var mime=(file.type||"").toLowerCase();
- if(!(mime.indexOf("image/")===0||allowed.indexOf(ext)!==-1)){say("This file does not look like an image. Please choose a JPG, PNG or WebP image.");return;}
+ var validTypes=["image/jpeg","image/png","image/webp","image/bmp","image/gif"];
+ var validExt=["jpg","jpeg","png","webp","bmp","gif"];
+ if(validTypes.indexOf(mime)===-1&&validExt.indexOf(ext)===-1){say("Unsupported image. Please select a JPG, PNG, WebP, BMP or GIF file.");return;}
  if(file.size>20*1024*1024){say("Please choose an image smaller than 20 MB.");return;}
- if(file.size===0){say("This image file is empty. Please choose another image.");return;}
- selected=null;run.disabled=true;resetResult();say("Image selected. Loading preview…");
- releasePreview();
- try{previewUrl=URL.createObjectURL(file);preview.onload=function(){selected=file;previewWrap.hidden=false;drop.hidden=true;fileName.textContent=(file.name||"Selected image")+" · "+(file.size/1024/1024).toFixed(2)+" MB";run.disabled=false;say("Preview ready. Select Extract Text to continue.");};preview.onerror=function(){selected=null;run.disabled=true;releasePreview();showDrop();say("The image was selected, but this browser cannot display its format. Please convert it to JPG or PNG and try again.");};preview.src=previewUrl;}
- catch(error){selected=null;run.disabled=true;showDrop();say("Your browser could not open this image. Please try a JPG or PNG photo.");}
+ if(!file.size){say("This image file is empty. Please choose another image.");return;}
+ selected=null;run.disabled=true;resetResult();progressWrap.hidden=true;
+ releasePreview();say("Loading image preview…");
+ try{
+  previewUrl=URL.createObjectURL(file);
+  preview.onload=function(){
+   selected=file;previewWrap.hidden=false;drop.hidden=true;
+   fileName.textContent=(file.name||"Selected image")+" · "+(file.size/1024/1024).toFixed(2)+" MB";
+   run.disabled=false;say("Image ready. Click Extract Text.");
+  };
+  preview.onerror=function(){selected=null;run.disabled=true;releasePreview();showUploader();say("This image format could not be previewed by your browser. Please try JPG or PNG.");};
+  preview.src=previewUrl;
+ }catch(error){selected=null;run.disabled=true;showUploader();say("Could not open this image. Please try another JPG or PNG file.");}
 }
-function handleImageSelection(){var file=fileInput.files&&fileInput.files[0];if(file)setFile(file);fileInput.value="";}
-fileInput.addEventListener("change",handleImageSelection);
-change.addEventListener("click",function(){if(!busy)fileInput.click();});
-drop.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();fileInput.click();}});
-["dragenter","dragover"].forEach(function(name){drop.addEventListener(name,function(e){e.preventDefault();drop.classList.add("dragover");});});
-["dragleave","drop"].forEach(function(name){drop.addEventListener(name,function(e){e.preventDefault();drop.classList.remove("dragover");});});
-drop.addEventListener("drop",function(e){var files=e.dataTransfer&&e.dataTransfer.files;if(files&&files.length)setFile(files[0]);});
-clear.addEventListener("click",function(){if(busy)return;selected=null;fileInput.value="";releasePreview();showDrop();resetResult();progressWrap.hidden=true;progress.style.width="0%";say("Choose an image to get started.");});
+["dragenter","dragover"].forEach(function(type){drop.addEventListener(type,function(event){event.preventDefault();drop.classList.add("dragover");});});
+["dragleave","drop"].forEach(function(type){drop.addEventListener(type,function(event){event.preventDefault();drop.classList.remove("dragover");});});
+drop.addEventListener("drop",function(event){var files=event.dataTransfer&&event.dataTransfer.files;if(files&&files[0])setFile(files[0]);});
+clear.addEventListener("click",function(){
+ if(busy)return;
+ selected=null;fileInput.value="";releasePreview();showUploader();resetResult();
+ progressWrap.hidden=true;progress.style.width="0%";run.disabled=true;
+ say("Choose an image to get started.");
+});
 run.addEventListener("click",async function(){
  if(!selected||busy)return;
- if(!window.Tesseract){say("The OCR engine could not load. Check your internet connection and refresh the page.");return;}
- busy=true;run.disabled=true;change.disabled=true;resultWrap.hidden=true;progressWrap.hidden=false;progress.style.width="0%";progressLabel.textContent="Preparing OCR…";say("Loading OCR engine and recognising text. The first run may take a little longer.");
- try{var result=await window.Tesseract.recognize(selected,"eng",{logger:function(message){if(message.status)progressLabel.textContent=message.status.replace(/\b\w/g,function(ch){return ch.toUpperCase();});if(typeof message.progress==="number")progress.style.width=Math.round(message.progress*100)+"%";}});var extracted=(result&&result.data&&result.data.text||"").trim();output.value=extracted;resultWrap.hidden=false;copy.disabled=!extracted;say(extracted?"Text extraction complete. Review the result and copy it when ready.":"No readable text was detected. Try a clearer image with larger, sharper text.");progress.style.width="100%";resultWrap.scrollIntoView({behavior:"smooth",block:"nearest"});}
- catch(error){console.error("OCR error:",error);say("Text extraction failed. Check your internet connection and try again.");}
- finally{busy=false;run.disabled=!selected;change.disabled=false;}
+ if(!window.Tesseract||typeof window.Tesseract.recognize!=="function"){say("OCR engine did not load. Check your internet connection and refresh the page.");return;}
+ busy=true;run.disabled=true;change.disabled=true;selectBtn.disabled=true;
+ resetResult();progressWrap.hidden=false;progress.style.width="0%";progressLabel.textContent="Preparing OCR…";
+ say("Extracting text… please wait.");
+ try{
+  var result=await window.Tesseract.recognize(selected,"eng",{logger:function(message){
+   if(message.status)progressLabel.textContent=message.status.replace(/\b\w/g,function(ch){return ch.toUpperCase();});
+   if(typeof message.progress==="number")progress.style.width=Math.round(message.progress*100)+"%";
+  }});
+  var extracted=(result&&result.data&&result.data.text||"").trim();
+  output.value=extracted;resultWrap.hidden=false;copy.disabled=!extracted;
+  copyStatus.textContent=extracted?"Text is ready. Tap Copy text to copy it.":"No text was recognised in this image.";
+  progress.style.width="100%";
+  say(extracted?"Text extracted successfully.":"No readable text found. Try a clearer image.");
+  resultWrap.scrollIntoView({behavior:"smooth",block:"nearest"});
+ }catch(error){console.error("OCR error:",error);resultWrap.hidden=true;say("Text extraction failed. Check your connection and try again.");}
+ finally{busy=false;run.disabled=!selected;change.disabled=false;selectBtn.disabled=false;}
 });
-copy.addEventListener("click",async function(){if(!output.value.trim())return;try{await navigator.clipboard.writeText(output.value);copyStatus.textContent="Copied to clipboard.";}catch(error){output.focus();output.select();var copied=document.execCommand("copy");copyStatus.textContent=copied?"Copied to clipboard.":"Select the text above and copy it manually.";}});output.addEventListener("input",function(){copy.disabled=!output.value.trim();});
+copy.addEventListener("click",async function(){
+ var text=output.value.trim();if(!text)return;
+ try{
+  if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(output.value);}
+  else throw new Error("Clipboard API unavailable");
+  copyStatus.textContent="Copied successfully!";
+ }catch(error){
+  output.focus();output.select();var copied=false;
+  try{copied=document.execCommand("copy");}catch(ignore){}
+  copyStatus.textContent=copied?"Copied successfully!":"Text selected. Use your device's Copy command.";
+ }
+});
+output.addEventListener("input",function(){copy.disabled=!output.value.trim();});
 window.addEventListener("beforeunload",releasePreview);
-})();
-</script>
+})();</script>
 </body>
 </html>
