@@ -274,7 +274,18 @@ window.FIXERTOOLS = {
       description: "Reduce image file size for easier sharing and upload.",
       keywords: ["image", "photo", "compress", "reduce size", "jpeg", "jpg", "webp", "png", "resize"],
       icon: "🗜️",
-      relatedTools: ["youtube-thumbnail-downloader", "pdf-compressor"],
+      relatedTools: ["exact-kb-image-resizer", "youtube-thumbnail-downloader"],
+      status: "active"
+    },
+    {
+      id: "exact-kb-image-resizer",
+      name: "Exact KB Image Resizer",
+      url: "/exact-kb-image-resizer",
+      category: "Image Tools",
+      description: "Compress photos to 20 KB, 50 KB, 100 KB or a custom file size.",
+      keywords: ["exact kb image resizer", "compress image to 20kb", "compress image to 25kb", "compress image to 50kb", "compress image to 100kb", "jpg compressor to specific size", "reduce photo size in kb", "custom image size", "passport photo 50kb", "online application photo"],
+      icon: "📏",
+      relatedTools: ["image-compressor", "youtube-thumbnail-downloader"],
       status: "active"
     },
     {
