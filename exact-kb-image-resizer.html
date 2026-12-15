@@ -39,7 +39,13 @@ body[data-page="exact-kb-image-resizer"] h1 span{background:linear-gradient(100d
 body[data-page="exact-kb-image-resizer"] .kb-lead{max-width:700px;margin:0 0 24px;color:#6b7c91;font-size:15px;line-height:1.75}
 body[data-page="exact-kb-image-resizer"] .kb-card{position:relative;margin:0 0 17px;padding:22px;border:1px solid #e0e8f1;border-radius:17px;background:#fff;box-shadow:0 5px 20px rgba(29,58,91,.045)}
 
-body[data-page="exact-kb-image-resizer"] .kb-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:190px;padding:22px;border:2px dashed #cbd9e8;border-radius:14px;background:#f8fbff;text-align:center;cursor:pointer;transition:.2s}
+body[data-page="exact-kb-image-resizer"] .kb-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:190px;padding:24px;border:2px dashed #cbd9e8;border-radius:14px;background:#f8fbff;text-align:center;transition:border-color .2s,background .2s}
+body[data-page="exact-kb-image-resizer"] .kb-drop:hover,body[data-page="exact-kb-image-resizer"] .kb-drop:focus-within{border-color:#5792d5;background:#f0f7ff}
+body[data-page="exact-kb-image-resizer"] .kb-file-input{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+body[data-page="exact-kb-image-resizer"] #kbCustomWrap[hidden]{display:none!important}
+body[data-page="exact-kb-image-resizer"] #kbCustomWrap:not([hidden]){display:block}
+body[data-page="exact-kb-image-resizer"] .kb-list-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 0;color:#294866;font-size:14px;font-weight:800}
+body[data-page="exact-kb-image-resizer"] .kb-list-heading span{color:#8191a4;font-size:12px;font-weight:600}
 body[data-page="exact-kb-image-resizer"] .kb-drop:hover,body[data-page="exact-kb-image-resizer"] .kb-drop.drag{border-color:#5792d5;background:#f0f7ff}
 body[data-page="exact-kb-image-resizer"] .kb-drop .emoji{font-size:35px}
 body[data-page="exact-kb-image-resizer"] .kb-drop strong{color:#294866;font-size:16px}
@@ -93,10 +99,11 @@ body[data-page="exact-kb-image-resizer"] #related-tools{margin-top:27px}
 </div>
 <div class="wrap">
 <section class="kb-card card" aria-label="Image resizing tool">
-<label class="kb-drop" id="kbDrop" for="kbFiles" tabindex="0" role="button" aria-label="Choose images to resize">
-<span class="emoji">🖼️</span><strong>Tap to choose images</strong><span class="kb-muted">or drag and drop images here</span><span class="kb-muted">JPG, PNG, WebP and browser-supported image formats · up to 15 images · 20 MB each</span><span class="kb-primary">Select images</span>
-</label>
-<input id="kbFiles" type="file" accept="image/*" multiple hidden>
+<div class="kb-drop" id="kbDrop">
+<span class="emoji" aria-hidden="true">🖼️</span><strong>Choose images to resize</strong><span class="kb-muted">Select photos from your device or drag and drop them here.</span><span class="kb-muted">JPG, PNG and WebP · Up to 15 images · 20 MB per image</span><button class="kb-primary" id="kbChoose" type="button">Browse images</button>
+</div>
+<input class="kb-file-input" id="kbFiles" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif" multiple aria-label="Choose image files">
+<div class="kb-list-heading" id="kbListHeading" hidden><span>Selected images</span><span id="kbCount"></span></div>
 <div class="kb-settings">
 <div class="kb-field"><label for="kbPreset">Target image size</label><select id="kbPreset"><option value="20">20 KB</option><option value="50">50 KB</option><option value="100" selected>100 KB</option><option value="custom">Custom size</option></select><div class="kb-muted">Choose a preset or enter your own size.</div></div>
 <div class="kb-field" id="kbCustomWrap" hidden><label for="kbTarget">Custom size (KB)</label><input id="kbTarget" type="number" min="1" max="2048" step="1" value="25" inputmode="numeric" placeholder="For example, 25"><div class="kb-muted">Enter any size from 1 to 2,048 KB.</div></div>
@@ -127,7 +134,7 @@ body[data-page="exact-kb-image-resizer"] #related-tools{margin-top:27px}
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const fileInput=$('kbFiles'),drop=$('kbDrop'),presetInput=$('kbPreset'),customWrap=$('kbCustomWrap'),targetInput=$('kbTarget'),formatInput=$('kbFormat'),dimensionInput=$('kbDimension'),status=$('kbStatus'),list=$('kbList');
+const fileInput=$('kbFiles'),drop=$('kbDrop'),chooseButton=$('kbChoose'),listHeading=$('kbListHeading'),countLabel=$('kbCount'),presetInput=$('kbPreset'),customWrap=$('kbCustomWrap'),targetInput=$('kbTarget'),formatInput=$('kbFormat'),dimensionInput=$('kbDimension'),status=$('kbStatus'),list=$('kbList');
 const MAX_FILES=15,MAX_BYTES=20*1024*1024;
 let items=[],busy=false;
 function setBusyControls(value){[fileInput,presetInput,targetInput,formatInput,dimensionInput].forEach(el=>{el.disabled=value;});drop.setAttribute('aria-disabled',String(value));}
@@ -163,7 +170,7 @@ async function encodeUnderLimit(img,targetBytes,type,maxDim,onProgress){
  }
  return best;
 }
-function render(){list.replaceChildren();items.forEach((item,index)=>{
+function render(){list.replaceChildren();listHeading.hidden=!items.length;countLabel.textContent=items.length?items.length+' of '+MAX_FILES+' selected':'';items.forEach((item,index)=>{
  const row=document.createElement('article');row.className='kb-item';
  const thumb=document.createElement('div');thumb.className='kb-thumb';const im=document.createElement('img');im.alt='Preview of '+item.file.name;im.src=item.outputUrl||item.preview;thumb.append(im);
  const info=document.createElement('div');const name=document.createElement('div');name.className='kb-item-title';name.textContent=item.file.name;const meta=document.createElement('div');meta.className='kb-meta';meta.textContent=item.message||`Original: ${fmt(item.file.size)}${item.result?` · Result: ${fmt(item.result.blob.size)} · ${item.result.width} × ${item.result.height}px`:''}`;info.append(name,meta);
@@ -180,9 +187,10 @@ async function processItem(item){item.processing=true;item.progress=0;item.error
  const ext=type==='image/webp'?'WebP':'JPG';item.message=result.overLimit?`Could not reach ${targetKB} KB. Best result: ${fmt(result.blob.size)} · ${result.width} × ${result.height}px.`:`Ready · ${fmt(item.file.size)} → ${fmt(result.blob.size)} · ${result.width} × ${result.height}px · ${ext}${result.blob.size<item.file.size?' · '+Math.round((1-result.blob.size/item.file.size)*100)+'% smaller':''}`;
  }catch(err){item.error=err.message||'Processing failed.';item.message=item.error;}finally{item.processing=false;item.progress=100;render();}}
 async function addFiles(fileList){if(busy)return;const selected=Array.from(fileList||[]).filter(f=>f.type.startsWith('image/'));if(!selected.length){say('Please choose a supported image file.','error');return;}if(items.length+selected.length>MAX_FILES){say(`You can process up to ${MAX_FILES} images at a time.`,'error');return;}const tooLarge=selected.find(f=>f.size>MAX_BYTES);if(tooLarge){say(`${tooLarge.name} is larger than 20 MB. Choose a smaller file.`,'error');return;}busy=true;setBusyControls(true);const fresh=selected.map(file=>({file,preview:URL.createObjectURL(file),processing:false,progress:0,result:null,outputUrl:null,message:'Waiting…'}));items.push(...fresh);render();say(`Processing ${fresh.length} image(s)…`);for(const item of fresh){await processItem(item);}busy=false;const failures=items.filter(x=>x.error).length,over=items.filter(x=>x.result?.overLimit).length;say(`Finished. ${items.length-failures} processed${over?`; ${over} could not meet the target`:''}${failures?`; ${failures} failed`:''}.` ,failures||over?'error':'success');setBusyControls(false);render();}
-fileInput.addEventListener('change',e=>{addFiles(e.target.files);fileInput.value='';});
+chooseButton.addEventListener('click',()=>{if(!busy)fileInput.click();});
+fileInput.addEventListener('change',e=>{const chosen=Array.from(e.target.files||[]);if(chosen.length)addFiles(chosen);fileInput.value='';});
 ['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag');}));['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag');}));drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fileInput.click();}});
-function refreshCustomField(){const custom=presetInput.value==='custom';customWrap.hidden=!custom;targetInput.required=custom;}
+function refreshCustomField(){const custom=presetInput.value==='custom';customWrap.hidden=!custom;targetInput.required=custom;if(custom){requestAnimationFrame(()=>targetInput.focus());}}
 presetInput.addEventListener('change',async()=>{refreshCustomField();if(!items.length||busy)return;const originals=items.map(x=>x.file);clearItems();await addFiles(originals);});
 [targetInput,formatInput,dimensionInput].forEach(el=>el.addEventListener('change',async()=>{if(!items.length||busy)return;const originals=items.map(x=>x.file);clearItems();await addFiles(originals);}));
 refreshCustomField();
