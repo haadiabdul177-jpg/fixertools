@@ -27,3 +27,6 @@
 .invoice-item .line-amount{justify-content:flex-start;padding:0}
 .paid-field{max-width:none}
 }
+
+/* Give the grand total a little more breathing room from the divider above it. */
+.paper-totals .total{margin-top:8px;padding-top:12px;}

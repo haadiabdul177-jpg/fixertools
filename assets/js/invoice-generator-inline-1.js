@@ -200,7 +200,7 @@ function download(){
   totalLine("Subtotal",c.subtotal);
   if(state.discount&&c.discount>0)totalLine("Discount",-c.discount);
   if(c.rate>0&&c.tax>0)totalLine("Tax ("+c.rate+"%)",c.tax);
-  line(y-3);totalLine("TOTAL",c.total,true);
+  y+=4;line(y-3);y+=4;totalLine("TOTAL",c.total,true);
   if(isInv&&c.paid>0){totalLine("Amount paid",-c.paid);totalLine("BALANCE DUE",c.balance,true);}
   y+=5;
   /* memo */
