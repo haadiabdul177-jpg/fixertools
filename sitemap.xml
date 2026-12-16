@@ -196,8 +196,8 @@
 
 
   <!-- Added browser tools -->
-  <url><loc>https://fixertools.online/typing-speed-test</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://fixertools.online/invoice-generator</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://fixertools.online/barcode-generator</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://fixertools.online/image-to-pdf</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://fixertools.online/typing-speed-test</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://fixertools.online/invoice-generator</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://fixertools.online/barcode-generator</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://fixertools.online/image-to-pdf</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
