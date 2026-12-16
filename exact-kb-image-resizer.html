@@ -28,60 +28,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Exact KB Image Resizer","url":"https://fixertools.online/exact-kb-image-resizer","description":"Compress JPG, PNG and WebP images to a selected maximum file size in KB, including custom targets, directly in your browser.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://fixertools.online/"},{"@type":"ListItem","position":2,"name":"Image Tools","item":"https://fixertools.online/#tools"},{"@type":"ListItem","position":3,"name":"Exact KB Image Resizer","item":"https://fixertools.online/exact-kb-image-resizer"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How can I compress an image to 20KB, 50KB, or 100KB?","acceptedAnswer":{"@type":"Answer","text":"Choose a target size, upload your image, and start compression. The tool tries to bring the file within your selected size limit."}},{"@type":"Question","name":"How do I reduce an image to 25KB?","acceptedAnswer":{"@type":"Answer","text":"Select Custom Size, enter 25KB, and compress your image. You can choose any target size from 1KB to 2,048KB."}},{"@type":"Question","name":"Can I compress a JPG image to a specific KB size?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose a target file size and let the tool optimize your JPG while preserving as much image quality as possible."}},{"@type":"Question","name":"Can I compress a passport photo for an online application?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can reduce a passport photo's file size to 50KB or another required limit. Check the application for its required photo dimensions and background, too."}},{"@type":"Question","name":"Can I compress multiple images at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Select multiple images and process them with the same target size to save time."}},{"@type":"Question","name":"Is this image compressor free and safe to use?","acceptedAnswer":{"@type":"Answer","text":"Yes. FixerTools offers this tool for free. Image processing runs in your browser, and your selected image files are not sent to FixerTools."}}]}]}
 </script>
-<style>
-body[data-page="exact-kb-image-resizer"] .kb-wrap{max-width:none;margin:0 auto;padding:0 0 50px}
-body[data-page="exact-kb-image-resizer"] .crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:0 0 25px;padding:10px 2px 12px;line-height:1.7;color:#7b8ba0;font-size:13px}
-body[data-page="exact-kb-image-resizer"] .crumbs a{color:#3978d8;text-decoration:none}
-body[data-page="exact-kb-image-resizer"] .kb-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid #d9e9fb;border-radius:30px;background:#edf5ff;color:#3269b2;font-size:12px;font-weight:750}
-body[data-page="exact-kb-image-resizer"] .kb-badge i{width:7px;height:7px;border-radius:50%;background:#21a895}
-body[data-page="exact-kb-image-resizer"] h1{margin:15px 0 10px;color:#18324d;font-size:clamp(31px,5vw,45px);line-height:1.12;letter-spacing:-1.4px}
-body[data-page="exact-kb-image-resizer"] h1 span{background:linear-gradient(100deg,#3978d8,#159b8c);-webkit-background-clip:text;background-clip:text;color:transparent}
-body[data-page="exact-kb-image-resizer"] .kb-lead{max-width:700px;margin:0 0 24px;color:#6b7c91;font-size:15px;line-height:1.75}
-body[data-page="exact-kb-image-resizer"] .kb-card{position:relative;margin:0 0 17px;padding:22px;border:1px solid #e0e8f1;border-radius:17px;background:#fff;box-shadow:0 5px 20px rgba(29,58,91,.045)}
 
-body[data-page="exact-kb-image-resizer"] .kb-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:190px;padding:24px;border:2px dashed #cbd9e8;border-radius:14px;background:#f8fbff;text-align:center;transition:border-color .2s,background .2s}
-body[data-page="exact-kb-image-resizer"] .kb-drop:hover,body[data-page="exact-kb-image-resizer"] .kb-drop:focus-within{border-color:#5792d5;background:#f0f7ff}
-body[data-page="exact-kb-image-resizer"] .kb-file-input{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
-body[data-page="exact-kb-image-resizer"] #kbCustomWrap[hidden]{display:none!important}
-body[data-page="exact-kb-image-resizer"] #kbCustomWrap:not([hidden]){display:block}
-body[data-page="exact-kb-image-resizer"] .kb-list-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 0;color:#294866;font-size:14px;font-weight:800}
-body[data-page="exact-kb-image-resizer"] .kb-list-heading span{color:#8191a4;font-size:12px;font-weight:600}
-body[data-page="exact-kb-image-resizer"] .kb-drop:hover,body[data-page="exact-kb-image-resizer"] .kb-drop.drag{border-color:#5792d5;background:#f0f7ff}
-body[data-page="exact-kb-image-resizer"] .kb-drop .emoji{font-size:35px}
-body[data-page="exact-kb-image-resizer"] .kb-drop strong{color:#294866;font-size:16px}
-body[data-page="exact-kb-image-resizer"] .kb-muted{color:#8191a4;font-size:12px}
-body[data-page="exact-kb-image-resizer"] .kb-primary{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:10px 18px;border:0;border-radius:10px;background:linear-gradient(100deg,#3978d8,#238f9a);color:#fff;font-size:13px;font-weight:800;cursor:pointer}
-body[data-page="exact-kb-image-resizer"] .kb-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 14px;border:1px solid #d8e2ed;border-radius:10px;background:#fff;color:#52677f;font-size:12px;font-weight:750;cursor:pointer}
-body[data-page="exact-kb-image-resizer"] .kb-primary:disabled,body[data-page="exact-kb-image-resizer"] .kb-secondary:disabled{opacity:.5;cursor:not-allowed}
-body[data-page="exact-kb-image-resizer"] .kb-settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:19px}
-body[data-page="exact-kb-image-resizer"] .kb-field{min-width:0}
-body[data-page="exact-kb-image-resizer"] .kb-field label{display:block;margin:0 0 7px;color:#52677f;font-size:12px;font-weight:750}
-body[data-page="exact-kb-image-resizer"] .kb-field input,body[data-page="exact-kb-image-resizer"] .kb-field select{width:100%;min-height:47px;padding:10px 12px;border:1px solid #dce5ef;border-radius:10px;background:#f8fafd;color:#203b57;font-size:14px}
-body[data-page="exact-kb-image-resizer"] .kb-field input:focus,body[data-page="exact-kb-image-resizer"] .kb-field select:focus{outline:0;border-color:#78a5df;box-shadow:0 0 0 3px rgba(57,120,216,.11)}
-body[data-page="exact-kb-image-resizer"] .kb-hint{margin:13px 0 0;color:#7b8ba0;font-size:12px;line-height:1.65}
-body[data-page="exact-kb-image-resizer"] .kb-status{min-height:22px;margin:13px 0 0;color:#42627f;font-size:13px;line-height:1.5}
-body[data-page="exact-kb-image-resizer"] .kb-status.error{color:#b74747}
-body[data-page="exact-kb-image-resizer"] .kb-status.success{color:#16816d}
-body[data-page="exact-kb-image-resizer"] .kb-list{display:grid;gap:12px;margin-top:18px}
-body[data-page="exact-kb-image-resizer"] .kb-item{display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;gap:13px;padding:12px;border:1px solid #e3eaf2;border-radius:12px;background:#fbfcfe}
-body[data-page="exact-kb-image-resizer"] .kb-thumb{width:76px;height:76px;display:grid;place-items:center;overflow:hidden;border:1px solid #e4eaf1;border-radius:9px;background:#f0f3f7}
-body[data-page="exact-kb-image-resizer"] .kb-thumb img{width:100%;height:100%;object-fit:contain}
-body[data-page="exact-kb-image-resizer"] .kb-item-title{overflow-wrap:anywhere;color:#29445f;font-size:13px;font-weight:800}
-body[data-page="exact-kb-image-resizer"] .kb-meta{margin-top:5px;color:#7c8b9d;font-size:11px;line-height:1.55}
-body[data-page="exact-kb-image-resizer"] .kb-item-actions{display:flex;flex-direction:column;gap:7px}
-body[data-page="exact-kb-image-resizer"] .kb-progress{height:5px;margin-top:8px;overflow:hidden;border-radius:9px;background:#e8eef5}
-body[data-page="exact-kb-image-resizer"] .kb-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#3978d8,#20a895);transition:width .2s}
-body[data-page="exact-kb-image-resizer"] .kb-info{margin-top:18px;padding:13px 15px;border:1px solid #dceeea;border-radius:11px;background:#f2faf7;color:#55766f;font-size:12px;line-height:1.65}
-body[data-page="exact-kb-image-resizer"] .kb-section{margin-top:25px;padding:22px;border:1px solid #e2eaf2;border-radius:16px;background:#fff}
-body[data-page="exact-kb-image-resizer"] .kb-section h2{margin:0 0 12px;color:#203b57;font-size:20px;font-weight:850}
-body[data-page="exact-kb-image-resizer"] .kb-section p,body[data-page="exact-kb-image-resizer"] .kb-section li{color:#687b90;font-size:13px;line-height:1.8}
-body[data-page="exact-kb-image-resizer"] .kb-section details{margin-top:9px;padding:13px 14px;border:1px solid #e3eaf2;border-radius:11px;background:#fbfcfe}
-body[data-page="exact-kb-image-resizer"] .kb-section summary{color:#38536f;font-size:13px;font-weight:750;cursor:pointer}
-body[data-page="exact-kb-image-resizer"] .kb-section details p{margin:9px 0 0}
-body[data-page="exact-kb-image-resizer"] #related-tools{margin-top:27px}
-@media(max-width:650px){body[data-page="exact-kb-image-resizer"] .kb-wrap{padding:0 14px 38px}body[data-page="exact-kb-image-resizer"] .kb-card{padding:17px 14px}body[data-page="exact-kb-image-resizer"] .kb-settings{grid-template-columns:1fr;gap:11px}body[data-page="exact-kb-image-resizer"] .kb-item{grid-template-columns:58px minmax(0,1fr)}body[data-page="exact-kb-image-resizer"] .kb-thumb{width:58px;height:58px}body[data-page="exact-kb-image-resizer"] .kb-item-actions{grid-column:2;flex-direction:row;flex-wrap:wrap}body[data-page="exact-kb-image-resizer"] .kb-section{padding:18px 15px}}
-@media(prefers-reduced-motion:reduce){body[data-page="exact-kb-image-resizer"] *{transition:none!important}}
-</style>
 </head>
 <body data-page="exact-kb-image-resizer">
 <a href="#main-content" class="skip-link">Skip to main content</a>
