@@ -66,51 +66,7 @@
 <script src="./tools-data.js" defer></script>
 <script src="./tools.js" defer></script>
 
-<style>
-/* BMI follows the exact content width, left-aligned heading and card language of Percentage Calculator. */
-body[data-page="bmi-calculator"]{--pc-blue:#3978d8;--pc-teal:#159b8c;--pc-ink:#18324d;--pc-muted:#718198}
-body[data-page="bmi-calculator"] main.narrow{width:min(900px,calc(100% - 40px));max-width:900px;margin:0 auto}
-body[data-page="bmi-calculator"] .crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:0 0 28px;padding:10px 2px 12px;line-height:1.7;color:#7c8b9b;font-size:13px}
-body[data-page="bmi-calculator"] .crumbs a{color:var(--ft-teal);text-decoration:none}
-body[data-page="bmi-calculator"] .crumbs i{font-style:normal}
-body[data-page="bmi-calculator"] .badge{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid #d9e9fb;border-radius:30px;background:#edf5ff;color:#3269b2;font-size:12px;font-weight:750}
-body[data-page="bmi-calculator"] .badge i{width:7px;height:7px;border-radius:50%;background:#21a895}
-body[data-page="bmi-calculator"] h1{max-width:780px;margin:15px 0 10px;color:var(--pc-ink);font-size:clamp(32px,5vw,46px);line-height:1.12;letter-spacing:-1.5px}
-body[data-page="bmi-calculator"] h1 .grad{display:block;margin-top:7px;background:linear-gradient(100deg,#3978d8,#159b8c);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:.67em;letter-spacing:-.7px}
-body[data-page="bmi-calculator"] .lead{max-width:680px;margin:0 0 27px;color:#6b7c91;font-size:15px;line-height:1.7}
-body[data-page="bmi-calculator"] .calc-card{position:relative;overflow:hidden;margin:0 0 16px;padding:22px 23px 20px;border:1px solid #e0e8f1;border-radius:17px;background:#fff;box-shadow:0 5px 20px rgba(29,58,91,.045);transition:border-color .2s,box-shadow .2s;text-align:left}
-body[data-page="bmi-calculator"] .calc-card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#3978d8,#20a895);opacity:.8}
-body[data-page="bmi-calculator"] .calc-card:focus-within{border-color:#b9d1ed;box-shadow:0 8px 25px rgba(57,120,216,.09)}
-body[data-page="bmi-calculator"] #calcForm h2{display:flex;align-items:center;gap:11px;margin:0 0 8px;color:#203b57;font-size:17px;line-height:1.35;font-weight:800;letter-spacing:-.25px}
-body[data-page="bmi-calculator"] #calcForm h2:before{content:"1";display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border:1px solid #d8e8fb;border-radius:10px;background:linear-gradient(145deg,#edf5ff,#eaf8f5);color:#3474c4;font-size:13px;font-weight:850}
-body[data-page="bmi-calculator"] #calcForm>p{margin:0 0 18px;color:#718198;font-size:13px}
-body[data-page="bmi-calculator"] .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-body[data-page="bmi-calculator"] .fields>div{min-width:0}
-body[data-page="bmi-calculator"] .fields label{display:block;margin:0 0 7px;color:#52677f;font-size:12px;font-weight:750}
-body[data-page="bmi-calculator"] .in{display:flex;align-items:center;min-height:49px;padding:0 13px;border:1px solid #dce5ef;border-radius:11px;background:#f8fafd;transition:border-color .18s,box-shadow .18s,background .18s}
-body[data-page="bmi-calculator"] .in:focus-within{border-color:#78a5df;background:#fff;box-shadow:0 0 0 3px rgba(57,120,216,.11)}
-body[data-page="bmi-calculator"] .in input{width:100%;min-width:0;min-height:45px!important;padding:8px 0!important;border:0!important;outline:0;background:transparent!important;box-shadow:none!important;color:#203b57;font-size:16px;font-weight:700}
-body[data-page="bmi-calculator"] .in input::placeholder{color:#a2afbd;font-weight:500}
-body[data-page="bmi-calculator"] .in b{padding-left:8px;color:#6e8298;font-size:13px}
-body[data-page="bmi-calculator"] #calcForm .btn{display:inline-flex;align-items:center;justify-content:center;min-height:43px;margin:18px 8px 0 0;padding:10px 17px;border:1px solid #dce5ef;border-radius:10px;background:#fff;color:#52677f;font-size:13px;font-weight:750;cursor:pointer}
-body[data-page="bmi-calculator"] #calcForm .btn.main{border-color:transparent;background:linear-gradient(135deg,#3978d8,#159b8c);color:#fff;box-shadow:0 6px 15px rgba(57,120,216,.15)}
-body[data-page="bmi-calculator"] #calcForm .btn.ghost:hover{border-color:#b9cde4;background:#f4f8fd}
-body[data-page="bmi-calculator"] .results .container,body[data-page="bmi-calculator"] .section>.container{width:100%;margin:0 auto}
-body[data-page="bmi-calculator"] .results .container{padding:0 0 10px}
-body[data-page="bmi-calculator"] .result-card,body[data-page="bmi-calculator"] .section{margin:16px 0;padding:23px;border:1px solid #e2eaf2;border-radius:17px;background:#fff;box-shadow:0 4px 18px rgba(29,58,91,.035);text-align:left}
-body[data-page="bmi-calculator"] .result-card h2,body[data-page="bmi-calculator"] .section h2{margin:0 0 16px;color:#203b57;font-size:21px;font-weight:850;letter-spacing:-.45px;text-align:left}
-body[data-page="bmi-calculator"] .bmi-number{margin:10px 0;color:#197d73;font-size:clamp(38px,6vw,52px);font-weight:850;line-height:1}
-body[data-page="bmi-calculator"] .result-meta{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:10px 22px;margin-top:16px;color:#718198;font-size:14px}
-body[data-page="bmi-calculator"] .result-meta strong{color:#203b57}
-body[data-page="bmi-calculator"] .disclaimer,body[data-page="bmi-calculator"] .prose p{margin-top:14px;color:#667a90;font-size:13px;line-height:1.75}
-body[data-page="bmi-calculator"] .faq details{margin:10px 0 0;padding:13px 15px;border:1px solid #e3eaf2;border-radius:12px;background:#fbfcfe}
-body[data-page="bmi-calculator"] .faq summary{color:#38536f;font-size:13px;font-weight:750;line-height:1.5;cursor:pointer;list-style:none}
-body[data-page="bmi-calculator"] .faq summary::-webkit-details-marker{display:none}
-body[data-page="bmi-calculator"] .faq details p{margin:10px 0 2px;padding-left:30px;color:#687b90;font-size:13px;line-height:1.75}
-body[data-page="bmi-calculator"] #related-tools{margin-top:28px}
-@media(max-width:620px){body[data-page="bmi-calculator"] main.narrow{width:calc(100% - 28px)}body[data-page="bmi-calculator"] .calc-card{padding:19px 16px 17px}body[data-page="bmi-calculator"] .fields{grid-template-columns:1fr;gap:11px}body[data-page="bmi-calculator"] .section,body[data-page="bmi-calculator"] .result-card{padding:19px 16px}}
-@media(prefers-reduced-motion:reduce){body[data-page="bmi-calculator"] *{transition:none!important}}
-</style>  <link rel="stylesheet" href="/tool-standard.css?v=20261216master1">
+  <link rel="stylesheet" href="/tool-standard.css?v=20261216master1">
 </head>
 <body data-page="bmi-calculator">
   <a href="#main-content" class="skip-link">Skip to main content</a>
