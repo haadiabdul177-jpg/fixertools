@@ -535,3 +535,199 @@ body[data-page="age-calculator"] .age-guide {box-shadow:none!important}
  body[data-page="age-calculator"] .results .age-card {padding:17px!important}
  body[data-page="age-calculator"] .extras {grid-template-columns:1fr!important}
 }
+
+
+/* FixerTools final shared finish — the nine legacy calculator/text pages.
+   Presentation only: preserve each tool's existing markup, copy and behaviour. */
+:where(
+ body[data-page="text-reverser"],
+ body[data-page="remove-extra-spaces"],
+ body[data-page="time-calculator"],
+ body[data-page="tip-calculator"],
+ body[data-page="word-character-counter"],
+ body[data-page="age-difference-calculator"],
+ body[data-page="days-between-dates"],
+ body[data-page="discount-calculator"],
+ body[data-page="percentage-increase-calculator"]
+) {
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;
+  background:#f6f8fb!important;
+  color:#18324d!important;
+}
+:where(
+ body[data-page="text-reverser"],
+ body[data-page="remove-extra-spaces"],
+ body[data-page="time-calculator"],
+ body[data-page="tip-calculator"],
+ body[data-page="word-character-counter"],
+ body[data-page="age-difference-calculator"],
+ body[data-page="days-between-dates"],
+ body[data-page="discount-calculator"],
+ body[data-page="percentage-increase-calculator"]
+) #main-content,
+:where(
+ body[data-page="text-reverser"],
+ body[data-page="remove-extra-spaces"],
+ body[data-page="time-calculator"],
+ body[data-page="tip-calculator"],
+ body[data-page="word-character-counter"],
+ body[data-page="age-difference-calculator"],
+ body[data-page="days-between-dates"],
+ body[data-page="discount-calculator"],
+ body[data-page="percentage-increase-calculator"]
+) #main-content * {
+  font-family:inherit;
+}
+:where(
+ body[data-page="text-reverser"],
+ body[data-page="remove-extra-spaces"],
+ body[data-page="time-calculator"],
+ body[data-page="tip-calculator"],
+ body[data-page="word-character-counter"],
+ body[data-page="age-difference-calculator"],
+ body[data-page="days-between-dates"],
+ body[data-page="discount-calculator"],
+ body[data-page="percentage-increase-calculator"]
+) main#main-content > .wrap {
+  width:100%!important;max-width:none!important;margin:0!important;padding:0!important;
+}
+:where(
+ body[data-page="text-reverser"],
+ body[data-page="remove-extra-spaces"],
+ body[data-page="time-calculator"],
+ body[data-page="tip-calculator"],
+ body[data-page="word-character-counter"],
+ body[data-page="age-difference-calculator"],
+ body[data-page="days-between-dates"],
+ body[data-page="discount-calculator"],
+ body[data-page="percentage-increase-calculator"]
+) main#main-content .page-header {margin:0 0 27px!important;padding:0!important;text-align:left!important}
+:where(
+ body[data-page="text-reverser"],
+ body[data-page="remove-extra-spaces"],
+ body[data-page="time-calculator"],
+ body[data-page="tip-calculator"],
+ body[data-page="word-character-counter"],
+ body[data-page="age-difference-calculator"],
+ body[data-page="days-between-dates"],
+ body[data-page="discount-calculator"],
+ body[data-page="percentage-increase-calculator"]
+) main#main-content .page-header h1 {
+  margin:15px 0 10px!important;color:#18324d!important;
+  font-size:clamp(32px,5vw,46px)!important;line-height:1.12!important;
+  letter-spacing:-1.5px!important;font-weight:850!important;
+}
+:where(
+ body[data-page="text-reverser"],
+ body[data-page="remove-extra-spaces"],
+ body[data-page="time-calculator"],
+ body[data-page="tip-calculator"],
+ body[data-page="word-character-counter"],
+ body[data-page="age-difference-calculator"],
+ body[data-page="days-between-dates"],
+ body[data-page="discount-calculator"],
+ body[data-page="percentage-increase-calculator"]
+) main#main-content .page-header .sub-text {
+  max-width:680px!important;margin:0 0 27px!important;color:#6b7c91!important;
+  font-size:15px!important;line-height:1.7!important;
+}
+:where(
+ body[data-page="text-reverser"],
+ body[data-page="remove-extra-spaces"],
+ body[data-page="time-calculator"],
+ body[data-page="tip-calculator"],
+ body[data-page="word-character-counter"],
+ body[data-page="age-difference-calculator"],
+ body[data-page="days-between-dates"],
+ body[data-page="discount-calculator"],
+ body[data-page="percentage-increase-calculator"]
+) main#main-content .calculator-card {
+  background:#fff!important;border:1px solid #e0e8f1!important;border-radius:17px!important;
+  box-shadow:0 5px 20px rgba(29,58,91,.045)!important;color:#18324d!important;
+}
+:where(
+ body[data-page="text-reverser"],
+ body[data-page="remove-extra-spaces"],
+ body[data-page="time-calculator"],
+ body[data-page="tip-calculator"],
+ body[data-page="word-character-counter"],
+ body[data-page="age-difference-calculator"],
+ body[data-page="days-between-dates"],
+ body[data-page="discount-calculator"],
+ body[data-page="percentage-increase-calculator"]
+) main#main-content .calculator-card h2 {
+  color:#203b57!important;font-size:18px!important;line-height:1.35!important;
+  font-weight:800!important;letter-spacing:-.3px!important;
+}
+:where(
+ body[data-page="text-reverser"],
+ body[data-page="remove-extra-spaces"],
+ body[data-page="time-calculator"],
+ body[data-page="tip-calculator"],
+ body[data-page="word-character-counter"],
+ body[data-page="age-difference-calculator"],
+ body[data-page="days-between-dates"],
+ body[data-page="discount-calculator"],
+ body[data-page="percentage-increase-calculator"]
+) main#main-content input:not([type=checkbox]):not([type=radio]),
+:where(
+ body[data-page="text-reverser"],
+ body[data-page="remove-extra-spaces"],
+ body[data-page="time-calculator"],
+ body[data-page="tip-calculator"],
+ body[data-page="word-character-counter"],
+ body[data-page="age-difference-calculator"],
+ body[data-page="days-between-dates"],
+ body[data-page="discount-calculator"],
+ body[data-page="percentage-increase-calculator"]
+) main#main-content select,
+:where(
+ body[data-page="text-reverser"],
+ body[data-page="remove-extra-spaces"],
+ body[data-page="time-calculator"],
+ body[data-page="tip-calculator"],
+ body[data-page="word-character-counter"],
+ body[data-page="age-difference-calculator"],
+ body[data-page="days-between-dates"],
+ body[data-page="discount-calculator"],
+ body[data-page="percentage-increase-calculator"]
+) main#main-content textarea {
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;
+}
+:where(
+ body[data-page="text-reverser"],
+ body[data-page="remove-extra-spaces"],
+ body[data-page="time-calculator"],
+ body[data-page="tip-calculator"],
+ body[data-page="word-character-counter"],
+ body[data-page="age-difference-calculator"],
+ body[data-page="days-between-dates"],
+ body[data-page="discount-calculator"],
+ body[data-page="percentage-increase-calculator"]
+) main#main-content .seo-content,
+:where(
+ body[data-page="text-reverser"],
+ body[data-page="remove-extra-spaces"],
+ body[data-page="time-calculator"],
+ body[data-page="tip-calculator"],
+ body[data-page="word-character-counter"],
+ body[data-page="age-difference-calculator"],
+ body[data-page="days-between-dates"],
+ body[data-page="discount-calculator"],
+ body[data-page="percentage-increase-calculator"]
+) main#main-content .section {
+  color:#52677f!important;background:#fff!important;border-color:#e2eaf2!important;
+}
+@media(max-width:620px){
+ :where(
+  body[data-page="text-reverser"],
+  body[data-page="remove-extra-spaces"],
+  body[data-page="time-calculator"],
+  body[data-page="tip-calculator"],
+  body[data-page="word-character-counter"],
+  body[data-page="age-difference-calculator"],
+  body[data-page="days-between-dates"],
+  body[data-page="discount-calculator"],
+  body[data-page="percentage-increase-calculator"]
+ ) main#main-content .page-header h1 {font-size:clamp(30px,8vw,38px)!important;letter-spacing:-1.1px!important}
+}
