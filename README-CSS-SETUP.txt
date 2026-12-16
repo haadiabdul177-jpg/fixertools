@@ -1,34 +1,33 @@
-FixerTools — Shared CSS update
-================================
+FixerTools — CSS architecture
+============================
 
-WHAT CHANGED
-- All 19 HTML pages now load the same root-level stylesheet: /style.css
-- Page-specific CSS was moved into clearly labelled sections in style.css and scoped to each page.
-- Existing inline style attributes were moved into stylesheet classes.
-- Shared Inter typography, responsive focus states, reduced-motion support, and central theme tokens were added.
-- Privacy Policy and Cookie Policy now explain browser-side tool processing and planned Google AdSense advertising more clearly.
+MASTER TOOL STYLESHEET
+- Every tool page loads only /tool-standard.css.
+- tool-standard.css now contains the original CSS in this cascade order:
+  1. tool-layouts.css
+  2. style.css (shared theme and site components used by tools)
+  3. the original tool-standard.css rules
+  4. bmi-tool-template.css
+  5. assets/css/invoice-generator-fixes.css
+- The original rules were retained in order to preserve existing layouts and tool-specific components.
+- The homepage and legal/information pages keep their existing stylesheet references; this migration is limited to tool pages.
+- The old source CSS files are retained in the repository as rollback/reference copies. Do not add them as extra stylesheet links to tool pages.
 
-HOW TO CHANGE THE SITE-WIDE THEME
-Open style.css and edit the FIXERTOOLS GLOBAL THEME TOKENS near the top:
---ft-bg, --ft-surface, --ft-surface-soft, --ft-ink, --ft-muted,
---ft-line, --ft-brand, --ft-brand-dark, --ft-mint, and --ft-navy.
+ADDING A NEW TOOL
+1. Use the existing shared tool-page HTML structure and the same class names/components as the standard tool pages.
+2. Add only this stylesheet to the tool page:
+   <link rel="stylesheet" href="/tool-standard.css?v=YOUR_VERSION">
+3. Set a unique body data-page value, e.g. <body data-page="new-tool-slug">.
+4. Put shared presentation rules in tool-standard.css. If a page-specific rule is essential, scope it:
+   body[data-page="new-tool-slug"] .component { ... }
+5. Keep functionality in the tool's JavaScript. Do not create another CSS file for ordinary layout, typography, spacing, cards, fields, buttons, results, FAQs, or responsive behaviour.
+6. Add a new stylesheet only if a genuinely isolated external component requires it and approval is given.
 
-All page CSS is in this one file. Each page-specific section is labelled with its HTML filename.
-For page-specific design changes, edit the matching labelled section lower down in style.css.
+GLOBAL SITE STYLES
+- style.css remains the source stylesheet for homepage and non-tool pages that already use it.
+- Tool pages receive the required shared site/theme rules through tool-standard.css, so they must not also load style.css separately.
+- Keep homepage and legal page styling outside tool-standard.css.
 
-PRESERVED
-- Existing tool JavaScript and JSON-LD script contents.
-- Existing page filenames, internal links, canonical URLs, SEO titles/descriptions, sitemap.xml and robots.txt.
-- Existing external tool library references.
-
-ADVERTISING NOTE
-The supplied ZIP did not contain an AdSense script, Google AdSense account meta tag, or ads.txt file.
-No advertising code or publisher settings were added or changed. The policy pages now disclose the planned use of Google AdSense and describe the data/cookie handling that may occur when ads are enabled.
-
-CHECKS
-- All HTML pages have exactly one /style.css reference.
-- No embedded <style> blocks or inline style attributes remain in the HTML pages.
-- CSS parsed without syntax errors.
-- All 26 executable inline JavaScript blocks passed Node syntax checks.
-- Existing inline script contents were verified unchanged.
-- Page structure, canonical metadata, and internal page links were checked.
+PRESERVATION RULES
+- Do not change tool functionality, IDs, scripts, page copy, metadata, canonical URLs, internal links, sitemap, or tool inventory as part of CSS-only work.
+- Do not delete the retained source CSS files until a separate review confirms no remaining references and rollback is no longer needed.
