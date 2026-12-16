@@ -6064,3 +6064,534 @@ body[data-page="age-calculator"] .age-guide {box-shadow:none!important}
 
 /* Give the grand total a little more breathing room from the divider above it. */
 .paper-totals .total{margin-top:8px;padding-top:12px;}
+
+
+/* === Migrated inline CSS: text-reverser.html === */
+
+html body[data-page="text-reverser"]{background:#f6f8fb!important;color:#14263d!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important;line-height:1.6!important;overflow-x:hidden}
+html body[data-page="text-reverser"] *{box-sizing:border-box}
+html body[data-page="text-reverser"] header.topbar{position:sticky!important;top:0!important;z-index:50!important;min-height:68px!important;height:auto!important;background:rgba(255,255,255,.96)!important;border-bottom:1px solid #e2e9ef!important;box-shadow:0 2px 12px rgba(29,58,91,.035)!important;backdrop-filter:blur(14px)}
+html body[data-page="text-reverser"] .topbar .nav{width:min(1160px,calc(100% - 40px))!important;min-height:68px!important;margin:auto!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:20px!important}
+html body[data-page="text-reverser"] .brand{color:#14263d!important;font-weight:850!important}html body[data-page="text-reverser"] .brand>span:last-child span{color:#087f8c!important}
+html body[data-page="text-reverser"] .navlinks{display:flex!important;align-items:center!important;gap:22px!important}html body[data-page="text-reverser"] .navlinks a{color:#607187!important}
+html body[data-page="text-reverser"] .nav-cta{background:linear-gradient(100deg,#087f8c,#43c6ad)!important;color:#fff!important;border-radius:10px!important;padding:10px 15px!important;font-weight:750!important}
+html body[data-page="text-reverser"] .menu-btn{color:#14263d!important}
+html body[data-page="text-reverser"] main#main-content{width:min(860px,calc(100% - 40px))!important;max-width:860px!important;margin:0 auto!important;padding:0 0 64px!important}
+html body[data-page="text-reverser"] .narrow{width:100%!important;max-width:none!important;margin:0 auto!important}
+html body[data-page="text-reverser"] .crumbs{padding:26px 0 0!important;margin:0 0 20px!important;color:#718198!important;font-size:13px!important}
+html body[data-page="text-reverser"] .crumbs a{color:#087f8c!important}html body[data-page="text-reverser"] .crumbs i{font-style:normal!important;margin:0 8px!important;color:#9aa8b8!important}html body[data-page="text-reverser"] .crumbs b{color:#18324d!important;font-weight:650!important}
+html body[data-page="text-reverser"] main#main-content>.wrap{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+html body[data-page="text-reverser"] .page-header{margin:0 0 24px!important;padding:0!important}
+html body[data-page="text-reverser"] .page-header:before{content:"FREE ONLINE TOOL";display:inline-flex;align-items:center;margin:0 0 14px;padding:6px 12px;border:1px solid #bfdbfe;border-radius:30px;background:#eff6ff;color:#2563eb;font-size:11px;font-weight:800;letter-spacing:.65px}
+html body[data-page="text-reverser"] .page-header h1{margin:0 0 12px!important;font-size:clamp(36px,6vw,54px)!important;line-height:1.08!important;letter-spacing:-1.9px!important;font-weight:850!important;color:#18324d!important;background:linear-gradient(95deg,#18324d,#087f8c 72%,#3978d8)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+html body[data-page="text-reverser"] .page-header .sub-text{margin:0!important;color:#68798d!important;font-size:16px!important;line-height:1.7!important}
+html body[data-page="text-reverser"] .calculator-container{width:100%!important;max-width:none!important;margin:0 0 42px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+html body[data-page="text-reverser"] .calculator-card{width:100%!important;padding:26px!important;border:1px solid #e2e9ef!important;border-radius:18px!important;background:#fff!important;box-shadow:0 14px 38px rgba(16,36,59,.07)!important}
+html body[data-page="text-reverser"] .calculator-card h2{margin:0 0 20px!important;color:#18324d!important;font-size:20px!important;font-weight:800!important;letter-spacing:-.35px!important}
+html body[data-page="text-reverser"] .fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
+html body[data-page="text-reverser"] .input-group{min-width:0!important;margin:0 0 16px!important}
+html body[data-page="text-reverser"] .input-group label{display:block!important;margin:0 0 7px!important;color:#52677f!important;font-size:13px!important;font-weight:700!important}
+html body[data-page="text-reverser"] .input-group input,html body[data-page="text-reverser"] .input-group textarea,html body[data-page="text-reverser"] .input-group select,html body[data-page="text-reverser"] textarea#text-input{width:100%!important;min-height:48px!important;padding:12px 14px!important;border:1px solid #dbe4ed!important;border-radius:11px!important;background:#f8fafc!important;color:#18324d!important;font:inherit!important;box-shadow:none!important}
+html body[data-page="text-reverser"] .input-group textarea,html body[data-page="text-reverser"] textarea#text-input{min-height:150px!important;resize:vertical!important}
+html body[data-page="text-reverser"] .input-group input:focus,html body[data-page="text-reverser"] .input-group textarea:focus,html body[data-page="text-reverser"] .input-group select:focus,html body[data-page="text-reverser"] textarea#text-input:focus{outline:0!important;border-color:#3978d8!important;box-shadow:0 0 0 3px rgba(57,120,216,.13)!important}
+html body[data-page="text-reverser"] .options{display:flex!important;flex-wrap:wrap!important;gap:12px 20px!important;margin:4px 0 20px!important;color:#52677f!important}
+html body[data-page="text-reverser"] .options label{display:flex!important;align-items:center!important;gap:8px!important;font-size:13px!important}
+html body[data-page="text-reverser"] .primary-btn,html body[data-page="text-reverser"] .secondary-btn{min-height:44px!important;margin:4px 8px 8px 0!important;padding:11px 18px!important;border:1px solid #d7e1eb!important;border-radius:10px!important;background:#fff!important;color:#28445f!important;font:inherit!important;font-size:14px!important;font-weight:800!important;cursor:pointer!important}
+html body[data-page="text-reverser"] .primary-btn{border-color:transparent!important;background:linear-gradient(100deg,#3978d8,#087f8c)!important;color:#fff!important;box-shadow:0 7px 18px rgba(57,120,216,.18)!important}
+html body[data-page="text-reverser"] .result-area{margin:18px 0 0!important;padding:16px!important;border:1px solid #dce8f2!important;border-radius:13px!important;background:#f1f7fb!important;color:#18324d!important;overflow-wrap:anywhere}
+html body[data-page="text-reverser"] .result-area:empty{display:none!important}
+html body[data-page="text-reverser"] .section.seo-content{padding:0!important;margin:0 0 38px!important}html body[data-page="text-reverser"] .section.seo-content>.wrap{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+html body[data-page="text-reverser"] .seo-content h2{margin:0 0 14px!important;color:#18324d!important;font-size:clamp(24px,3.5vw,30px)!important;letter-spacing:-.8px!important}
+html body[data-page="text-reverser"] .seo-content h3{color:#18324d!important;font-size:18px!important}
+html body[data-page="text-reverser"] .seo-content p,html body[data-page="text-reverser"] .seo-content li{color:#68798d!important;line-height:1.8!important}
+html body[data-page="text-reverser"] .seo-guide-detail,html body[data-page="text-reverser"] .seo-faq{margin-top:24px!important}
+html body[data-page="text-reverser"] .seo-faq details,html body[data-page="text-reverser"] details.ft-faq-item{margin:0 0 10px!important;padding:0 16px!important;border:1px solid #e2e9ef!important;border-radius:12px!important;background:#fff!important}
+html body[data-page="text-reverser"] .seo-faq summary,html body[data-page="text-reverser"] details.ft-faq-item summary{padding:15px 0!important;color:#18324d!important;font-weight:750!important;cursor:pointer!important}
+html body[data-page="text-reverser"] .seo-faq details p,html body[data-page="text-reverser"] details.ft-faq-item p{color:#68798d!important}
+html body[data-page="text-reverser"] footer{margin-top:12px!important;border-top:1px solid #e2e9ef!important;background:#fff!important;color:#68798d!important}
+html body[data-page="text-reverser"] .foot-about p,html body[data-page="text-reverser"] .copyright{color:#718198!important}html body[data-page="text-reverser"] .foot-links{color:#52677f!important}
+@media(max-width:650px){html body[data-page="text-reverser"] .topbar .nav{width:calc(100% - 28px)!important}html body[data-page="text-reverser"] .navlinks{display:none!important;position:absolute!important;top:67px!important;left:0!important;right:0!important;padding:18px 22px!important;flex-direction:column!important;align-items:flex-start!important;gap:16px!important;background:#fff!important;border-bottom:1px solid #e2e9ef!important}html body[data-page="text-reverser"] .navlinks.open{display:flex!important}html body[data-page="text-reverser"] .nav-cta{display:none!important}html body[data-page="text-reverser"] main#main-content{width:calc(100% - 28px)!important}html body[data-page="text-reverser"] .crumbs{padding-top:20px!important;font-size:12px!important}html body[data-page="text-reverser"] .page-header h1{font-size:37px!important;letter-spacing:-1.3px!important}html body[data-page="text-reverser"] .page-header .sub-text{font-size:14px!important}html body[data-page="text-reverser"] .calculator-card{padding:19px!important;border-radius:15px!important}html body[data-page="text-reverser"] .fields{grid-template-columns:1fr!important;gap:0!important}html body[data-page="text-reverser"] .primary-btn,html body[data-page="text-reverser"] .secondary-btn{width:100%!important;margin:5px 0!important}}
+
+
+
+/* === Migrated inline CSS: bmi-calculator.html === */
+
+/* BMI follows the exact content width, left-aligned heading and card language of Percentage Calculator. */
+body[data-page="bmi-calculator"]{--pc-blue:#3978d8;--pc-teal:#159b8c;--pc-ink:#18324d;--pc-muted:#718198}
+body[data-page="bmi-calculator"] main.narrow{width:min(900px,calc(100% - 40px));max-width:900px;margin:0 auto}
+body[data-page="bmi-calculator"] .crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:0 0 28px;padding:10px 2px 12px;line-height:1.7;color:#7c8b9b;font-size:13px}
+body[data-page="bmi-calculator"] .crumbs a{color:var(--ft-teal);text-decoration:none}
+body[data-page="bmi-calculator"] .crumbs i{font-style:normal}
+body[data-page="bmi-calculator"] .badge{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid #d9e9fb;border-radius:30px;background:#edf5ff;color:#3269b2;font-size:12px;font-weight:750}
+body[data-page="bmi-calculator"] .badge i{width:7px;height:7px;border-radius:50%;background:#21a895}
+body[data-page="bmi-calculator"] h1{max-width:780px;margin:15px 0 10px;color:var(--pc-ink);font-size:clamp(32px,5vw,46px);line-height:1.12;letter-spacing:-1.5px}
+body[data-page="bmi-calculator"] h1 .grad{display:block;margin-top:7px;background:linear-gradient(100deg,#3978d8,#159b8c);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:.67em;letter-spacing:-.7px}
+body[data-page="bmi-calculator"] .lead{max-width:680px;margin:0 0 27px;color:#6b7c91;font-size:15px;line-height:1.7}
+body[data-page="bmi-calculator"] .calc-card{position:relative;overflow:hidden;margin:0 0 16px;padding:22px 23px 20px;border:1px solid #e0e8f1;border-radius:17px;background:#fff;box-shadow:0 5px 20px rgba(29,58,91,.045);transition:border-color .2s,box-shadow .2s;text-align:left}
+body[data-page="bmi-calculator"] .calc-card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#3978d8,#20a895);opacity:.8}
+body[data-page="bmi-calculator"] .calc-card:focus-within{border-color:#b9d1ed;box-shadow:0 8px 25px rgba(57,120,216,.09)}
+body[data-page="bmi-calculator"] #calcForm h2{display:flex;align-items:center;gap:11px;margin:0 0 8px;color:#203b57;font-size:17px;line-height:1.35;font-weight:800;letter-spacing:-.25px}
+body[data-page="bmi-calculator"] #calcForm h2:before{content:"1";display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border:1px solid #d8e8fb;border-radius:10px;background:linear-gradient(145deg,#edf5ff,#eaf8f5);color:#3474c4;font-size:13px;font-weight:850}
+body[data-page="bmi-calculator"] #calcForm>p{margin:0 0 18px;color:#718198;font-size:13px}
+body[data-page="bmi-calculator"] .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+body[data-page="bmi-calculator"] .fields>div{min-width:0}
+body[data-page="bmi-calculator"] .fields label{display:block;margin:0 0 7px;color:#52677f;font-size:12px;font-weight:750}
+body[data-page="bmi-calculator"] .in{display:flex;align-items:center;min-height:49px;padding:0 13px;border:1px solid #dce5ef;border-radius:11px;background:#f8fafd;transition:border-color .18s,box-shadow .18s,background .18s}
+body[data-page="bmi-calculator"] .in:focus-within{border-color:#78a5df;background:#fff;box-shadow:0 0 0 3px rgba(57,120,216,.11)}
+body[data-page="bmi-calculator"] .in input{width:100%;min-width:0;min-height:45px!important;padding:8px 0!important;border:0!important;outline:0;background:transparent!important;box-shadow:none!important;color:#203b57;font-size:16px;font-weight:700}
+body[data-page="bmi-calculator"] .in input::placeholder{color:#a2afbd;font-weight:500}
+body[data-page="bmi-calculator"] .in b{padding-left:8px;color:#6e8298;font-size:13px}
+body[data-page="bmi-calculator"] #calcForm .btn{display:inline-flex;align-items:center;justify-content:center;min-height:43px;margin:18px 8px 0 0;padding:10px 17px;border:1px solid #dce5ef;border-radius:10px;background:#fff;color:#52677f;font-size:13px;font-weight:750;cursor:pointer}
+body[data-page="bmi-calculator"] #calcForm .btn.main{border-color:transparent;background:linear-gradient(135deg,#3978d8,#159b8c);color:#fff;box-shadow:0 6px 15px rgba(57,120,216,.15)}
+body[data-page="bmi-calculator"] #calcForm .btn.ghost:hover{border-color:#b9cde4;background:#f4f8fd}
+body[data-page="bmi-calculator"] .results .container,body[data-page="bmi-calculator"] .section>.container{width:100%;margin:0 auto}
+body[data-page="bmi-calculator"] .results .container{padding:0 0 10px}
+body[data-page="bmi-calculator"] .result-card,body[data-page="bmi-calculator"] .section{margin:16px 0;padding:23px;border:1px solid #e2eaf2;border-radius:17px;background:#fff;box-shadow:0 4px 18px rgba(29,58,91,.035);text-align:left}
+body[data-page="bmi-calculator"] .result-card h2,body[data-page="bmi-calculator"] .section h2{margin:0 0 16px;color:#203b57;font-size:21px;font-weight:850;letter-spacing:-.45px;text-align:left}
+body[data-page="bmi-calculator"] .bmi-number{margin:10px 0;color:#197d73;font-size:clamp(38px,6vw,52px);font-weight:850;line-height:1}
+body[data-page="bmi-calculator"] .result-meta{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:10px 22px;margin-top:16px;color:#718198;font-size:14px}
+body[data-page="bmi-calculator"] .result-meta strong{color:#203b57}
+body[data-page="bmi-calculator"] .disclaimer,body[data-page="bmi-calculator"] .prose p{margin-top:14px;color:#667a90;font-size:13px;line-height:1.75}
+body[data-page="bmi-calculator"] .faq details{margin:10px 0 0;padding:13px 15px;border:1px solid #e3eaf2;border-radius:12px;background:#fbfcfe}
+body[data-page="bmi-calculator"] .faq summary{color:#38536f;font-size:13px;font-weight:750;line-height:1.5;cursor:pointer;list-style:none}
+body[data-page="bmi-calculator"] .faq summary::-webkit-details-marker{display:none}
+body[data-page="bmi-calculator"] .faq details p{margin:10px 0 2px;padding-left:30px;color:#687b90;font-size:13px;line-height:1.75}
+body[data-page="bmi-calculator"] #related-tools{margin-top:28px}
+@media(max-width:620px){body[data-page="bmi-calculator"] main.narrow{width:calc(100% - 28px)}body[data-page="bmi-calculator"] .calc-card{padding:19px 16px 17px}body[data-page="bmi-calculator"] .fields{grid-template-columns:1fr;gap:11px}body[data-page="bmi-calculator"] .section,body[data-page="bmi-calculator"] .result-card{padding:19px 16px}}
+@media(prefers-reduced-motion:reduce){body[data-page="bmi-calculator"] *{transition:none!important}}
+
+
+
+/* === Migrated inline CSS: tip-calculator.html === */
+
+html body[data-page="tip-calculator"]{background:#f6f8fb!important;color:#14263d!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important;line-height:1.6!important;overflow-x:hidden}
+html body[data-page="tip-calculator"] *{box-sizing:border-box}
+html body[data-page="tip-calculator"] header.topbar{position:sticky!important;top:0!important;z-index:50!important;min-height:68px!important;height:auto!important;background:rgba(255,255,255,.96)!important;border-bottom:1px solid #e2e9ef!important;box-shadow:0 2px 12px rgba(29,58,91,.035)!important;backdrop-filter:blur(14px)}
+html body[data-page="tip-calculator"] .topbar .nav{width:min(1160px,calc(100% - 40px))!important;min-height:68px!important;margin:auto!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:20px!important}
+html body[data-page="tip-calculator"] .brand{color:#14263d!important;font-weight:850!important}html body[data-page="tip-calculator"] .brand>span:last-child span{color:#087f8c!important}
+html body[data-page="tip-calculator"] .navlinks{display:flex!important;align-items:center!important;gap:22px!important}html body[data-page="tip-calculator"] .navlinks a{color:#607187!important}
+html body[data-page="tip-calculator"] .nav-cta{background:linear-gradient(100deg,#087f8c,#43c6ad)!important;color:#fff!important;border-radius:10px!important;padding:10px 15px!important;font-weight:750!important}
+html body[data-page="tip-calculator"] .menu-btn{color:#14263d!important}
+html body[data-page="tip-calculator"] main#main-content{width:min(860px,calc(100% - 40px))!important;max-width:860px!important;margin:0 auto!important;padding:0 0 64px!important}
+html body[data-page="tip-calculator"] .narrow{width:100%!important;max-width:none!important;margin:0 auto!important}
+html body[data-page="tip-calculator"] .crumbs{padding:26px 0 0!important;margin:0 0 20px!important;color:#718198!important;font-size:13px!important}
+html body[data-page="tip-calculator"] .crumbs a{color:#087f8c!important}html body[data-page="tip-calculator"] .crumbs i{font-style:normal!important;margin:0 8px!important;color:#9aa8b8!important}html body[data-page="tip-calculator"] .crumbs b{color:#18324d!important;font-weight:650!important}
+html body[data-page="tip-calculator"] main#main-content>.wrap{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+html body[data-page="tip-calculator"] .page-header{margin:0 0 24px!important;padding:0!important}
+html body[data-page="tip-calculator"] .page-header:before{content:"FREE ONLINE TOOL";display:inline-flex;align-items:center;margin:0 0 14px;padding:6px 12px;border:1px solid #bfdbfe;border-radius:30px;background:#eff6ff;color:#2563eb;font-size:11px;font-weight:800;letter-spacing:.65px}
+html body[data-page="tip-calculator"] .page-header h1{margin:0 0 12px!important;font-size:clamp(36px,6vw,54px)!important;line-height:1.08!important;letter-spacing:-1.9px!important;font-weight:850!important;color:#18324d!important;background:linear-gradient(95deg,#18324d,#087f8c 72%,#3978d8)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+html body[data-page="tip-calculator"] .page-header .sub-text{margin:0!important;color:#68798d!important;font-size:16px!important;line-height:1.7!important}
+html body[data-page="tip-calculator"] .calculator-container{width:100%!important;max-width:none!important;margin:0 0 42px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+html body[data-page="tip-calculator"] .calculator-card{width:100%!important;padding:26px!important;border:1px solid #e2e9ef!important;border-radius:18px!important;background:#fff!important;box-shadow:0 14px 38px rgba(16,36,59,.07)!important}
+html body[data-page="tip-calculator"] .calculator-card h2{margin:0 0 20px!important;color:#18324d!important;font-size:20px!important;font-weight:800!important;letter-spacing:-.35px!important}
+html body[data-page="tip-calculator"] .fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
+html body[data-page="tip-calculator"] .input-group{min-width:0!important;margin:0 0 16px!important}
+html body[data-page="tip-calculator"] .input-group label{display:block!important;margin:0 0 7px!important;color:#52677f!important;font-size:13px!important;font-weight:700!important}
+html body[data-page="tip-calculator"] .input-group input,html body[data-page="tip-calculator"] .input-group textarea,html body[data-page="tip-calculator"] .input-group select,html body[data-page="tip-calculator"] textarea#text-input{width:100%!important;min-height:48px!important;padding:12px 14px!important;border:1px solid #dbe4ed!important;border-radius:11px!important;background:#f8fafc!important;color:#18324d!important;font:inherit!important;box-shadow:none!important}
+html body[data-page="tip-calculator"] .input-group textarea,html body[data-page="tip-calculator"] textarea#text-input{min-height:150px!important;resize:vertical!important}
+html body[data-page="tip-calculator"] .input-group input:focus,html body[data-page="tip-calculator"] .input-group textarea:focus,html body[data-page="tip-calculator"] .input-group select:focus,html body[data-page="tip-calculator"] textarea#text-input:focus{outline:0!important;border-color:#3978d8!important;box-shadow:0 0 0 3px rgba(57,120,216,.13)!important}
+html body[data-page="tip-calculator"] .options{display:flex!important;flex-wrap:wrap!important;gap:12px 20px!important;margin:4px 0 20px!important;color:#52677f!important}
+html body[data-page="tip-calculator"] .options label{display:flex!important;align-items:center!important;gap:8px!important;font-size:13px!important}
+html body[data-page="tip-calculator"] .primary-btn,html body[data-page="tip-calculator"] .secondary-btn{min-height:44px!important;margin:4px 8px 8px 0!important;padding:11px 18px!important;border:1px solid #d7e1eb!important;border-radius:10px!important;background:#fff!important;color:#28445f!important;font:inherit!important;font-size:14px!important;font-weight:800!important;cursor:pointer!important}
+html body[data-page="tip-calculator"] .primary-btn{border-color:transparent!important;background:linear-gradient(100deg,#3978d8,#087f8c)!important;color:#fff!important;box-shadow:0 7px 18px rgba(57,120,216,.18)!important}
+html body[data-page="tip-calculator"] .result-area{margin:18px 0 0!important;padding:16px!important;border:1px solid #dce8f2!important;border-radius:13px!important;background:#f1f7fb!important;color:#18324d!important;overflow-wrap:anywhere}
+html body[data-page="tip-calculator"] .result-area:empty{display:none!important}
+html body[data-page="tip-calculator"] .section.seo-content{padding:0!important;margin:0 0 38px!important}html body[data-page="tip-calculator"] .section.seo-content>.wrap{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+html body[data-page="tip-calculator"] .seo-content h2{margin:0 0 14px!important;color:#18324d!important;font-size:clamp(24px,3.5vw,30px)!important;letter-spacing:-.8px!important}
+html body[data-page="tip-calculator"] .seo-content h3{color:#18324d!important;font-size:18px!important}
+html body[data-page="tip-calculator"] .seo-content p,html body[data-page="tip-calculator"] .seo-content li{color:#68798d!important;line-height:1.8!important}
+html body[data-page="tip-calculator"] .seo-guide-detail,html body[data-page="tip-calculator"] .seo-faq{margin-top:24px!important}
+html body[data-page="tip-calculator"] .seo-faq details,html body[data-page="tip-calculator"] details.ft-faq-item{margin:0 0 10px!important;padding:0 16px!important;border:1px solid #e2e9ef!important;border-radius:12px!important;background:#fff!important}
+html body[data-page="tip-calculator"] .seo-faq summary,html body[data-page="tip-calculator"] details.ft-faq-item summary{padding:15px 0!important;color:#18324d!important;font-weight:750!important;cursor:pointer!important}
+html body[data-page="tip-calculator"] .seo-faq details p,html body[data-page="tip-calculator"] details.ft-faq-item p{color:#68798d!important}
+html body[data-page="tip-calculator"] footer{margin-top:12px!important;border-top:1px solid #e2e9ef!important;background:#fff!important;color:#68798d!important}
+html body[data-page="tip-calculator"] .foot-about p,html body[data-page="tip-calculator"] .copyright{color:#718198!important}html body[data-page="tip-calculator"] .foot-links{color:#52677f!important}
+@media(max-width:650px){html body[data-page="tip-calculator"] .topbar .nav{width:calc(100% - 28px)!important}html body[data-page="tip-calculator"] .navlinks{display:none!important;position:absolute!important;top:67px!important;left:0!important;right:0!important;padding:18px 22px!important;flex-direction:column!important;align-items:flex-start!important;gap:16px!important;background:#fff!important;border-bottom:1px solid #e2e9ef!important}html body[data-page="tip-calculator"] .navlinks.open{display:flex!important}html body[data-page="tip-calculator"] .nav-cta{display:none!important}html body[data-page="tip-calculator"] main#main-content{width:calc(100% - 28px)!important}html body[data-page="tip-calculator"] .crumbs{padding-top:20px!important;font-size:12px!important}html body[data-page="tip-calculator"] .page-header h1{font-size:37px!important;letter-spacing:-1.3px!important}html body[data-page="tip-calculator"] .page-header .sub-text{font-size:14px!important}html body[data-page="tip-calculator"] .calculator-card{padding:19px!important;border-radius:15px!important}html body[data-page="tip-calculator"] .fields{grid-template-columns:1fr!important;gap:0!important}html body[data-page="tip-calculator"] .primary-btn,html body[data-page="tip-calculator"] .secondary-btn{width:100%!important;margin:5px 0!important}}
+
+
+
+/* === Migrated inline CSS: time-calculator.html === */
+
+html body[data-page="time-calculator"]{background:#f6f8fb!important;color:#14263d!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important;line-height:1.6!important;overflow-x:hidden}
+html body[data-page="time-calculator"] *{box-sizing:border-box}
+html body[data-page="time-calculator"] header.topbar{position:sticky!important;top:0!important;z-index:50!important;min-height:68px!important;height:auto!important;background:rgba(255,255,255,.96)!important;border-bottom:1px solid #e2e9ef!important;box-shadow:0 2px 12px rgba(29,58,91,.035)!important;backdrop-filter:blur(14px)}
+html body[data-page="time-calculator"] .topbar .nav{width:min(1160px,calc(100% - 40px))!important;min-height:68px!important;margin:auto!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:20px!important}
+html body[data-page="time-calculator"] .brand{color:#14263d!important;font-weight:850!important}html body[data-page="time-calculator"] .brand>span:last-child span{color:#087f8c!important}
+html body[data-page="time-calculator"] .navlinks{display:flex!important;align-items:center!important;gap:22px!important}html body[data-page="time-calculator"] .navlinks a{color:#607187!important}
+html body[data-page="time-calculator"] .nav-cta{background:linear-gradient(100deg,#087f8c,#43c6ad)!important;color:#fff!important;border-radius:10px!important;padding:10px 15px!important;font-weight:750!important}
+html body[data-page="time-calculator"] .menu-btn{color:#14263d!important}
+html body[data-page="time-calculator"] main#main-content{width:min(860px,calc(100% - 40px))!important;max-width:860px!important;margin:0 auto!important;padding:0 0 64px!important}
+html body[data-page="time-calculator"] .narrow{width:100%!important;max-width:none!important;margin:0 auto!important}
+html body[data-page="time-calculator"] .crumbs{padding:26px 0 0!important;margin:0 0 20px!important;color:#718198!important;font-size:13px!important}
+html body[data-page="time-calculator"] .crumbs a{color:#087f8c!important}html body[data-page="time-calculator"] .crumbs i{font-style:normal!important;margin:0 8px!important;color:#9aa8b8!important}html body[data-page="time-calculator"] .crumbs b{color:#18324d!important;font-weight:650!important}
+html body[data-page="time-calculator"] main#main-content>.wrap{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+html body[data-page="time-calculator"] .page-header{margin:0 0 24px!important;padding:0!important}
+html body[data-page="time-calculator"] .page-header:before{content:"FREE ONLINE TOOL";display:inline-flex;align-items:center;margin:0 0 14px;padding:6px 12px;border:1px solid #bfdbfe;border-radius:30px;background:#eff6ff;color:#2563eb;font-size:11px;font-weight:800;letter-spacing:.65px}
+html body[data-page="time-calculator"] .page-header h1{margin:0 0 12px!important;font-size:clamp(36px,6vw,54px)!important;line-height:1.08!important;letter-spacing:-1.9px!important;font-weight:850!important;color:#18324d!important;background:linear-gradient(95deg,#18324d,#087f8c 72%,#3978d8)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+html body[data-page="time-calculator"] .page-header .sub-text{margin:0!important;color:#68798d!important;font-size:16px!important;line-height:1.7!important}
+html body[data-page="time-calculator"] .calculator-container{width:100%!important;max-width:none!important;margin:0 0 42px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+html body[data-page="time-calculator"] .calculator-card{width:100%!important;padding:26px!important;border:1px solid #e2e9ef!important;border-radius:18px!important;background:#fff!important;box-shadow:0 14px 38px rgba(16,36,59,.07)!important}
+html body[data-page="time-calculator"] .calculator-card h2{margin:0 0 20px!important;color:#18324d!important;font-size:20px!important;font-weight:800!important;letter-spacing:-.35px!important}
+html body[data-page="time-calculator"] .fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
+html body[data-page="time-calculator"] .input-group{min-width:0!important;margin:0 0 16px!important}
+html body[data-page="time-calculator"] .input-group label{display:block!important;margin:0 0 7px!important;color:#52677f!important;font-size:13px!important;font-weight:700!important}
+html body[data-page="time-calculator"] .input-group input,html body[data-page="time-calculator"] .input-group textarea,html body[data-page="time-calculator"] .input-group select,html body[data-page="time-calculator"] textarea#text-input{width:100%!important;min-height:48px!important;padding:12px 14px!important;border:1px solid #dbe4ed!important;border-radius:11px!important;background:#f8fafc!important;color:#18324d!important;font:inherit!important;box-shadow:none!important}
+html body[data-page="time-calculator"] .input-group textarea,html body[data-page="time-calculator"] textarea#text-input{min-height:150px!important;resize:vertical!important}
+html body[data-page="time-calculator"] .input-group input:focus,html body[data-page="time-calculator"] .input-group textarea:focus,html body[data-page="time-calculator"] .input-group select:focus,html body[data-page="time-calculator"] textarea#text-input:focus{outline:0!important;border-color:#3978d8!important;box-shadow:0 0 0 3px rgba(57,120,216,.13)!important}
+html body[data-page="time-calculator"] .options{display:flex!important;flex-wrap:wrap!important;gap:12px 20px!important;margin:4px 0 20px!important;color:#52677f!important}
+html body[data-page="time-calculator"] .options label{display:flex!important;align-items:center!important;gap:8px!important;font-size:13px!important}
+html body[data-page="time-calculator"] .primary-btn,html body[data-page="time-calculator"] .secondary-btn{min-height:44px!important;margin:4px 8px 8px 0!important;padding:11px 18px!important;border:1px solid #d7e1eb!important;border-radius:10px!important;background:#fff!important;color:#28445f!important;font:inherit!important;font-size:14px!important;font-weight:800!important;cursor:pointer!important}
+html body[data-page="time-calculator"] .primary-btn{border-color:transparent!important;background:linear-gradient(100deg,#3978d8,#087f8c)!important;color:#fff!important;box-shadow:0 7px 18px rgba(57,120,216,.18)!important}
+html body[data-page="time-calculator"] .result-area{margin:18px 0 0!important;padding:16px!important;border:1px solid #dce8f2!important;border-radius:13px!important;background:#f1f7fb!important;color:#18324d!important;overflow-wrap:anywhere}
+html body[data-page="time-calculator"] .result-area:empty{display:none!important}
+html body[data-page="time-calculator"] .section.seo-content{padding:0!important;margin:0 0 38px!important}html body[data-page="time-calculator"] .section.seo-content>.wrap{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+html body[data-page="time-calculator"] .seo-content h2{margin:0 0 14px!important;color:#18324d!important;font-size:clamp(24px,3.5vw,30px)!important;letter-spacing:-.8px!important}
+html body[data-page="time-calculator"] .seo-content h3{color:#18324d!important;font-size:18px!important}
+html body[data-page="time-calculator"] .seo-content p,html body[data-page="time-calculator"] .seo-content li{color:#68798d!important;line-height:1.8!important}
+html body[data-page="time-calculator"] .seo-guide-detail,html body[data-page="time-calculator"] .seo-faq{margin-top:24px!important}
+html body[data-page="time-calculator"] .seo-faq details,html body[data-page="time-calculator"] details.ft-faq-item{margin:0 0 10px!important;padding:0 16px!important;border:1px solid #e2e9ef!important;border-radius:12px!important;background:#fff!important}
+html body[data-page="time-calculator"] .seo-faq summary,html body[data-page="time-calculator"] details.ft-faq-item summary{padding:15px 0!important;color:#18324d!important;font-weight:750!important;cursor:pointer!important}
+html body[data-page="time-calculator"] .seo-faq details p,html body[data-page="time-calculator"] details.ft-faq-item p{color:#68798d!important}
+html body[data-page="time-calculator"] footer{margin-top:12px!important;border-top:1px solid #e2e9ef!important;background:#fff!important;color:#68798d!important}
+html body[data-page="time-calculator"] .foot-about p,html body[data-page="time-calculator"] .copyright{color:#718198!important}html body[data-page="time-calculator"] .foot-links{color:#52677f!important}
+@media(max-width:650px){html body[data-page="time-calculator"] .topbar .nav{width:calc(100% - 28px)!important}html body[data-page="time-calculator"] .navlinks{display:none!important;position:absolute!important;top:67px!important;left:0!important;right:0!important;padding:18px 22px!important;flex-direction:column!important;align-items:flex-start!important;gap:16px!important;background:#fff!important;border-bottom:1px solid #e2e9ef!important}html body[data-page="time-calculator"] .navlinks.open{display:flex!important}html body[data-page="time-calculator"] .nav-cta{display:none!important}html body[data-page="time-calculator"] main#main-content{width:calc(100% - 28px)!important}html body[data-page="time-calculator"] .crumbs{padding-top:20px!important;font-size:12px!important}html body[data-page="time-calculator"] .page-header h1{font-size:37px!important;letter-spacing:-1.3px!important}html body[data-page="time-calculator"] .page-header .sub-text{font-size:14px!important}html body[data-page="time-calculator"] .calculator-card{padding:19px!important;border-radius:15px!important}html body[data-page="time-calculator"] .fields{grid-template-columns:1fr!important;gap:0!important}html body[data-page="time-calculator"] .primary-btn,html body[data-page="time-calculator"] .secondary-btn{width:100%!important;margin:5px 0!important}}
+
+
+
+/* === Migrated inline CSS: pdf-compressor.html === */
+
+/* ===== pdf-compressor.html page styles (scoped; standalone preview) ===== */
+body[data-page="pdf-compressor"]{--bg:#080d1b;--panel:#10182b;--panel2:#121d33;--line:rgba(148,163,184,.15);--line2:rgba(148,163,184,.28);--text:#f4f7ff;--muted:#9ba9c2;--teal:#4de4ce;--blue:#5da8ff;--field:#0b1324;--warn:#fbbf24;--err:#ff9a9a;--pdf:#ff6b6b;--pdf-soft:#ff6b6b1a;--max:1160px}
+body[data-page="pdf-compressor"] *{box-sizing:border-box}body[data-page="pdf-compressor"]{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body[data-page="pdf-compressor"]{margin:0;background:radial-gradient(ellipse at 80% 0%,rgba(76,91,190,.16),transparent 35%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+body[data-page="pdf-compressor"] a{color:inherit;text-decoration:none}body[data-page="pdf-compressor"] button, body[data-page="pdf-compressor"] input, body[data-page="pdf-compressor"] select{font:inherit;color:inherit}body[data-page="pdf-compressor"] button{cursor:pointer}
+body[data-page="pdf-compressor"] :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+body[data-page="pdf-compressor"] .wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+body[data-page="pdf-compressor"] [hidden]{display:none!important}
+/* top bar (same as home page) */
+body[data-page="pdf-compressor"] .topbar{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;z-index:30;background:rgba(8,13,27,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+body[data-page="pdf-compressor"] .nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
+body[data-page="pdf-compressor"] .brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:850;letter-spacing:-.8px}
+body[data-page="pdf-compressor"] .brand-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--teal),#48a8e9);display:grid;place-items:center;color:#07131d;font-size:21px;box-shadow:0 6px 22px #4de4ce35}
+body[data-page="pdf-compressor"] .brand span span{color:var(--teal)}
+body[data-page="pdf-compressor"] .navlinks{display:flex;align-items:center;gap:30px;color:#c3cce0;font-size:14px}body[data-page="pdf-compressor"] .navlinks a:hover, body[data-page="pdf-compressor"] .navlinks a.on{color:var(--teal)}
+body[data-page="pdf-compressor"] .nav-cta, body[data-page="pdf-compressor"] .primary{background:linear-gradient(100deg,var(--teal),#7ad9f5);color:#07131d;font-weight:800;border:0;border-radius:10px;padding:11px 17px;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 26px #4de4ce20;font-size:15px;line-height:1.2;transition:transform .15s,filter .15s}
+body[data-page="pdf-compressor"] .nav-cta:hover, body[data-page="pdf-compressor"] .primary:hover{filter:brightness(1.06);transform:translateY(-1px)}
+body[data-page="pdf-compressor"] .primary{min-height:48px;padding:12px 20px}
+body[data-page="pdf-compressor"] .primary:disabled{opacity:.55;cursor:not-allowed;transform:none;filter:none}
+body[data-page="pdf-compressor"] .secondary{border:1px solid var(--line2);background:#ffffff06;color:#dbe4f5;font-weight:700;border-radius:10px;padding:12px 18px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:15px;transition:border-color .15s,color .15s,background .15s}
+body[data-page="pdf-compressor"] .secondary:hover{border-color:#4de4ce80;color:var(--teal);background:#4de4ce0d}
+body[data-page="pdf-compressor"] .menu-btn{display:inline-grid;place-items:center;background:none;border:1px solid var(--line);color:white;border-radius:9px;padding:8px 12px;cursor:pointer;font-size:18px;line-height:1}body[data-page="pdf-compressor"] .menu-btn:hover{border-color:var(--teal);color:var(--teal)}
+/* side menu */
+body[data-page="pdf-compressor"] .overlay{position:fixed;inset:0;background:#0009;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+body[data-page="pdf-compressor"] .sidebar{position:fixed;top:0;left:0;bottom:0;width:min(340px,88vw);background:#0c1425;border-right:1px solid var(--line);z-index:50;transform:translateX(-100%);visibility:hidden;transition:transform .25s,visibility .25s;display:flex;flex-direction:column}
+body[data-page="pdf-compressor"].side-open{overflow:hidden}body[data-page="pdf-compressor"].side-open .overlay{opacity:1;pointer-events:auto}body[data-page="pdf-compressor"].side-open .sidebar{transform:none;visibility:visible}
+body[data-page="pdf-compressor"] .side-head{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid var(--line)}body[data-page="pdf-compressor"] .side-body{padding:14px;overflow:auto;flex:1}
+body[data-page="pdf-compressor"] .side-label{font-size:12px;color:var(--muted);margin:18px 4px 6px;font-weight:700}body[data-page="pdf-compressor"] .side-label:first-child{margin-top:4px}
+body[data-page="pdf-compressor"] .side-links{display:flex;flex-direction:column;gap:2px;font-size:14px;color:#c3cce0}body[data-page="pdf-compressor"] .side-links a{padding:11px 10px;border-radius:9px}body[data-page="pdf-compressor"] .side-links a:hover{background:#4de4ce14;color:var(--teal)}
+/* page header */
+body[data-page="pdf-compressor"] .eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid #ff6b6b42;background:var(--pdf-soft);color:var(--pdf);border-radius:30px;padding:7px 12px;font-size:12px;font-weight:750;letter-spacing:.7px;text-transform:uppercase}
+body[data-page="pdf-compressor"] .dot{width:7px;height:7px;border-radius:50%;background:var(--pdf);box-shadow:0 0 12px var(--pdf)}
+body[data-page="pdf-compressor"] .gradient{background:linear-gradient(95deg,var(--pdf),#ffb36b 75%);-webkit-background-clip:text;background-clip:text;color:transparent}
+body[data-page="pdf-compressor"] .crumb{font-size:13px;color:var(--muted);margin:0 0 16px}body[data-page="pdf-compressor"] .crumb a:hover{color:var(--teal)}
+body[data-page="pdf-compressor"] .phero{padding:52px 0 26px}
+body[data-page="pdf-compressor"] .phero h1{font-size:clamp(36px,5.2vw,56px);line-height:1.07;letter-spacing:-2.2px;margin:18px 0 14px;font-weight:850}
+body[data-page="pdf-compressor"] .phero .lead{font-size:17px;color:var(--muted);max-width:660px;margin:0}
+body[data-page="pdf-compressor"] .badges{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;color:#aab7cc;font-size:13px}body[data-page="pdf-compressor"] .badges b{color:var(--teal);margin-right:7px}
+/* card + PDF workspace */
+body[data-page="pdf-compressor"] .card{background:linear-gradient(145deg,#121d33,#0e1729);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+body[data-page="pdf-compressor"] label, body[data-page="pdf-compressor"] .lbl{display:block;font-size:13px;font-weight:700;color:#c3cce0;margin-bottom:7px}
+body[data-page="pdf-compressor"] .drop{display:block;border:2px dashed #3a5070;border-radius:16px;padding:38px 18px;text-align:center;background:#ff6b6b07;cursor:pointer;transition:.2s;width:100%;color:inherit}
+body[data-page="pdf-compressor"] .drop:hover, body[data-page="pdf-compressor"] .drop.over{border-color:var(--pdf);background:var(--pdf-soft)}
+body[data-page="pdf-compressor"] .drop .ic{display:grid;place-items:center;width:62px;height:62px;margin:0 auto 12px;border-radius:18px;background:linear-gradient(135deg,var(--pdf),#ff9d6b);color:#1a0a0a;font-size:28px;box-shadow:0 8px 26px #ff6b6b35}
+body[data-page="pdf-compressor"] .drop b{display:block;font-size:18px;margin-bottom:4px}body[data-page="pdf-compressor"] .drop .t{display:block;color:var(--muted);font-size:13.5px}
+body[data-page="pdf-compressor"] .drop .primary{margin-top:16px;pointer-events:none}
+@media(hover:none){body[data-page="pdf-compressor"] .drop .dd{display:none}}
+body[data-page="pdf-compressor"] .fmeta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;margin-top:14px;font-size:13px;color:#aab7cc}
+body[data-page="pdf-compressor"] .pdf-preview{margin-top:14px;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:#0b1324}
+body[data-page="pdf-compressor"] .pdf-preview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+body[data-page="pdf-compressor"] .pdf-preview-name{min-width:0;overflow-wrap:anywhere;font-size:13px;font-weight:750;color:var(--text)}
+body[data-page="pdf-compressor"] .pdf-preview-frame{display:block;width:100%;height:420px;border:0;background:#fff}
+body[data-page="pdf-compressor"] .pdf-preview-clear{border:1px solid #ff6b6b70;background:#ff6b6b12;color:#ffb3b3;border-radius:8px;padding:7px 11px;font-size:12px;font-weight:750;flex:none}
+body[data-page="pdf-compressor"] .pdf-preview-clear:hover{background:#ff6b6b25}
+@media(max-width:650px){body[data-page="pdf-compressor"] .pdf-preview-frame{height:320px}}
+body[data-page="pdf-compressor"] .fmeta b{color:var(--text)}
+body[data-page="pdf-compressor"] .fmeta .pdfbadge{color:var(--pdf);font-weight:800}
+/* compression level */
+body[data-page="pdf-compressor"] .lvl{margin-top:22px}
+body[data-page="pdf-compressor"] .levelsel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+body[data-page="pdf-compressor"] .levelbtn{border:1px solid var(--line);background:#ffffff05;color:#b9c5d8;border-radius:12px;padding:12px 10px;text-align:center;transition:.15s}
+body[data-page="pdf-compressor"] .levelbtn:hover{border-color:#ff6b6b80}
+body[data-page="pdf-compressor"] .levelbtn.on{background:var(--pdf-soft);border-color:var(--pdf);color:#ffc2c2}
+body[data-page="pdf-compressor"] .levelbtn b{display:block;font-size:14.5px;margin-bottom:2px}
+body[data-page="pdf-compressor"] .levelbtn span{display:block;font-size:12px;color:var(--muted)}
+body[data-page="pdf-compressor"] .hint{margin:14px 0 0;color:#8392ab;font-size:12.5px}
+body[data-page="pdf-compressor"] .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+body[data-page="pdf-compressor"] .actions .primary, body[data-page="pdf-compressor"] .actions .secondary{flex:1 1 220px}
+body[data-page="pdf-compressor"] .spin{width:14px;height:14px;border-radius:50%;border:2px solid #4de4ce40;border-top-color:var(--teal);display:inline-block;animation:sp .8s linear infinite;vertical-align:-2px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+body[data-page="pdf-compressor"] .prog{height:8px;background:#ffffff0d;border-radius:20px;overflow:hidden;margin-top:16px}
+body[data-page="pdf-compressor"] .prog > div{height:100%;width:0%;background:linear-gradient(90deg,var(--teal),var(--pdf));border-radius:20px;transition:width .2s}
+body[data-page="pdf-compressor"] .progtxt{font-size:12.5px;color:var(--muted);margin-top:8px}
+body[data-page="pdf-compressor"] .msg{display:none;margin-top:16px;padding:11px 14px;border-radius:10px;font-size:13.5px;overflow-wrap:anywhere}body[data-page="pdf-compressor"] .msg.show{display:block}
+body[data-page="pdf-compressor"] .msg.err{background:#ff6b6b12;border:1px solid #ff6b6b55;color:#ffb3b3}
+body[data-page="pdf-compressor"] .msg.ok{background:#4de4ce12;border:1px solid #4de4ce55;color:#bfece6}
+body[data-page="pdf-compressor"] .result{margin-top:20px;border:1px solid #ff6b6b38;border-radius:14px;background:#ff6b6b0a;padding:18px}
+body[data-page="pdf-compressor"] .result h3{margin:0 0 14px;font-size:16px;color:var(--text)}
+body[data-page="pdf-compressor"] .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+body[data-page="pdf-compressor"] .stat{background:#ffffff06;border:1px solid var(--line);border-radius:12px;padding:12px}
+body[data-page="pdf-compressor"] .stat .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+body[data-page="pdf-compressor"] .stat .v{font-size:18px;font-weight:800;color:var(--text)}
+body[data-page="pdf-compressor"] .stat .v.good{color:var(--teal)}
+body[data-page="pdf-compressor"] .stat .v.bad{color:var(--err)}
+body[data-page="pdf-compressor"] .rmeta{margin-top:12px;font-size:12.5px;color:var(--muted)}
+body[data-page="pdf-compressor"] .rbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+body[data-page="pdf-compressor"] .rbtns .primary, body[data-page="pdf-compressor"] .rbtns .secondary{min-height:44px;padding:9px 16px;font-size:14px}
+body[data-page="pdf-compressor"] .priv{display:flex;align-items:center;gap:8px;margin-top:16px;color:#aab7cc;font-size:13px}body[data-page="pdf-compressor"] .priv b{color:var(--teal)}
+/* sections */
+body[data-page="pdf-compressor"] .sec{padding:36px 0}body[data-page="pdf-compressor"] .sec h2{font-size:clamp(25px,3vw,33px);letter-spacing:-1px;line-height:1.2;margin:0 0 8px}body[data-page="pdf-compressor"] .sec .sub{color:var(--muted);margin:0 0 22px;max-width:640px}
+body[data-page="pdf-compressor"] .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:s;list-style:none;padding:0;margin:0}
+body[data-page="pdf-compressor"] .steps li{counter-increment:s;background:#ffffff05;border:1px solid var(--line);border-radius:14px;padding:18px;color:#cbd5e6;font-size:14.5px}
+body[data-page="pdf-compressor"] .steps li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#ff6b6b16;border:1px solid #ff6b6b40;color:var(--pdf);font-weight:800;margin-bottom:11px}
+body[data-page="pdf-compressor"] .steps b{display:block;color:var(--text);margin-bottom:2px}
+body[data-page="pdf-compressor"] details{border:1px solid var(--line);background:#ffffff04;border-radius:14px;margin-bottom:10px}
+body[data-page="pdf-compressor"] summary{cursor:pointer;list-style:none;padding:17px 18px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:14px}
+body[data-page="pdf-compressor"] summary::-webkit-details-marker{display:none}body[data-page="pdf-compressor"] summary::after{content:"+";color:var(--pdf);font-size:22px;line-height:1;flex:none}body[data-page="pdf-compressor"] details[open] summary::after{content:"–"}
+body[data-page="pdf-compressor"] details[open]{border-color:#ff6b6b40}body[data-page="pdf-compressor"] details p{margin:0;padding:0 18px 18px;color:var(--muted);font-size:14.5px}
+/* footer (same as home page) */
+body[data-page="pdf-compressor"] footer{border-top:1px solid var(--line);padding:35px 0 25px;background:#070b16;margin-top:40px}
+body[data-page="pdf-compressor"] .foot-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}body[data-page="pdf-compressor"] .foot-about{max-width:340px}body[data-page="pdf-compressor"] .foot-about p{color:var(--muted);font-size:13px}
+body[data-page="pdf-compressor"] .foot-links{display:flex;gap:12px 20px;flex-wrap:wrap;color:#aebbd0;font-size:13px}body[data-page="pdf-compressor"] .foot-links a:hover{color:var(--teal)}
+body[data-page="pdf-compressor"] .copyright{border-top:1px solid var(--line);margin-top:25px;padding-top:18px;color:#78869e;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){body[data-page="pdf-compressor"] .steps{grid-template-columns:1fr}body[data-page="pdf-compressor"] .stats{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){body[data-page="pdf-compressor"] .wrap{width:min(var(--max),calc(100% - 28px))}body[data-page="pdf-compressor"] .topbar{height:68px}body[data-page="pdf-compressor"] .nav-cta, body[data-page="pdf-compressor"] .navlinks{display:none}body[data-page="pdf-compressor"] .phero{padding:34px 0 18px}body[data-page="pdf-compressor"] .phero h1{font-size:38px;letter-spacing:-1.6px}body[data-page="pdf-compressor"] .phero .lead{font-size:15.5px}body[data-page="pdf-compressor"] .card{padding:18px;border-radius:16px}body[data-page="pdf-compressor"] .sec{padding:28px 0}body[data-page="pdf-compressor"] .foot-top{flex-direction:column}body[data-page="pdf-compressor"] .copyright{font-size:11px}}
+@media(max-width:520px){body[data-page="pdf-compressor"] .levelsel{grid-template-columns:1fr}body[data-page="pdf-compressor"] .stats{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){body[data-page="pdf-compressor"] *{transition:none!important;scroll-behavior:auto!important}}
+
+
+
+/* === Migrated inline CSS: days-between-dates.html === */
+
+html body[data-page="days-between-dates"]{background:#f6f8fb!important;color:#14263d!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important;line-height:1.6!important;overflow-x:hidden}
+html body[data-page="days-between-dates"] *{box-sizing:border-box}
+html body[data-page="days-between-dates"] header.topbar{position:sticky!important;top:0!important;z-index:50!important;min-height:68px!important;height:auto!important;background:rgba(255,255,255,.96)!important;border-bottom:1px solid #e2e9ef!important;box-shadow:0 2px 12px rgba(29,58,91,.035)!important;backdrop-filter:blur(14px)}
+html body[data-page="days-between-dates"] .topbar .nav{width:min(1160px,calc(100% - 40px))!important;min-height:68px!important;margin:auto!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:20px!important}
+html body[data-page="days-between-dates"] .brand{color:#14263d!important;font-weight:850!important}html body[data-page="days-between-dates"] .brand>span:last-child span{color:#087f8c!important}
+html body[data-page="days-between-dates"] .navlinks{display:flex!important;align-items:center!important;gap:22px!important}html body[data-page="days-between-dates"] .navlinks a{color:#607187!important}
+html body[data-page="days-between-dates"] .nav-cta{background:linear-gradient(100deg,#087f8c,#43c6ad)!important;color:#fff!important;border-radius:10px!important;padding:10px 15px!important;font-weight:750!important}
+html body[data-page="days-between-dates"] .menu-btn{color:#14263d!important}
+html body[data-page="days-between-dates"] main#main-content{width:min(860px,calc(100% - 40px))!important;max-width:860px!important;margin:0 auto!important;padding:0 0 64px!important}
+html body[data-page="days-between-dates"] .narrow{width:100%!important;max-width:none!important;margin:0 auto!important}
+html body[data-page="days-between-dates"] .crumbs{padding:26px 0 0!important;margin:0 0 20px!important;color:#718198!important;font-size:13px!important}
+html body[data-page="days-between-dates"] .crumbs a{color:#087f8c!important}html body[data-page="days-between-dates"] .crumbs i{font-style:normal!important;margin:0 8px!important;color:#9aa8b8!important}html body[data-page="days-between-dates"] .crumbs b{color:#18324d!important;font-weight:650!important}
+html body[data-page="days-between-dates"] main#main-content>.wrap{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+html body[data-page="days-between-dates"] .page-header{margin:0 0 24px!important;padding:0!important}
+html body[data-page="days-between-dates"] .page-header:before{content:"FREE ONLINE TOOL";display:inline-flex;align-items:center;margin:0 0 14px;padding:6px 12px;border:1px solid #bfdbfe;border-radius:30px;background:#eff6ff;color:#2563eb;font-size:11px;font-weight:800;letter-spacing:.65px}
+html body[data-page="days-between-dates"] .page-header h1{margin:0 0 12px!important;font-size:clamp(36px,6vw,54px)!important;line-height:1.08!important;letter-spacing:-1.9px!important;font-weight:850!important;color:#18324d!important;background:linear-gradient(95deg,#18324d,#087f8c 72%,#3978d8)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+html body[data-page="days-between-dates"] .page-header .sub-text{margin:0!important;color:#68798d!important;font-size:16px!important;line-height:1.7!important}
+html body[data-page="days-between-dates"] .calculator-container{width:100%!important;max-width:none!important;margin:0 0 42px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+html body[data-page="days-between-dates"] .calculator-card{width:100%!important;padding:26px!important;border:1px solid #e2e9ef!important;border-radius:18px!important;background:#fff!important;box-shadow:0 14px 38px rgba(16,36,59,.07)!important}
+html body[data-page="days-between-dates"] .calculator-card h2{margin:0 0 20px!important;color:#18324d!important;font-size:20px!important;font-weight:800!important;letter-spacing:-.35px!important}
+html body[data-page="days-between-dates"] .fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
+html body[data-page="days-between-dates"] .input-group{min-width:0!important;margin:0 0 16px!important}
+html body[data-page="days-between-dates"] .input-group label{display:block!important;margin:0 0 7px!important;color:#52677f!important;font-size:13px!important;font-weight:700!important}
+html body[data-page="days-between-dates"] .input-group input,html body[data-page="days-between-dates"] .input-group textarea,html body[data-page="days-between-dates"] .input-group select,html body[data-page="days-between-dates"] textarea#text-input{width:100%!important;min-height:48px!important;padding:12px 14px!important;border:1px solid #dbe4ed!important;border-radius:11px!important;background:#f8fafc!important;color:#18324d!important;font:inherit!important;box-shadow:none!important}
+html body[data-page="days-between-dates"] .input-group textarea,html body[data-page="days-between-dates"] textarea#text-input{min-height:150px!important;resize:vertical!important}
+html body[data-page="days-between-dates"] .input-group input:focus,html body[data-page="days-between-dates"] .input-group textarea:focus,html body[data-page="days-between-dates"] .input-group select:focus,html body[data-page="days-between-dates"] textarea#text-input:focus{outline:0!important;border-color:#3978d8!important;box-shadow:0 0 0 3px rgba(57,120,216,.13)!important}
+html body[data-page="days-between-dates"] .options{display:flex!important;flex-wrap:wrap!important;gap:12px 20px!important;margin:4px 0 20px!important;color:#52677f!important}
+html body[data-page="days-between-dates"] .options label{display:flex!important;align-items:center!important;gap:8px!important;font-size:13px!important}
+html body[data-page="days-between-dates"] .primary-btn,html body[data-page="days-between-dates"] .secondary-btn{min-height:44px!important;margin:4px 8px 8px 0!important;padding:11px 18px!important;border:1px solid #d7e1eb!important;border-radius:10px!important;background:#fff!important;color:#28445f!important;font:inherit!important;font-size:14px!important;font-weight:800!important;cursor:pointer!important}
+html body[data-page="days-between-dates"] .primary-btn{border-color:transparent!important;background:linear-gradient(100deg,#3978d8,#087f8c)!important;color:#fff!important;box-shadow:0 7px 18px rgba(57,120,216,.18)!important}
+html body[data-page="days-between-dates"] .result-area{margin:18px 0 0!important;padding:16px!important;border:1px solid #dce8f2!important;border-radius:13px!important;background:#f1f7fb!important;color:#18324d!important;overflow-wrap:anywhere}
+html body[data-page="days-between-dates"] .result-area:empty{display:none!important}
+html body[data-page="days-between-dates"] .section.seo-content{padding:0!important;margin:0 0 38px!important}html body[data-page="days-between-dates"] .section.seo-content>.wrap{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+html body[data-page="days-between-dates"] .seo-content h2{margin:0 0 14px!important;color:#18324d!important;font-size:clamp(24px,3.5vw,30px)!important;letter-spacing:-.8px!important}
+html body[data-page="days-between-dates"] .seo-content h3{color:#18324d!important;font-size:18px!important}
+html body[data-page="days-between-dates"] .seo-content p,html body[data-page="days-between-dates"] .seo-content li{color:#68798d!important;line-height:1.8!important}
+html body[data-page="days-between-dates"] .seo-guide-detail,html body[data-page="days-between-dates"] .seo-faq{margin-top:24px!important}
+html body[data-page="days-between-dates"] .seo-faq details,html body[data-page="days-between-dates"] details.ft-faq-item{margin:0 0 10px!important;padding:0 16px!important;border:1px solid #e2e9ef!important;border-radius:12px!important;background:#fff!important}
+html body[data-page="days-between-dates"] .seo-faq summary,html body[data-page="days-between-dates"] details.ft-faq-item summary{padding:15px 0!important;color:#18324d!important;font-weight:750!important;cursor:pointer!important}
+html body[data-page="days-between-dates"] .seo-faq details p,html body[data-page="days-between-dates"] details.ft-faq-item p{color:#68798d!important}
+html body[data-page="days-between-dates"] footer{margin-top:12px!important;border-top:1px solid #e2e9ef!important;background:#fff!important;color:#68798d!important}
+html body[data-page="days-between-dates"] .foot-about p,html body[data-page="days-between-dates"] .copyright{color:#718198!important}html body[data-page="days-between-dates"] .foot-links{color:#52677f!important}
+@media(max-width:650px){html body[data-page="days-between-dates"] .topbar .nav{width:calc(100% - 28px)!important}html body[data-page="days-between-dates"] .navlinks{display:none!important;position:absolute!important;top:67px!important;left:0!important;right:0!important;padding:18px 22px!important;flex-direction:column!important;align-items:flex-start!important;gap:16px!important;background:#fff!important;border-bottom:1px solid #e2e9ef!important}html body[data-page="days-between-dates"] .navlinks.open{display:flex!important}html body[data-page="days-between-dates"] .nav-cta{display:none!important}html body[data-page="days-between-dates"] main#main-content{width:calc(100% - 28px)!important}html body[data-page="days-between-dates"] .crumbs{padding-top:20px!important;font-size:12px!important}html body[data-page="days-between-dates"] .page-header h1{font-size:37px!important;letter-spacing:-1.3px!important}html body[data-page="days-between-dates"] .page-header .sub-text{font-size:14px!important}html body[data-page="days-between-dates"] .calculator-card{padding:19px!important;border-radius:15px!important}html body[data-page="days-between-dates"] .fields{grid-template-columns:1fr!important;gap:0!important}html body[data-page="days-between-dates"] .primary-btn,html body[data-page="days-between-dates"] .secondary-btn{width:100%!important;margin:5px 0!important}}
+
+
+
+/* === Migrated inline CSS: remove-extra-spaces.html === */
+
+html body[data-page="remove-extra-spaces"]{background:#f6f8fb!important;color:#14263d!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important;line-height:1.6!important;overflow-x:hidden}
+html body[data-page="remove-extra-spaces"] *{box-sizing:border-box}
+html body[data-page="remove-extra-spaces"] header.topbar{position:sticky!important;top:0!important;z-index:50!important;min-height:68px!important;height:auto!important;background:rgba(255,255,255,.96)!important;border-bottom:1px solid #e2e9ef!important;box-shadow:0 2px 12px rgba(29,58,91,.035)!important;backdrop-filter:blur(14px)}
+html body[data-page="remove-extra-spaces"] .topbar .nav{width:min(1160px,calc(100% - 40px))!important;min-height:68px!important;margin:auto!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:20px!important}
+html body[data-page="remove-extra-spaces"] .brand{color:#14263d!important;font-weight:850!important}html body[data-page="remove-extra-spaces"] .brand>span:last-child span{color:#087f8c!important}
+html body[data-page="remove-extra-spaces"] .navlinks{display:flex!important;align-items:center!important;gap:22px!important}html body[data-page="remove-extra-spaces"] .navlinks a{color:#607187!important}
+html body[data-page="remove-extra-spaces"] .nav-cta{background:linear-gradient(100deg,#087f8c,#43c6ad)!important;color:#fff!important;border-radius:10px!important;padding:10px 15px!important;font-weight:750!important}
+html body[data-page="remove-extra-spaces"] .menu-btn{color:#14263d!important}
+html body[data-page="remove-extra-spaces"] main#main-content{width:min(860px,calc(100% - 40px))!important;max-width:860px!important;margin:0 auto!important;padding:0 0 64px!important}
+html body[data-page="remove-extra-spaces"] .narrow{width:100%!important;max-width:none!important;margin:0 auto!important}
+html body[data-page="remove-extra-spaces"] .crumbs{padding:26px 0 0!important;margin:0 0 20px!important;color:#718198!important;font-size:13px!important}
+html body[data-page="remove-extra-spaces"] .crumbs a{color:#087f8c!important}html body[data-page="remove-extra-spaces"] .crumbs i{font-style:normal!important;margin:0 8px!important;color:#9aa8b8!important}html body[data-page="remove-extra-spaces"] .crumbs b{color:#18324d!important;font-weight:650!important}
+html body[data-page="remove-extra-spaces"] main#main-content>.wrap{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+html body[data-page="remove-extra-spaces"] .page-header{margin:0 0 24px!important;padding:0!important}
+html body[data-page="remove-extra-spaces"] .page-header:before{content:"FREE ONLINE TOOL";display:inline-flex;align-items:center;margin:0 0 14px;padding:6px 12px;border:1px solid #bfdbfe;border-radius:30px;background:#eff6ff;color:#2563eb;font-size:11px;font-weight:800;letter-spacing:.65px}
+html body[data-page="remove-extra-spaces"] .page-header h1{margin:0 0 12px!important;font-size:clamp(36px,6vw,54px)!important;line-height:1.08!important;letter-spacing:-1.9px!important;font-weight:850!important;color:#18324d!important;background:linear-gradient(95deg,#18324d,#087f8c 72%,#3978d8)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+html body[data-page="remove-extra-spaces"] .page-header .sub-text{margin:0!important;color:#68798d!important;font-size:16px!important;line-height:1.7!important}
+html body[data-page="remove-extra-spaces"] .calculator-container{width:100%!important;max-width:none!important;margin:0 0 42px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+html body[data-page="remove-extra-spaces"] .calculator-card{width:100%!important;padding:26px!important;border:1px solid #e2e9ef!important;border-radius:18px!important;background:#fff!important;box-shadow:0 14px 38px rgba(16,36,59,.07)!important}
+html body[data-page="remove-extra-spaces"] .calculator-card h2{margin:0 0 20px!important;color:#18324d!important;font-size:20px!important;font-weight:800!important;letter-spacing:-.35px!important}
+html body[data-page="remove-extra-spaces"] .fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
+html body[data-page="remove-extra-spaces"] .input-group{min-width:0!important;margin:0 0 16px!important}
+html body[data-page="remove-extra-spaces"] .input-group label{display:block!important;margin:0 0 7px!important;color:#52677f!important;font-size:13px!important;font-weight:700!important}
+html body[data-page="remove-extra-spaces"] .input-group input,html body[data-page="remove-extra-spaces"] .input-group textarea,html body[data-page="remove-extra-spaces"] .input-group select,html body[data-page="remove-extra-spaces"] textarea#text-input{width:100%!important;min-height:48px!important;padding:12px 14px!important;border:1px solid #dbe4ed!important;border-radius:11px!important;background:#f8fafc!important;color:#18324d!important;font:inherit!important;box-shadow:none!important}
+html body[data-page="remove-extra-spaces"] .input-group textarea,html body[data-page="remove-extra-spaces"] textarea#text-input{min-height:150px!important;resize:vertical!important}
+html body[data-page="remove-extra-spaces"] .input-group input:focus,html body[data-page="remove-extra-spaces"] .input-group textarea:focus,html body[data-page="remove-extra-spaces"] .input-group select:focus,html body[data-page="remove-extra-spaces"] textarea#text-input:focus{outline:0!important;border-color:#3978d8!important;box-shadow:0 0 0 3px rgba(57,120,216,.13)!important}
+html body[data-page="remove-extra-spaces"] .options{display:flex!important;flex-wrap:wrap!important;gap:12px 20px!important;margin:4px 0 20px!important;color:#52677f!important}
+html body[data-page="remove-extra-spaces"] .options label{display:flex!important;align-items:center!important;gap:8px!important;font-size:13px!important}
+html body[data-page="remove-extra-spaces"] .primary-btn,html body[data-page="remove-extra-spaces"] .secondary-btn{min-height:44px!important;margin:4px 8px 8px 0!important;padding:11px 18px!important;border:1px solid #d7e1eb!important;border-radius:10px!important;background:#fff!important;color:#28445f!important;font:inherit!important;font-size:14px!important;font-weight:800!important;cursor:pointer!important}
+html body[data-page="remove-extra-spaces"] .primary-btn{border-color:transparent!important;background:linear-gradient(100deg,#3978d8,#087f8c)!important;color:#fff!important;box-shadow:0 7px 18px rgba(57,120,216,.18)!important}
+html body[data-page="remove-extra-spaces"] .result-area{margin:18px 0 0!important;padding:16px!important;border:1px solid #dce8f2!important;border-radius:13px!important;background:#f1f7fb!important;color:#18324d!important;overflow-wrap:anywhere}
+html body[data-page="remove-extra-spaces"] .result-area:empty{display:none!important}
+html body[data-page="remove-extra-spaces"] .section.seo-content{padding:0!important;margin:0 0 38px!important}html body[data-page="remove-extra-spaces"] .section.seo-content>.wrap{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+html body[data-page="remove-extra-spaces"] .seo-content h2{margin:0 0 14px!important;color:#18324d!important;font-size:clamp(24px,3.5vw,30px)!important;letter-spacing:-.8px!important}
+html body[data-page="remove-extra-spaces"] .seo-content h3{color:#18324d!important;font-size:18px!important}
+html body[data-page="remove-extra-spaces"] .seo-content p,html body[data-page="remove-extra-spaces"] .seo-content li{color:#68798d!important;line-height:1.8!important}
+html body[data-page="remove-extra-spaces"] .seo-guide-detail,html body[data-page="remove-extra-spaces"] .seo-faq{margin-top:24px!important}
+html body[data-page="remove-extra-spaces"] .seo-faq details,html body[data-page="remove-extra-spaces"] details.ft-faq-item{margin:0 0 10px!important;padding:0 16px!important;border:1px solid #e2e9ef!important;border-radius:12px!important;background:#fff!important}
+html body[data-page="remove-extra-spaces"] .seo-faq summary,html body[data-page="remove-extra-spaces"] details.ft-faq-item summary{padding:15px 0!important;color:#18324d!important;font-weight:750!important;cursor:pointer!important}
+html body[data-page="remove-extra-spaces"] .seo-faq details p,html body[data-page="remove-extra-spaces"] details.ft-faq-item p{color:#68798d!important}
+html body[data-page="remove-extra-spaces"] footer{margin-top:12px!important;border-top:1px solid #e2e9ef!important;background:#fff!important;color:#68798d!important}
+html body[data-page="remove-extra-spaces"] .foot-about p,html body[data-page="remove-extra-spaces"] .copyright{color:#718198!important}html body[data-page="remove-extra-spaces"] .foot-links{color:#52677f!important}
+@media(max-width:650px){html body[data-page="remove-extra-spaces"] .topbar .nav{width:calc(100% - 28px)!important}html body[data-page="remove-extra-spaces"] .navlinks{display:none!important;position:absolute!important;top:67px!important;left:0!important;right:0!important;padding:18px 22px!important;flex-direction:column!important;align-items:flex-start!important;gap:16px!important;background:#fff!important;border-bottom:1px solid #e2e9ef!important}html body[data-page="remove-extra-spaces"] .navlinks.open{display:flex!important}html body[data-page="remove-extra-spaces"] .nav-cta{display:none!important}html body[data-page="remove-extra-spaces"] main#main-content{width:calc(100% - 28px)!important}html body[data-page="remove-extra-spaces"] .crumbs{padding-top:20px!important;font-size:12px!important}html body[data-page="remove-extra-spaces"] .page-header h1{font-size:37px!important;letter-spacing:-1.3px!important}html body[data-page="remove-extra-spaces"] .page-header .sub-text{font-size:14px!important}html body[data-page="remove-extra-spaces"] .calculator-card{padding:19px!important;border-radius:15px!important}html body[data-page="remove-extra-spaces"] .fields{grid-template-columns:1fr!important;gap:0!important}html body[data-page="remove-extra-spaces"] .primary-btn,html body[data-page="remove-extra-spaces"] .secondary-btn{width:100%!important;margin:5px 0!important}}
+
+
+
+/* === Migrated inline CSS: discount-calculator.html === */
+
+html body[data-page="discount-calculator"]{background:#f6f8fb!important;color:#14263d!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important;line-height:1.6!important;overflow-x:hidden}
+html body[data-page="discount-calculator"] *{box-sizing:border-box}
+html body[data-page="discount-calculator"] header.topbar{position:sticky!important;top:0!important;z-index:50!important;min-height:68px!important;height:auto!important;background:rgba(255,255,255,.96)!important;border-bottom:1px solid #e2e9ef!important;box-shadow:0 2px 12px rgba(29,58,91,.035)!important;backdrop-filter:blur(14px)}
+html body[data-page="discount-calculator"] .topbar .nav{width:min(1160px,calc(100% - 40px))!important;min-height:68px!important;margin:auto!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:20px!important}
+html body[data-page="discount-calculator"] .brand{color:#14263d!important;font-weight:850!important}html body[data-page="discount-calculator"] .brand>span:last-child span{color:#087f8c!important}
+html body[data-page="discount-calculator"] .navlinks{display:flex!important;align-items:center!important;gap:22px!important}html body[data-page="discount-calculator"] .navlinks a{color:#607187!important}
+html body[data-page="discount-calculator"] .nav-cta{background:linear-gradient(100deg,#087f8c,#43c6ad)!important;color:#fff!important;border-radius:10px!important;padding:10px 15px!important;font-weight:750!important}
+html body[data-page="discount-calculator"] .menu-btn{color:#14263d!important}
+html body[data-page="discount-calculator"] main#main-content{width:min(860px,calc(100% - 40px))!important;max-width:860px!important;margin:0 auto!important;padding:0 0 64px!important}
+html body[data-page="discount-calculator"] .narrow{width:100%!important;max-width:none!important;margin:0 auto!important}
+html body[data-page="discount-calculator"] .crumbs{padding:26px 0 0!important;margin:0 0 20px!important;color:#718198!important;font-size:13px!important}
+html body[data-page="discount-calculator"] .crumbs a{color:#087f8c!important}html body[data-page="discount-calculator"] .crumbs i{font-style:normal!important;margin:0 8px!important;color:#9aa8b8!important}html body[data-page="discount-calculator"] .crumbs b{color:#18324d!important;font-weight:650!important}
+html body[data-page="discount-calculator"] main#main-content>.wrap{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+html body[data-page="discount-calculator"] .page-header{margin:0 0 24px!important;padding:0!important}
+html body[data-page="discount-calculator"] .page-header:before{content:"FREE ONLINE TOOL";display:inline-flex;align-items:center;margin:0 0 14px;padding:6px 12px;border:1px solid #bfdbfe;border-radius:30px;background:#eff6ff;color:#2563eb;font-size:11px;font-weight:800;letter-spacing:.65px}
+html body[data-page="discount-calculator"] .page-header h1{margin:0 0 12px!important;font-size:clamp(36px,6vw,54px)!important;line-height:1.08!important;letter-spacing:-1.9px!important;font-weight:850!important;color:#18324d!important;background:linear-gradient(95deg,#18324d,#087f8c 72%,#3978d8)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+html body[data-page="discount-calculator"] .page-header .sub-text{margin:0!important;color:#68798d!important;font-size:16px!important;line-height:1.7!important}
+html body[data-page="discount-calculator"] .calculator-container{width:100%!important;max-width:none!important;margin:0 0 42px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+html body[data-page="discount-calculator"] .calculator-card{width:100%!important;padding:26px!important;border:1px solid #e2e9ef!important;border-radius:18px!important;background:#fff!important;box-shadow:0 14px 38px rgba(16,36,59,.07)!important}
+html body[data-page="discount-calculator"] .calculator-card h2{margin:0 0 20px!important;color:#18324d!important;font-size:20px!important;font-weight:800!important;letter-spacing:-.35px!important}
+html body[data-page="discount-calculator"] .fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
+html body[data-page="discount-calculator"] .input-group{min-width:0!important;margin:0 0 16px!important}
+html body[data-page="discount-calculator"] .input-group label{display:block!important;margin:0 0 7px!important;color:#52677f!important;font-size:13px!important;font-weight:700!important}
+html body[data-page="discount-calculator"] .input-group input,html body[data-page="discount-calculator"] .input-group textarea,html body[data-page="discount-calculator"] .input-group select,html body[data-page="discount-calculator"] textarea#text-input{width:100%!important;min-height:48px!important;padding:12px 14px!important;border:1px solid #dbe4ed!important;border-radius:11px!important;background:#f8fafc!important;color:#18324d!important;font:inherit!important;box-shadow:none!important}
+html body[data-page="discount-calculator"] .input-group textarea,html body[data-page="discount-calculator"] textarea#text-input{min-height:150px!important;resize:vertical!important}
+html body[data-page="discount-calculator"] .input-group input:focus,html body[data-page="discount-calculator"] .input-group textarea:focus,html body[data-page="discount-calculator"] .input-group select:focus,html body[data-page="discount-calculator"] textarea#text-input:focus{outline:0!important;border-color:#3978d8!important;box-shadow:0 0 0 3px rgba(57,120,216,.13)!important}
+html body[data-page="discount-calculator"] .options{display:flex!important;flex-wrap:wrap!important;gap:12px 20px!important;margin:4px 0 20px!important;color:#52677f!important}
+html body[data-page="discount-calculator"] .options label{display:flex!important;align-items:center!important;gap:8px!important;font-size:13px!important}
+html body[data-page="discount-calculator"] .primary-btn,html body[data-page="discount-calculator"] .secondary-btn{min-height:44px!important;margin:4px 8px 8px 0!important;padding:11px 18px!important;border:1px solid #d7e1eb!important;border-radius:10px!important;background:#fff!important;color:#28445f!important;font:inherit!important;font-size:14px!important;font-weight:800!important;cursor:pointer!important}
+html body[data-page="discount-calculator"] .primary-btn{border-color:transparent!important;background:linear-gradient(100deg,#3978d8,#087f8c)!important;color:#fff!important;box-shadow:0 7px 18px rgba(57,120,216,.18)!important}
+html body[data-page="discount-calculator"] .result-area{margin:18px 0 0!important;padding:16px!important;border:1px solid #dce8f2!important;border-radius:13px!important;background:#f1f7fb!important;color:#18324d!important;overflow-wrap:anywhere}
+html body[data-page="discount-calculator"] .result-area:empty{display:none!important}
+html body[data-page="discount-calculator"] .section.seo-content{padding:0!important;margin:0 0 38px!important}html body[data-page="discount-calculator"] .section.seo-content>.wrap{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+html body[data-page="discount-calculator"] .seo-content h2{margin:0 0 14px!important;color:#18324d!important;font-size:clamp(24px,3.5vw,30px)!important;letter-spacing:-.8px!important}
+html body[data-page="discount-calculator"] .seo-content h3{color:#18324d!important;font-size:18px!important}
+html body[data-page="discount-calculator"] .seo-content p,html body[data-page="discount-calculator"] .seo-content li{color:#68798d!important;line-height:1.8!important}
+html body[data-page="discount-calculator"] .seo-guide-detail,html body[data-page="discount-calculator"] .seo-faq{margin-top:24px!important}
+html body[data-page="discount-calculator"] .seo-faq details,html body[data-page="discount-calculator"] details.ft-faq-item{margin:0 0 10px!important;padding:0 16px!important;border:1px solid #e2e9ef!important;border-radius:12px!important;background:#fff!important}
+html body[data-page="discount-calculator"] .seo-faq summary,html body[data-page="discount-calculator"] details.ft-faq-item summary{padding:15px 0!important;color:#18324d!important;font-weight:750!important;cursor:pointer!important}
+html body[data-page="discount-calculator"] .seo-faq details p,html body[data-page="discount-calculator"] details.ft-faq-item p{color:#68798d!important}
+html body[data-page="discount-calculator"] footer{margin-top:12px!important;border-top:1px solid #e2e9ef!important;background:#fff!important;color:#68798d!important}
+html body[data-page="discount-calculator"] .foot-about p,html body[data-page="discount-calculator"] .copyright{color:#718198!important}html body[data-page="discount-calculator"] .foot-links{color:#52677f!important}
+@media(max-width:650px){html body[data-page="discount-calculator"] .topbar .nav{width:calc(100% - 28px)!important}html body[data-page="discount-calculator"] .navlinks{display:none!important;position:absolute!important;top:67px!important;left:0!important;right:0!important;padding:18px 22px!important;flex-direction:column!important;align-items:flex-start!important;gap:16px!important;background:#fff!important;border-bottom:1px solid #e2e9ef!important}html body[data-page="discount-calculator"] .navlinks.open{display:flex!important}html body[data-page="discount-calculator"] .nav-cta{display:none!important}html body[data-page="discount-calculator"] main#main-content{width:calc(100% - 28px)!important}html body[data-page="discount-calculator"] .crumbs{padding-top:20px!important;font-size:12px!important}html body[data-page="discount-calculator"] .page-header h1{font-size:37px!important;letter-spacing:-1.3px!important}html body[data-page="discount-calculator"] .page-header .sub-text{font-size:14px!important}html body[data-page="discount-calculator"] .calculator-card{padding:19px!important;border-radius:15px!important}html body[data-page="discount-calculator"] .fields{grid-template-columns:1fr!important;gap:0!important}html body[data-page="discount-calculator"] .primary-btn,html body[data-page="discount-calculator"] .secondary-btn{width:100%!important;margin:5px 0!important}}
+
+
+
+/* === Migrated inline CSS: loan-emi-calculator.html === */
+
+/* Loan calculator: page-specific visual refinement */
+body[data-page="loan-emi-calculator"]{--loan-blue:#3978d8;--loan-teal:#159b8c;--loan-ink:#18324d;--loan-muted:#718198}
+body[data-page="loan-emi-calculator"] .badge{background:#eaf3ff;color:#3269b2;border:1px solid #d8e8fb}
+body[data-page="loan-emi-calculator"] h1{max-width:850px;letter-spacing:-1.35px}
+body[data-page="loan-emi-calculator"] h1 .grad{display:block;margin-top:5px;background:linear-gradient(100deg,#2875ce,#159b8c);-webkit-background-clip:text;background-clip:text;color:transparent}
+body[data-page="loan-emi-calculator"] .lead{max-width:720px;line-height:1.7}
+body[data-page="loan-emi-calculator"] .tool{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr);gap:20px;align-items:stretch;margin:28px 0 20px}
+body[data-page="loan-emi-calculator"] .card{border:1px solid #e0e8f1;border-radius:20px;background:#fff;box-shadow:0 8px 28px rgba(29,58,91,.06);padding:clamp(20px,2.5vw,28px);min-width:0}
+body[data-page="loan-emi-calculator"] .card h2{font-size:19px;margin:0 0 7px;color:var(--loan-ink)}
+body[data-page="loan-emi-calculator"] .sub{font-size:13.5px;line-height:1.6;color:var(--loan-muted);margin:0 0 24px}
+body[data-page="loan-emi-calculator"] .fld{margin:0 0 23px}
+body[data-page="loan-emi-calculator"] .lab{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#42566f;font-size:13px;font-weight:750;margin-bottom:9px}
+body[data-page="loan-emi-calculator"] .amt{display:flex;align-items:center;gap:10px;min-height:50px;padding:0 14px;border:1px solid #dce5ef;border-radius:12px;background:#f8fafd;transition:border-color .2s,box-shadow .2s}
+body[data-page="loan-emi-calculator"] .amt:focus-within{border-color:#6b9de0;box-shadow:0 0 0 3px rgba(57,120,216,.12);background:#fff}
+body[data-page="loan-emi-calculator"] .amt input{width:100%;min-width:0;min-height:46px!important;padding:8px 0!important;border:0!important;outline:0;background:transparent!important;color:#18324d;font-size:17px;font-weight:750;box-shadow:none!important}
+body[data-page="loan-emi-calculator"] .amt b{color:#73849a;font-size:12px;font-weight:750}
+body[data-page="loan-emi-calculator"] input[type="range"]{display:block;width:100%;height:28px;margin:9px 0 0;padding:0;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer;touch-action:pan-y}
+body[data-page="loan-emi-calculator"] input[type="range"]::-webkit-slider-runnable-track{height:6px;border-radius:20px;background:linear-gradient(90deg,#3978d8,#21aa9a)}
+body[data-page="loan-emi-calculator"] input[type="range"]::-moz-range-track{height:6px;border-radius:20px;background:linear-gradient(90deg,#3978d8,#21aa9a)}
+body[data-page="loan-emi-calculator"] input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border:3px solid #fff;border-radius:50%;background:#3978d8;box-shadow:0 1px 6px rgba(22,56,94,.3)}
+body[data-page="loan-emi-calculator"] input[type="range"]::-moz-range-thumb{width:15px;height:15px;border:3px solid #fff;border-radius:50%;background:#3978d8;box-shadow:0 1px 6px rgba(22,56,94,.3)}
+body[data-page="loan-emi-calculator"] input[type="range"]:focus-visible{outline:2px solid #8bb5eb;outline-offset:4px;border-radius:8px}
+body[data-page="loan-emi-calculator"] .seg{display:inline-flex;gap:3px;padding:3px;border:1px solid #e1e9f2;border-radius:9px;background:#f3f6fa}
+body[data-page="loan-emi-calculator"] .seg button{border:0;border-radius:7px;background:transparent;color:#6b7c91;padding:6px 10px;font-size:11px;font-weight:750;cursor:pointer}
+body[data-page="loan-emi-calculator"] .seg button.on{background:#fff;color:#2869bd;box-shadow:0 1px 4px #19385818}
+body[data-page="loan-emi-calculator"] .btnrow{display:flex;gap:10px;margin-top:8px}
+body[data-page="loan-emi-calculator"] .btn{min-height:45px;padding:11px 17px;border-radius:11px;font-size:13px;font-weight:750;cursor:pointer;transition:transform .18s,box-shadow .18s}
+body[data-page="loan-emi-calculator"] .btn.main{flex:1;border:0;background:linear-gradient(100deg,#3978d8,#258dba);color:#fff;box-shadow:0 6px 16px rgba(57,120,216,.2)}
+body[data-page="loan-emi-calculator"] .btn.main:hover{transform:translateY(-1px);box-shadow:0 9px 20px rgba(57,120,216,.25)}
+body[data-page="loan-emi-calculator"] .btn.ghost{border:1px solid #dce5ef;background:#fff;color:#53677f}
+body[data-page="loan-emi-calculator"] .side{display:flex;flex-direction:column;justify-content:flex-start;gap:20px;background:linear-gradient(155deg,#f4f8ff 0%,#fff 58%);border-color:#dce8f7}
+body[data-page="loan-emi-calculator"] .emi{padding:19px;border:1px solid #dce8f7;border-radius:15px;background:linear-gradient(120deg,#eaf3ff,#edf9f7)}
+body[data-page="loan-emi-calculator"] .emi small{display:block;color:#536d8d;font-size:12px;font-weight:750}
+body[data-page="loan-emi-calculator"] .emi b{display:block;margin:7px 0 3px;color:#1e5eaa;font-size:clamp(30px,4vw,42px);line-height:1.12;letter-spacing:-1.3px;overflow-wrap:anywhere}
+body[data-page="loan-emi-calculator"] .emi span{color:#71839a;font-size:12px}
+body[data-page="loan-emi-calculator"] .donut{display:block}
+body[data-page="loan-emi-calculator"] .interest-meter{margin:2px 0 14px}
+body[data-page="loan-emi-calculator"] .meter-top{display:flex;justify-content:space-between;gap:10px;margin-bottom:9px;color:#52667e;font-size:12px;font-weight:700}
+body[data-page="loan-emi-calculator"] .meter-top strong{color:#267f78}
+body[data-page="loan-emi-calculator"] .meter-track{height:12px;overflow:hidden;border-radius:30px;background:#e7edf4;box-shadow:inset 0 1px 2px #17314b12}
+body[data-page="loan-emi-calculator"] .meter-track span{display:block;width:0;height:100%;border-radius:30px;background:linear-gradient(90deg,#25a99a,#3978d8);transition:width .25s ease}
+body[data-page="loan-emi-calculator"] .leg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+body[data-page="loan-emi-calculator"] .leg p{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0;padding:11px;border:1px solid #e5ebf2;border-radius:11px;background:#fff;color:#6b7b90;font-size:11px}
+body[data-page="loan-emi-calculator"] .leg p b{width:100%;padding-left:16px;color:#243e5a;font-size:15px}
+body[data-page="loan-emi-calculator"] .leg p i{width:8px;height:8px;border-radius:3px;display:inline-block}
+body[data-page="loan-emi-calculator"] .leg p .inline-style-1{background:#3978d8}
+body[data-page="loan-emi-calculator"] .leg p .inline-style-2{background:#22a895}
+body[data-page="loan-emi-calculator"] .tot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding:16px 0 0;border-top:1px solid #e2eaf3;color:#65778d;font-size:13px}
+body[data-page="loan-emi-calculator"] .tot b{color:#18324d;font-size:21px;letter-spacing:-.4px;text-align:right}
+body[data-page="loan-emi-calculator"] .chartcard{margin-top:20px}
+body[data-page="loan-emi-calculator"] .bars{min-height:145px;align-items:end;gap:clamp(5px,1.2vw,13px);padding:12px 8px 0;border-bottom:1px solid #e6edf4}
+body[data-page="loan-emi-calculator"] .bars>div{overflow:hidden;border-radius:6px 6px 0 0;background:#e9eff7}
+body[data-page="loan-emi-calculator"] .bars>div .n{background:#20a794}
+body[data-page="loan-emi-calculator"] .bars>div .p{background:#4d86d7}
+body[data-page="loan-emi-calculator"] .key{color:#6b7c91;font-size:12px}
+body[data-page="loan-emi-calculator"] .key i{width:8px;height:8px;border-radius:3px}
+body[data-page="loan-emi-calculator"] .key .inline-style-3{background:#4d86d7}
+body[data-page="loan-emi-calculator"] .key .inline-style-4{background:#20a794}
+body[data-page="loan-emi-calculator"] details{border:1px solid #e5ebf2;border-radius:11px;padding:12px 14px;background:#fbfcfe}
+body[data-page="loan-emi-calculator"] details summary{color:#38536f;font-size:13px;font-weight:750;cursor:pointer}
+body[data-page="loan-emi-calculator"] .formula{padding:20px;border:1px solid #dce8f7;border-radius:15px;background:linear-gradient(120deg,#f3f8ff,#f1faf8)}
+body[data-page="loan-emi-calculator"] .formula code{color:#235f9e;font-size:15px;font-weight:750;white-space:normal}
+body[data-page="loan-emi-calculator"] .section>details{margin:10px 0}
+body[data-page="loan-emi-calculator"] .section>details p{color:#62758b;line-height:1.7}
+@media(max-width:760px){body[data-page="loan-emi-calculator"] .tool{grid-template-columns:1fr;gap:14px}body[data-page="loan-emi-calculator"] .side{gap:15px}body[data-page="loan-emi-calculator"] .emi b{font-size:34px}}
+@media(max-width:480px){body[data-page="loan-emi-calculator"] .card{padding:18px}body[data-page="loan-emi-calculator"] .lab{align-items:flex-start}body[data-page="loan-emi-calculator"] .seg button{padding:6px 8px}body[data-page="loan-emi-calculator"] .leg{gap:7px}body[data-page="loan-emi-calculator"] .leg p{padding:9px;font-size:10px}body[data-page="loan-emi-calculator"] .tot b{font-size:18px}}
+@media(prefers-reduced-motion:reduce){body[data-page="loan-emi-calculator"] *{transition:none!important}}
+/* Professional loan calculator intro panel */
+body[data-page="loan-emi-calculator"] .loan-hero{position:relative;isolation:isolate;overflow:hidden;margin:22px 0 28px;padding:clamp(25px,4.2vw,42px);border:1px solid #dce8f3;border-radius:22px;background:radial-gradient(circle at 92% 12%,rgba(48,153,167,.16),transparent 31%),linear-gradient(120deg,#f1f7ff 0%,#f5fbfa 58%,#fff 100%);box-shadow:0 12px 32px rgba(29,58,91,.055)}
+body[data-page="loan-emi-calculator"] .loan-hero:after{content:"";position:absolute;z-index:-1;width:220px;height:220px;right:-85px;bottom:-145px;border:1px solid rgba(57,120,216,.12);border-radius:50%;box-shadow:0 0 0 28px rgba(57,120,216,.035),0 0 0 58px rgba(21,155,140,.025);pointer-events:none}
+body[data-page="loan-emi-calculator"] .loan-hero .badge{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;padding:7px 12px;border-radius:30px;background:#e6f1ff;color:#2868b5;font-size:12px;font-weight:800;letter-spacing:.2px}
+body[data-page="loan-emi-calculator"] .loan-hero h1{position:relative;z-index:1;max-width:790px;margin:0 0 12px;color:#18324d;font-size:clamp(30px,4.4vw,46px);line-height:1.13;letter-spacing:-1.7px}
+body[data-page="loan-emi-calculator"] .loan-hero h1 .grad{display:inline;background:linear-gradient(100deg,#2875ce,#159b8c);-webkit-background-clip:text;background-clip:text;color:transparent}
+body[data-page="loan-emi-calculator"] .loan-hero .lead{position:relative;z-index:1;max-width:760px;margin:0;color:#63768c;font-size:15px;line-height:1.8}
+body[data-page="loan-emi-calculator"] .loan-hero-points{display:flex;flex-wrap:wrap;gap:9px 20px;margin-top:20px;color:#49627d;font-size:12px;font-weight:700}
+body[data-page="loan-emi-calculator"] .loan-hero-points span{display:inline-flex;align-items:center;gap:7px}
+body[data-page="loan-emi-calculator"] .loan-hero-points i{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#dff4ed;color:#16836f;font-size:11px;font-style:normal}
+@media(max-width:520px){body[data-page="loan-emi-calculator"] .loan-hero{margin:16px 0 20px;padding:22px 18px;border-radius:17px}body[data-page="loan-emi-calculator"] .loan-hero h1{font-size:31px;letter-spacing:-1.1px}body[data-page="loan-emi-calculator"] .loan-hero-points{gap:8px 13px;font-size:11px}}
+
