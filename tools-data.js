@@ -310,5 +310,10 @@ window.FIXERTOOLS = {
       relatedTools: ["image-compressor"],
       status: "active"
     }
+
+    {id:"typing-speed-test",name:"Typing Speed Test",url:"/typing-speed-test",category:"Text Tools",description:"Measure typing speed, accuracy and mistakes in a timed test.",keywords:["typing speed test","wpm test","words per minute","typing accuracy","typing practice"],icon:"⌨️",relatedTools:["word-counter","word-character-counter","case-converter"],status:"active"},
+    {id:"invoice-generator",name:"Invoice Generator",url:"/invoice-generator",category:"Other Tools",description:"Create an editable business invoice and download it as a PDF.",keywords:["invoice generator","free invoice template","create invoice","invoice pdf","billing"],icon:"🧾",relatedTools:["pdf-compressor","percentage-calculator","gst-calculator"],status:"active"},
+    {id:"barcode-generator",name:"Barcode Generator",url:"/barcode-generator",category:"Developer Tools",description:"Generate Code 128, EAN-13, UPC-A and other barcode formats.",keywords:["barcode generator","barcode maker","code 128","ean 13","upc barcode","code 39"],icon:"▥",relatedTools:["qr-code-generator","image-compressor"],status:"active"},
+    {id:"image-to-pdf",name:"Image to PDF",url:"/image-to-pdf",category:"Converters",description:"Combine JPG, PNG and other images into a downloadable PDF.",keywords:["image to pdf","jpg to pdf","png to pdf","photo to pdf","pictures to pdf"],icon:"🖼️",relatedTools:["pdf-compressor","image-compressor","exact-kb-image-resizer"],status:"active"}
   ]
 };
