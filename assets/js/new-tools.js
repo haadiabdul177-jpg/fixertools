@@ -70,7 +70,48 @@ on("uuidGenerate","click",generate);on("uuidCopy","click",()=>copy($("uuidOutput
 }
 if(page==="svg-to-png-converter"){
 let file=null,previewUrl=null;
-on("svgFile","change",()=>{file=$("svgFile").files[0]||null;$("svgConvert").disabled=!file;$("svgDownload").hidden=true;if(previewUrl)URL.revokeObjectURL(previewUrl);if(!file){msg("svgStatus","No SVG selected.");return;}if(file.size>10*1024*1024){file=null;$("svgConvert").disabled=true;msg("svgStatus","Choose an SVG smaller than 10 MB.",true);return;}const r=new FileReader();r.onload=()=>{try{const d=new DOMParser().parseFromString(String(r.result),"image/svg+xml"),svg=d.documentElement;if(svg.nodeName.toLowerCase()!=="svg"||d.querySelector("parsererror"))throw Error();const vb=(svg.getAttribute("viewBox")||"").trim().split(/[ ,]+/).map(Number),w=parseFloat(svg.getAttribute("width"))||(vb[2]>0?vb[2]:1200),h=parseFloat(svg.getAttribute("height"))||(vb[3]>0?vb[3]:1200);$("svgWidth").value=Math.min(10000,Math.round(w));$("svgHeight").value=Math.min(10000,Math.round(h));previewUrl=URL.createObjectURL(new Blob([r.result],{type:"image/svg+xml"}));$("svgPreview").src=previewUrl;$("svgPreview").hidden=false;msg("svgStatus",file.name+" selected.");}catch(e){file=null;$("svgConvert").disabled=true;msg("svgStatus","This does not appear to be a valid SVG file.",true);}};r.readAsText(file);});
+const formatSize=bytes=>bytes<1024*1024?Math.max(1,Math.round(bytes/1024))+" KB":(bytes/1024/1024).toFixed(2)+" MB";
+const loadSvg=selectedFile=>{
+ file=selectedFile||null;
+ $("svgConvert").disabled=true;
+ $("svgDownload").hidden=true;
+ $("svgPreview").hidden=true;
+ $("svgFileMeta").hidden=true;
+ if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null;}
+ if(!file){msg("svgStatus","No SVG selected yet.");return;}
+ if(!/\.svg$/i.test(file.name)&&file.type!=="image/svg+xml"){file=null;$("svgFile").value="";msg("svgStatus","Please choose a valid .svg file.",true);return;}
+ if(file.size>10*1024*1024){file=null;$("svgFile").value="";msg("svgStatus","This file is larger than 10 MB. Choose a smaller SVG.",true);return;}
+ const selectedName=file.name,selectedSize=file.size,reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const doc=new DOMParser().parseFromString(String(reader.result),"image/svg+xml"),svg=doc.documentElement;
+   if(!svg||svg.nodeName.toLowerCase()!=="svg"||doc.querySelector("parsererror"))throw Error("invalid svg");
+   const viewBox=(svg.getAttribute("viewBox")||"").trim().split(/[ ,]+/).map(Number);
+   const width=parseFloat(svg.getAttribute("width"))||(viewBox[2]>0?viewBox[2]:1200);
+   const height=parseFloat(svg.getAttribute("height"))||(viewBox[3]>0?viewBox[3]:1200);
+   previewUrl=URL.createObjectURL(new Blob([reader.result],{type:"image/svg+xml"}));
+   $("svgPreview").src=previewUrl;
+   $("svgPreview").hidden=false;
+   $("svgWidth").value=Math.min(10000,Math.max(1,Math.round(width)));
+   $("svgHeight").value=Math.min(10000,Math.max(1,Math.round(height)));
+   $("svgFileName").textContent=selectedName;
+   $("svgFileSize").textContent=formatSize(selectedSize)+" · Ready to convert";
+   $("svgFileMeta").hidden=false;
+   $("svgConvert").disabled=false;
+   msg("svgStatus","SVG file is ready.");
+  }catch(error){
+   file=null;$("svgFile").value="";
+   msg("svgStatus","This file doesn't contain a valid SVG image. Please choose another file.",true);
+  }
+ };
+ reader.onerror=()=>{file=null;$("svgFile").value="";msg("svgStatus","The selected file could not be read. Please try again.",true);};
+ reader.readAsText(file);
+};
+on("svgFile","change",()=>loadSvg($("svgFile").files[0]||null));
+on("svgDrop","dragenter",event=>{event.preventDefault();$("svgDrop").classList.add("is-dragging");});
+on("svgDrop","dragover",event=>{event.preventDefault();$("svgDrop").classList.add("is-dragging");});
+on("svgDrop","dragleave",event=>{if(!$("svgDrop").contains(event.relatedTarget))$("svgDrop").classList.remove("is-dragging");});
+on("svgDrop","drop",event=>{event.preventDefault();$("svgDrop").classList.remove("is-dragging");loadSvg(event.dataTransfer&&event.dataTransfer.files[0]);});
 on("svgConvert","click",()=>{if(!file)return;const w=integer($("svgWidth").value,1,10000),h=integer($("svgHeight").value,1,10000);if(!w||!h||w*h>40000000){msg("svgMessage","Choose dimensions up to 40 million pixels.",true);return;}const r=new FileReader();r.onload=()=>{const url=URL.createObjectURL(new Blob([r.result],{type:"image/svg+xml"})),img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(img,0,0,w,h);c.toBlob(blob=>{URL.revokeObjectURL(url);if(!blob){msg("svgMessage","PNG export failed in this browser.",true);return;}const a=$("svgDownload");a.href=URL.createObjectURL(blob);a.hidden=false;msg("svgMessage","PNG ready ("+Math.round(blob.size/1024)+" KB).");},"image/png");};img.onerror=()=>{URL.revokeObjectURL(url);msg("svgMessage","Could not render this SVG. It may use unsupported external resources.",true);};img.src=url;};r.readAsText(file);});
 }
 if(page==="image-resizer"){
