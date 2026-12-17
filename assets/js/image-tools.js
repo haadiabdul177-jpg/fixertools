@@ -1,1 +1,104 @@
-(function(){"use strict";var p=document.body.dataset.page,f=document.getElementById("imageFile"),c=document.getElementById("imageCanvas"),x=c.getContext("2d"),im=null,src=null,rot=0,hf=false,vf=false;function msg(t){toolMessage.textContent=t;}function draw(){if(!im)return;var w=im.naturalWidth,h=im.naturalHeight,ow=p==="image-rotator"&&rot%180?h:w,oh=p==="image-rotator"&&rot%180?w:h;c.width=ow;c.height=oh;x.save();if(p==="image-rotator"){x.translate(ow/2,oh/2);x.rotate(rot*Math.PI/180);x.drawImage(im,-w/2,-h/2);}else if(p==="image-flipper"){x.translate(hf?w:0,vf?h:0);x.scale(hf?-1:1,vf?-1:1);x.drawImage(im,0,0);}else if(p==="image-filters"){x.filter="brightness("+brightness.value+"%) contrast("+contrast.value+"%) saturate("+saturation.value+"%) grayscale("+(grayscale.checked?1:0)+")";x.drawImage(im,0,0);}else if(p==="image-cropper"){var a=Math.max(0,+cropX.value||0),b=Math.max(0,+cropY.value||0),cw=Math.max(1,Math.min(w-a,+cropW.value||w)),ch=Math.max(1,Math.min(h-b,+cropH.value||h));c.width=cw;c.height=ch;x.drawImage(im,a,b,cw,ch,0,0,cw,ch);}else x.drawImage(im,0,0);x.restore();c.style.display="block";downloadImage.disabled=false;}f.addEventListener("change",function(){src=f.files[0];if(!src||!src.type.startsWith("image/"))return msg("Choose a valid image.");im=new Image();im.onload=function(){imageStatus.textContent=src.name+" · "+im.naturalWidth+" × "+im.naturalHeight+" px";resetImage.disabled=false;if(p==="image-cropper"){cropW.value=im.naturalWidth;cropH.value=im.naturalHeight;}if(p==="image-metadata-viewer"){metaName.textContent="File: "+src.name;metaType.textContent="Format: "+(src.type||"Unknown");metaDimensions.textContent="Dimensions: "+im.naturalWidth+" × "+im.naturalHeight+" px";metaSize.textContent="Size: "+(src.size/1024).toFixed(1)+" KB";metaMore.textContent="Last modified: "+(src.lastModified?new Date(src.lastModified).toLocaleString():"Unavailable")+". Full EXIF parsing is not included.";}draw();};im.src=URL.createObjectURL(src);});downloadImage.addEventListener("click",function(){if(!im)return;var mime=p==="image-format-converter"?outputFormat.value:"image/png",quality=p==="image-format-converter"?+outputQuality.value/100:.92;if(mime==="image/jpeg"){var t=document.createElement("canvas");t.width=c.width;t.height=c.height;var z=t.getContext("2d");z.fillStyle="#fff";z.fillRect(0,0,t.width,t.height);z.drawImage(c,0,0);t.toBlob(save,mime,quality);}else c.toBlob(save,mime,quality);function save(blob){if(!blob)return msg("This format is not supported by your browser.");var a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=src.name.replace(/\.[^.]+$/,"")+"-fixertools."+({"image/png":"png","image/jpeg":"jpg","image/webp":"webp"}[blob.type]||"png");a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);msg("Image ready to download.");}});resetImage.addEventListener("click",function(){rot=0;hf=false;vf=false;["brightness","contrast","saturation"].forEach(k=>{if(document.getElementById(k))document.getElementById(k).value=100;});if(document.getElementById("grayscale"))grayscale.checked=false;draw();});function click(id,fn){var e=document.getElementById(id);if(e)e.addEventListener("click",fn);}click("rotateLeft",()=>{rot=(rot+270)%360;draw();});click("rotateRight",()=>{rot=(rot+90)%360;draw();});click("flipH",()=>{hf=!hf;draw();});click("flipV",()=>{vf=!vf;draw();});["brightness","contrast","saturation","grayscale","cropX","cropY","cropW","cropH"].forEach(k=>{var e=document.getElementById(k);if(e)e.addEventListener("input",draw);});if(p==="image-color-picker"){c.addEventListener("click",function(e){var r=c.getBoundingClientRect(),d=x.getImageData(Math.floor((e.clientX-r.left)*c.width/r.width),Math.floor((e.clientY-r.top)*c.height/r.height),1,1).data,hex="#"+[d[0],d[1],d[2]].map(v=>v.toString(16).padStart(2,"0")).join("").toUpperCase();pickedHex.textContent=hex;pickedRgb.textContent=d[0]+", "+d[1]+", "+d[2];});click("copyColor",()=>navigator.clipboard.writeText(pickedHex.textContent).then(()=>msg("Copied."),()=>msg("Select the HEX code to copy.")));}if(p==="image-to-base64"){var mode="data";function enc(){if(!src)return;var r=new FileReader();r.onload=()=>base64Output.value=mode==="data"?r.result:String(r.result).split(",")[1];r.readAsDataURL(src);}click("base64Data",()=>{mode="data";enc();});click("base64Raw",()=>{mode="raw";enc();});click("copyBase64",()=>navigator.clipboard.writeText(base64Output.value).then(()=>msg("Copied."),()=>msg("Select and copy the text.")));}if(p==="image-palette-extractor")click("extractPalette",function(){if(!im)return;var t=document.createElement("canvas"),z=t.getContext("2d");t.width=64;t.height=Math.max(1,64*im.naturalHeight/im.naturalWidth);z.drawImage(im,0,0,t.width,t.height);var d=z.getImageData(0,0,t.width,t.height).data,b={};for(var i=0;i<d.length;i+=16){if(d[i+3]<100)continue;var k=[0,1,2].map(j=>Math.min(255,Math.round(d[i+j]/32)*32)).join(",");b[k]=(b[k]||0)+1;}paletteResult.textContent="";Object.keys(b).sort((a,z)=>b[z]-b[a]).slice(0,+paletteCount.value).forEach(k=>{var hex="#"+k.split(",").map(v=>(+v).toString(16).padStart(2,"0")).join("").toUpperCase(),el=document.createElement("div");el.className="ft-preview";el.textContent=hex;el.style.borderTop="22px solid "+hex;el.onclick=()=>navigator.clipboard.writeText(hex);paletteResult.append(el);});});if(p==="image-format-converter")outputQuality.addEventListener("input",()=>qualityValue.textContent=outputQuality.value+"%");})();
+(function(){
+"use strict";
+const $=id=>document.getElementById(id),page=document.body.dataset.page,file=$("imageFile"),canvas=$("imageCanvas"),ctx=canvas.getContext("2d");
+let image=null,sourceFile=null,objectUrl=null,rotation=0,flipH=false,flipV=false;
+const transformPages=["image-cropper","image-rotator","image-flipper","image-filters","image-format-converter"];
+function message(text){const el=$("toolMessage");if(el)el.textContent=text;}
+function clipboard(text){if(!text||text==="—")return message("Choose or select a value first.");if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(()=>message("Copied to clipboard."),()=>message("Clipboard access unavailable. Select and copy the value manually."));}else message("Clipboard access unavailable. Select and copy the value manually.");}
+function draw(){
+ if(!image)return;
+ const w=image.naturalWidth,h=image.naturalHeight;
+ try{
+  if(page==="image-cropper"){
+   const x=Math.max(0,Math.min(w-1,Math.floor(+$("cropX").value||0))),y=Math.max(0,Math.min(h-1,Math.floor(+$("cropY").value||0)));
+   const cw=Math.max(1,Math.min(w-x,Math.floor(+$("cropW").value||w))),ch=Math.max(1,Math.min(h-y,Math.floor(+$("cropH").value||h)));
+   $("cropX").value=x;$("cropY").value=y;$("cropW").value=cw;$("cropH").value=ch;
+   canvas.width=cw;canvas.height=ch;ctx.drawImage(image,x,y,cw,ch,0,0,cw,ch);
+  }else{
+   const rotated=page==="image-rotator"&&Math.abs(rotation%180)===90,ow=rotated?h:w,oh=rotated?w:h;
+   canvas.width=ow;canvas.height=oh;ctx.save();
+   if(page==="image-rotator"){ctx.translate(ow/2,oh/2);ctx.rotate(rotation*Math.PI/180);ctx.drawImage(image,-w/2,-h/2);}
+   else if(page==="image-flipper"){ctx.translate(flipH?w:0,flipV?h:0);ctx.scale(flipH?-1:1,flipV?-1:1);ctx.drawImage(image,0,0);}
+   else if(page==="image-filters"){ctx.filter="brightness("+$("brightness").value+"%) contrast("+$("contrast").value+"%) saturate("+$("saturation").value+"%) grayscale("+($("grayscale").checked?1:0)+")";ctx.drawImage(image,0,0);}
+   else ctx.drawImage(image,0,0);
+   ctx.restore();
+  }
+  canvas.style.display="block";$("previewWrap").hidden=false;
+  const dl=$("downloadImage");if(dl)dl.disabled=false;
+ }catch(e){message("This image is too large or could not be processed by your browser.");}
+}
+file.addEventListener("change",()=>{
+ const f=file.files&&file.files[0];if(!f)return;
+ if(!f.type.startsWith("image/")){message("Please choose a valid image file.");return;}
+ sourceFile=f;if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=URL.createObjectURL(f);image=new Image();
+ image.onload=()=>{
+  $("imageStatus").textContent=f.name+" · "+image.naturalWidth+" × "+image.naturalHeight+" px";
+  const reset=$("resetImage");if(reset)reset.disabled=false;
+  if(page==="image-cropper"){$("cropX").value=0;$("cropY").value=0;$("cropW").value=image.naturalWidth;$("cropH").value=image.naturalHeight;}
+  if(page==="image-metadata-viewer"){
+   $("metaName").value=f.name;$("metaType").value=f.type||"Unknown";$("metaDimensions").value=image.naturalWidth+" × "+image.naturalHeight+" px";$("metaSize").value=f.size>=1048576?(f.size/1048576).toFixed(2)+" MB":(f.size/1024).toFixed(1)+" KB";$("metaModified").value=f.lastModified?new Date(f.lastModified).toLocaleString():"Unavailable";
+  }
+  draw();message("");
+ };
+ image.onerror=()=>message("This image could not be opened. Try another file.");
+ image.src=objectUrl;
+});
+function saveCanvas(){
+ if(!image||!sourceFile)return;
+ const mime=page==="image-format-converter"?$("outputFormat").value:"image/png",quality=page==="image-format-converter"?Number($("outputQuality").value)/100:.92;
+ const finish=blob=>{
+  if(!blob){message("This output format is not supported by your browser.");return;}
+  const url=URL.createObjectURL(blob),a=document.createElement("a"),ext={"image/png":"png","image/jpeg":"jpg","image/webp":"webp"}[blob.type]||"png";
+  a.href=url;a.download=sourceFile.name.replace(/\.[^.]+$/,"")+"-fixertools."+ext;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);message("Your image is ready to download.");
+ };
+ if(mime==="image/jpeg"){
+  const temp=document.createElement("canvas");temp.width=canvas.width;temp.height=canvas.height;const c=temp.getContext("2d");c.fillStyle="#fff";c.fillRect(0,0,temp.width,temp.height);c.drawImage(canvas,0,0);temp.toBlob(finish,mime,quality);
+ }else canvas.toBlob(finish,mime,quality);
+}
+const dl=$("downloadImage");if(dl)dl.addEventListener("click",saveCanvas);
+const reset=$("resetImage");if(reset)reset.addEventListener("click",()=>{
+ rotation=0;flipH=false;flipV=false;
+ ["brightness","contrast","saturation"].forEach(id=>{const e=$(id);if(e)e.value=100;});
+ ["brightnessValue","contrastValue","saturationValue"].forEach(id=>{const e=$(id);if(e)e.textContent="100%";});
+ const gray=$("grayscale");if(gray)gray.checked=false;
+ if(page==="image-cropper"&&image){$("cropX").value=0;$("cropY").value=0;$("cropW").value=image.naturalWidth;$("cropH").value=image.naturalHeight;}
+ draw();message("Original image restored.");
+});
+function on(id,event,fn){const e=$(id);if(e)e.addEventListener(event,fn);}
+["rotateLeft","rotateRight","flipH","flipV"].forEach(id=>on(id,"click",()=>{
+ if(id==="rotateLeft")rotation=(rotation+270)%360;if(id==="rotateRight")rotation=(rotation+90)%360;
+ if(id==="flipH")flipH=!flipH;if(id==="flipV")flipV=!flipV;draw();
+}));
+["cropX","cropY","cropW","cropH","brightness","contrast","saturation","grayscale"].forEach(id=>on(id,"input",()=>{
+ if(id==="brightness"||id==="contrast"||id==="saturation"){const out=$(id+"Value");if(out)out.textContent=$(id).value+"%";}draw();
+}));
+if(page==="image-color-picker"){
+ canvas.addEventListener("click",e=>{
+  const r=canvas.getBoundingClientRect(),x=Math.max(0,Math.min(canvas.width-1,Math.floor((e.clientX-r.left)*canvas.width/r.width))),y=Math.max(0,Math.min(canvas.height-1,Math.floor((e.clientY-r.top)*canvas.height/r.height))),p=ctx.getImageData(x,y,1,1).data;
+  $("pickedHex").value="#"+[p[0],p[1],p[2]].map(v=>v.toString(16).padStart(2,"0")).join("").toUpperCase();$("pickedRgb").value="rgb("+p[0]+", "+p[1]+", "+p[2]+")";
+ });
+ on("copyColor","click",()=>clipboard($("pickedHex").value));
+}
+if(page==="image-to-base64"){
+ let mode="data";
+ function encode(){if(!sourceFile)return message("Choose an image first.");const reader=new FileReader();reader.onload=()=>{$("base64Output").value=mode==="data"?String(reader.result):String(reader.result).split(",")[1];message("Image encoded successfully.");};reader.onerror=()=>message("The image could not be encoded.");reader.readAsDataURL(sourceFile);}
+ on("base64Data","click",()=>{mode="data";encode();});on("base64Raw","click",()=>{mode="raw";encode();});on("copyBase64","click",()=>clipboard($("base64Output").value));
+}
+if(page==="image-palette-extractor")on("extractPalette","click",()=>{
+ if(!image)return message("Choose an image first.");
+ try{
+  const temp=document.createElement("canvas"),tctx=temp.getContext("2d");temp.width=64;temp.height=Math.max(1,Math.round(64*image.naturalHeight/image.naturalWidth));tctx.drawImage(image,0,0,temp.width,temp.height);
+  const data=tctx.getImageData(0,0,temp.width,temp.height).data,bins=new Map();
+  for(let i=0;i<data.length;i+=16){if(data[i+3]<100)continue;const key=[0,1,2].map(j=>Math.min(255,Math.round(data[i+j]/32)*32)).join(",");bins.set(key,(bins.get(key)||0)+1);}
+  const result=$("paletteResult");result.replaceChildren();
+  [...bins.entries()].sort((a,b)=>b[1]-a[1]).slice(0,Number($("paletteCount").value)).forEach(([key])=>{
+   const hex="#"+key.split(",").map(v=>Number(v).toString(16).padStart(2,"0")).join("").toUpperCase(),item=document.createElement("div");item.className="palette-swatch";
+   const swatch=document.createElement("span");swatch.className="palette-color";swatch.style.backgroundColor=hex;
+   const value=document.createElement("code");value.textContent=hex;
+   const copy=document.createElement("button");copy.className="secondary";copy.type="button";copy.textContent="Copy";copy.addEventListener("click",()=>clipboard(hex));item.append(swatch,value,copy);result.append(item);
+  });message("Palette extracted. Select Copy to copy a HEX value.");
+ }catch(e){message("The palette could not be extracted from this image.");}
+});
+on("outputQuality","input",()=>{$("qualityValue").textContent=$("outputQuality").value+"%";});
+window.addEventListener("beforeunload",()=>{if(objectUrl)URL.revokeObjectURL(objectUrl);});
+})();
