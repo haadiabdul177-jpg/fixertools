@@ -22,7 +22,7 @@ window.FIXERTOOLS = {
     { name: "Text Tools",      description: "Count, format, clean and transform text in seconds." },
     { name: "Converters",      description: "Convert common units and data formats with ease." },
     { name: "Developer Tools", description: "Helpful utilities for formatting, encoding and generating data." },
-    { name: "Image Tools",     description: "Resize and compress images for everyday use." },
+    { name: "Image Tools",     description: "Compress, crop, convert and inspect images with browser-based utilities." },
     { name: "Other Tools",     description: "More useful tools that do not fit another category." }
   ],
 
@@ -299,6 +299,15 @@ window.FIXERTOOLS = {
       relatedTools: ["image-compressor"],
       status: "active"
     },
+    {id:"image-cropper",name:"Image Cropper",url:"/image-cropper",category:"Image Tools",description:"Crop images to exact pixel dimensions.",keywords:["image cropper","crop photo","picture crop"],icon:"✂️",relatedTools:["image-compressor","exact-kb-image-resizer","youtube-thumbnail-downloader"],status:"active"},
+    {id:"image-color-picker",name:"Image Color Picker",url:"/image-color-picker",category:"Image Tools",description:"Pick HEX and RGB colors from an image.",keywords:["image color picker","pick color","HEX","RGB"],icon:"🎨",relatedTools:["image-compressor","exact-kb-image-resizer","youtube-thumbnail-downloader"],status:"active"},
+    {id:"image-rotator",name:"Image Rotator",url:"/image-rotator",category:"Image Tools",description:"Rotate images left or right in your browser.",keywords:["rotate image","rotate photo","90 degree rotate"],icon:"🔄",relatedTools:["image-compressor","exact-kb-image-resizer","youtube-thumbnail-downloader"],status:"active"},
+    {id:"image-flipper",name:"Image Flipper",url:"/image-flipper",category:"Image Tools",description:"Mirror images horizontally or vertically.",keywords:["flip image","mirror image","horizontal flip","vertical flip"],icon:"↔️",relatedTools:["image-compressor","exact-kb-image-resizer","youtube-thumbnail-downloader"],status:"active"},
+    {id:"image-filters",name:"Image Filters",url:"/image-filters",category:"Image Tools",description:"Adjust brightness, contrast, saturation and grayscale.",keywords:["image filters","brightness","contrast","saturation","grayscale"],icon:"🪄",relatedTools:["image-compressor","exact-kb-image-resizer","youtube-thumbnail-downloader"],status:"active"},
+    {id:"image-to-base64",name:"Image to Base64",url:"/image-to-base64",category:"Image Tools",description:"Convert image files into Base64 text or data URLs.",keywords:["image to base64","base64 encoder","data URL"],icon:"🔡",relatedTools:["image-compressor","exact-kb-image-resizer","youtube-thumbnail-downloader"],status:"active"},
+    {id:"image-metadata-viewer",name:"Image Metadata Viewer",url:"/image-metadata-viewer",category:"Image Tools",description:"View image format, dimensions and file size.",keywords:["image metadata viewer","image dimensions","photo details"],icon:"ℹ️",relatedTools:["image-compressor","exact-kb-image-resizer","youtube-thumbnail-downloader"],status:"active"},
+    {id:"image-palette-extractor",name:"Image Palette Extractor",url:"/image-palette-extractor",category:"Image Tools",description:"Extract representative HEX colors from an image.",keywords:["image color palette","extract colors","dominant colors"],icon:"🌈",relatedTools:["image-compressor","exact-kb-image-resizer","youtube-thumbnail-downloader"],status:"active"},
+    {id:"image-format-converter",name:"Image Format Converter",url:"/image-format-converter",category:"Image Tools",description:"Convert images between JPG, PNG and WebP.",keywords:["image converter","jpg to png","png to jpg","webp converter"],icon:"🔁",relatedTools:["image-compressor","exact-kb-image-resizer","youtube-thumbnail-downloader"],status:"active"},
     {
       id: "pdf-compressor",
       name: "PDF Compressor",
