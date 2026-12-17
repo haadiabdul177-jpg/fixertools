@@ -123,6 +123,15 @@
     <priority>0.8</priority>
   </url>
 
+  <url><loc>https://fixertools.online/image-cropper</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://fixertools.online/image-color-picker</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://fixertools.online/image-rotator</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://fixertools.online/image-flipper</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://fixertools.online/image-filters</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://fixertools.online/image-to-base64</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://fixertools.online/image-metadata-viewer</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://fixertools.online/image-palette-extractor</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://fixertools.online/image-format-converter</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <!-- Other Tools -->
   <url>
     <loc>https://fixertools.online/pdf-compressor</loc>
