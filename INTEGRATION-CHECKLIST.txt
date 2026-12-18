@@ -1,0 +1,44 @@
+FIXERTOOLS 13-TOOL INTEGRATION CHECKLIST
+=======================================
+
+The 13 tool pages and shared JavaScript are a prepared draft package based on the main-branch snapshot inspected on 2026-12-18. They have NOT been committed or deployed.
+
+FIXES APPLIED IN THIS PACKAGE
+- Replaced the incompatible standalone mobile-menu markup with FixerTools' existing sidebar / overlay structure and IDs.
+- Added the same open/close, overlay-click, Escape-key and aria-state behavior used by the existing tool pages.
+- Added automatic current-year footer text.
+- Fixed Keyword Density Checker's Copy button so it copies the visible table as tab-separated text.
+- Confirmed HTML Viewer retains an empty sandbox attribute on its preview iframe.
+
+INTEGRATION STEPS
+1) Copy all 13 HTML files to the repository root, preserving filenames.
+2) Copy assets/js/new-tools.js to assets/js/.
+3) Add the 13 objects in tools-data-additions.js inside window.FIXERTOOLS.tools in tools-data.js.
+4) Add sitemap-additions.xml entries before </urlset> in sitemap.xml.
+5) Update index.html's static search placeholder from 48 to 61. Homepage cards and category counts are generated from tools-data.js.
+6) Update about.html's Free tools statistic from 48 to 61, and add the 13 links in their appropriate categories or a separate More Tools section.
+7) Keep the existing six categories; no category is added.
+
+EXPECTED COUNTS AFTER INTEGRATION
+- Total active tools: 61
+- Calculators: 13
+- Text Tools: 10
+- Converters: 4
+- Developer Tools: 15
+- Image Tools: 15
+- Other Tools: 4
+- Sitemap URLs: 68 (current 55 + 13)
+
+EXTERNAL DEPENDENCY
+PDF Merger loads pdf-lib 1.17.1 from cdnjs at runtime. If the CDN is unavailable, PDF merging will not work. Consider self-hosting a pinned copy before production.
+
+STATIC CHECKS
+- ZIP integrity verified.
+- All 13 pages parse as HTML and have unique page IDs, canonical URLs, structured data and shared script references.
+- Shared JavaScript passes node --check.
+- Sidebar hooks exist on all pages; the HTML Viewer iframe is sandboxed.
+- New tool IDs and URLs were absent from the 48-tool registry and sitemap snapshot.
+
+NOT PERFORMED
+- No browser interaction tests, mobile/desktop visual tests or live URL checks.
+- No GitHub commit/push or Cloudflare deployment.

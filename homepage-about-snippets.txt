@@ -1,0 +1,20 @@
+HOMEPAGE
+Replace:
+  placeholder="Search all 48 live tools: age, QR, JSON, BMI, PDF..."
+With:
+  placeholder="Search all 61 live tools: age, QR, JSON, BMI, PDF..."
+
+ABOUT PAGE
+Replace the existing Free tools stat:
+  <b>48</b><span>Free tools</span>
+With:
+  <b>61</b><span>Free tools</span>
+
+Add these links to the existing category lists (or a clearly labelled More Tools list):
+Text Tools: Invisible Character Generator (/invisible-character-generator)
+Converters: Text to Binary Converter (/text-to-binary-converter), Binary to Text Converter (/binary-to-text-converter)
+Developer Tools: Keyword Density Checker (/keyword-density-checker), Meta Tag Generator (/meta-tag-generator), Open Graph Generator (/open-graph-generator), Twitter Card Generator (/twitter-card-generator), Robots.txt Generator (/robots-txt-generator), HTML Viewer (/html-viewer), XML Sitemap Generator (/xml-sitemap-generator)
+Other Tools: Fake Name Generator (/fake-name-generator), PDF Merger (/pdf-merger)
+Image Tools: Favicon Generator (/favicon-generator)
+
+Category count remains 6.
