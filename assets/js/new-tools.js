@@ -132,8 +132,28 @@ if(page==="html-viewer"){
  on("generate","click",preview);on("input","input",()=>{if($("live").checked)preview();});on("clear","click",()=>{$("input").value="";$("preview").srcdoc="";status("Cleared.");});
 }
 if(page==="fake-name-generator"){
- const first=["Alex","Jordan","Taylor","Morgan","Casey","Riley","Jamie","Avery","Cameron","Drew","Robin","Sam","Quinn","Reese","Hayden","Skyler"],last=["Bennett","Carter","Brooks","Morgan","Hayes","Parker","Reed","Collins","Bailey","Foster","Gray","Rivera","Turner","Ward","Price","Cooper"];
- on("generate","click",()=>{const n=Number($("count").value);if(!Number.isInteger(n)||n<1||n>100){status("Choose a number from 1 to 100.",true);return;}const pick=a=>a[Math.floor(Math.random()*a.length)];$("output").value=Array.from({length:n},()=>pick(first)+" "+pick(last)).join("\n");status(n+" fictional name(s) generated. These are sample names, not identity records.");});
+ const first=["Aiden","Amelia","Ava","Alexander","Aria","Aaron","Abigail","Adam","Adrian","Aaliyah","Benjamin","Bella","Caleb","Charlotte","Chloe","Daniel","David","Dylan","Eleanor","Elijah","Ella","Emily","Emma","Ethan","Evelyn","Ezra","Gabriel","Grace","Hannah","Henry","Isabella","Jack","Jackson","Jacob","James","Jasmine","Jayden","Joseph","Joshua","Layla","Leo","Liam","Lily","Lucas","Lucy","Madison","Mason","Mia","Michael","Nora","Noah","Oliver","Olivia","Owen","Penelope","Ryan","Samuel","Scarlett","Sebastian","Sofia","Theodore","Victoria","William","Zoe","Zara","Ibrahim","Omar","Yusuf","Aisha","Fatima","Zain","Hassan","Hamza","Ali","Maryam","Sara","Usman","Bilal","Haris","Daniyal","Anaya","Areeba","Hania","Mahnoor","Rayyan","Ayaan","Rayan","Musa","Zoya","Mariam","Sana","Khadija","Ammar","Saad","Taha","Farhan","Emaan","Inaya","Noor","Rida","Mehreen"];
+ const last=["Anderson","Bennett","Brooks","Carter","Collins","Cooper","Davis","Edwards","Foster","Garcia","Gray","Green","Hall","Harris","Hayes","Hill","Howard","Hughes","Jackson","Johnson","Jones","Kelly","King","Lewis","Long","Martin","Miller","Mitchell","Morgan","Morris","Nelson","Parker","Perez","Perry","Phillips","Price","Reed","Richardson","Rivera","Roberts","Robinson","Rogers","Ross","Russell","Sanders","Scott","Stewart","Taylor","Thomas","Thompson","Turner","Walker","Ward","Watson","White","Williams","Wilson","Wood","Young","Adams","Allen","Bailey","Baker","Barnes","Bell","Bishop","Bryant","Butler","Campbell","Chavez","Clark","Coleman","Cook","Cox","Diaz","Evans","Flores","Gonzalez","Griffin","Henderson","Jenkins","Khan","Ahmed","Malik","Sheikh","Hussain","Raza","Qureshi","Siddiqui","Chaudhry","Iqbal","Abbasi","Mirza","Farooq","Butt","Javed","Khalid","Mehmood","Shah","Aslam","Akhtar","Rana","Baig","Nawaz","Saeed","Younis","Ansari","Hashmi","Awan","Dar","Mughal","Tariq","Latif","Saleem","Rehman","Sohail","Zafar","Bashir","Nadeem","Khan"];
+ let previous="";
+ on("generate","click",()=>{
+  const n=Number($("count").value);
+  if(!Number.isInteger(n)||n<1||n>100){status("Choose a number from 1 to 100.",true);return;}
+  const names=new Set();
+  while(names.size<n){
+   const a=first[Math.floor(Math.random()*first.length)];
+   const b=last[Math.floor(Math.random()*last.length)];
+   names.add(a+" "+b);
+  }
+  let result=Array.from(names).join("\n");
+  if(result===previous){
+   const a=first[Math.floor(Math.random()*first.length)];
+   const b=last[Math.floor(Math.random()*last.length)];
+   result=a+" "+b+"\n"+result.split("\n").slice(1).join("\n");
+  }
+  previous=result;
+  $("output").value=result;
+  status(n+" fresh fictional name(s) generated. Each batch contains unique names.");
+ });
  on("copy","click",copy);on("clear","click",clear);
 }
 if(page==="favicon-generator"){
