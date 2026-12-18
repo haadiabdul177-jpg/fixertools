@@ -5,7 +5,7 @@
   window.__fixerToolsNativeBannerLoaded = true;
 
   function addBanner() {
-    var path = (location.pathname || "/").toLowerCase().replace(/\\/+$/, "") || "/";
+    var path = (location.pathname || "/").toLowerCase().replace(/\/+$/, "") || "/";
     if (/\/(privacy-policy|terms-and-conditions|disclaimer|cookie-policy)(\.html)?$/.test(path)) return;
     if (document.getElementById("container-9171ce8a89d0052c8c4c74f63ee9eec5")) return;
 
@@ -47,7 +47,7 @@
 
     var adScript = document.createElement("script");
     adScript.async = true;
-    adScript.setAttribute("fetchpriority", "high");
+    adScript.setAttribute("fetchpriority", "low");
     adScript.setAttribute("data-cfasync", "false");
     adScript.src = "https://bauval.org/21/9171ce8a89d0052c8c4c74f63ee9eec5";
     container.parentNode.insertBefore(adScript, container.nextSibling);
