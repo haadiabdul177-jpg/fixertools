@@ -82,3 +82,70 @@ on("resizeReset","click",()=>{if(!image)return;$("resizeWidth").value=image.natu
 on("resizeDownload","click",()=>{if(!image)return;const w=integer($("resizeWidth").value,1,10000),h=integer($("resizeHeight").value,1,10000),type=$("resizeFormat").value;if(!w||!h||w*h>40000000){msg("resizeMessage","Choose dimensions up to 40 million pixels.",true);return;}const c=document.createElement("canvas");c.width=w;c.height=h;const ctx=c.getContext("2d");if(type==="image/jpeg"){ctx.fillStyle="#fff";ctx.fillRect(0,0,w,h);}ctx.drawImage(image,0,0,w,h);c.toBlob(blob=>{if(!blob){msg("resizeMessage","This output format is not supported by your browser.",true);return;}const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="resized-image."+({"image/png":"png","image/jpeg":"jpg","image/webp":"webp"}[type]);a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);msg("resizeMessage","Resized image downloaded — "+w+" × "+h+" px.");},type,type==="image/jpeg"||type==="image/webp"?0.92:undefined);});
 }
 })();
+
+/* FixerTools — handlers for the 13 tools added on 2026-12-18. */
+(function(){
+"use strict";
+const page=document.body&&document.body.dataset.page;
+const $=id=>document.getElementById(id);
+const on=(id,ev,fn)=>{const el=$(id);if(el)el.addEventListener(ev,fn);};
+const status=(s,bad=false)=>{const el=$("status");if(el){el.textContent=s;el.style.color=bad?"#b42318":"";}};
+const copy=async()=>{try{await navigator.clipboard.writeText($("output").value);status("Copied to clipboard.");}catch(e){$("output").select();status("Clipboard unavailable. Result selected—copy it manually.",true);}};
+const clear=()=>{["input","output","title","description","keywords","robots","url","image","type","card","host","path","sitemap"].forEach(id=>{if($(id))$(id).value="";});status("Cleared.");};
+const download=(name,text,type="text/plain")=>{const a=document.createElement("a"),u=URL.createObjectURL(new Blob([text],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+if(page==="invisible-character-generator"){
+ const chars={zwsp:"\u200b",zwnj:"\u200c",zwj:"\u200d",nbsp:"\u00a0",wordjoin:"\u2060"};
+ on("generate","click",()=>{const v=$("input").value;if(!v){status("Enter some text first.",true);return;}const c=chars[$("kind").value];$("output").value=Array.from(v).join(c);status("Invisible characters inserted.");});
+ on("copy","click",copy);on("clear","click",clear);
+}
+if(page==="text-to-binary-converter"){
+ on("generate","click",()=>{const v=$("input").value;if(!v){status("Enter text first.",true);return;}const bytes=new TextEncoder().encode(v);$("output").value=Array.from(bytes,b=>b.toString(2).padStart(8,"0")).join(" ");status("Converted "+bytes.length+" UTF-8 byte(s).");});
+ on("copy","click",copy);on("clear","click",clear);
+}
+if(page==="binary-to-text-converter"){
+ on("generate","click",()=>{const v=$("input").value.trim();if(!v){status("Enter binary bytes first.",true);return;}try{const parts=v.split(/\s+/);if(parts.some(x=>! /^[01]{8}$/.test(x)))throw Error();$("output").value=new TextDecoder("utf-8",{fatal:true}).decode(new Uint8Array(parts.map(x=>parseInt(x,2))));status("Binary decoded successfully.");}catch(e){status("Invalid input. Use 8-bit binary bytes separated by spaces.",true);}});
+ on("copy","click",copy);on("clear","click",clear);
+}
+if(page==="keyword-density-checker"){
+ const run=()=>{const words=($("input").value.toLowerCase().match(/[\p{L}\p{N}']+/gu)||[]);if(!words.length){$("output").replaceChildren();$("summary").textContent="Enter text to analyze word frequency.";status("No words found.",true);return;}const counts=new Map();words.forEach(w=>counts.set(w,(counts.get(w)||0)+1));const sorted=[...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));$("output").replaceChildren(...sorted.slice(0,100).map(([w,n])=>{const tr=document.createElement("tr");[w,n,(n/words.length*100).toFixed(2)+"%"].forEach(t=>{const td=document.createElement("td");td.textContent=t;tr.append(td);});return tr;}));$("summary").textContent=words.length+" words · "+counts.size+" unique words";status("Analysis complete.");};
+ on("generate","click",run);on("clear","click",()=>{clear();$("output").replaceChildren();$("summary").textContent="Enter text to analyze word frequency.";});
+}
+if(page==="meta-tag-generator"){
+ on("generate","click",()=>{const t=$("title").value.trim(),d=$("description").value.trim();if(!t||!d){status("Enter both a page title and description.",true);return;}const lines=['<title>'+esc(t)+'</title>','<meta name="description" content="'+esc(d)+'">'];if($("keywords").value.trim())lines.push('<meta name="keywords" content="'+esc($("keywords").value.trim())+'">');if($("robots").value.trim())lines.push('<meta name="robots" content="'+esc($("robots").value.trim())+'">');$("output").value=lines.join("\n");status("Meta tags generated.");});
+ on("copy","click",copy);on("clear","click",clear);
+}
+if(page==="open-graph-generator"){
+ on("generate","click",()=>{const t=$("title").value.trim(),d=$("description").value.trim(),u=$("url").value.trim(),im=$("image").value.trim();if(!t||!d||!u||!im){status("Complete title, description, page URL and image URL.",true);return;}try{new URL(u);new URL(im);}catch(e){status("Enter valid absolute URLs.",true);return;}const type=$("type").value.trim()||"website";$("output").value=[['og:title',t],['og:description',d],['og:url',u],['og:image',im],['og:type',type]].map(([k,v])=>'<meta property="'+k+'" content="'+esc(v)+'">').join("\n");status("Open Graph tags generated.");});
+ on("copy","click",copy);on("clear","click",clear);
+}
+if(page==="twitter-card-generator"){
+ on("generate","click",()=>{const t=$("title").value.trim(),d=$("description").value.trim(),im=$("image").value.trim();if(!t||!d||!im){status("Complete title, description and image URL.",true);return;}try{new URL(im);}catch(e){status("Enter a valid absolute image URL.",true);return;}const c=$("card").value.trim()||"summary_large_image";if(!["summary","summary_large_image"].includes(c)){status("Card type must be summary or summary_large_image.",true);return;}$("output").value=[['twitter:card',c],['twitter:title',t],['twitter:description',d],['twitter:image',im]].map(([k,v])=>'<meta name="'+k+'" content="'+esc(v)+'">').join("\n");status("Twitter Card tags generated.");});
+ on("copy","click",copy);on("clear","click",clear);
+}
+if(page==="robots-txt-generator"){
+ on("generate","click",()=>{let host=$("host").value.trim(),p=$("path").value.trim();if(!host){status("Enter your website origin.",true);return;}try{host=new URL(host).origin;}catch(e){status("Enter a valid website URL.",true);return;}if(p&&!p.startsWith("/"))p="/"+p;const lines=["User-agent: *"];if(p)lines.push($("rule").value+": "+p);const sm=$("sitemap").value.trim();if(sm){try{new URL(sm);}catch(e){status("Enter a valid sitemap URL.",true);return;}lines.push("","Sitemap: "+sm);} $("output").value=lines.join("\n");status("robots.txt content generated for "+host+". Save it at the website root.");});
+ on("copy","click",copy);on("clear","click",clear);
+}
+if(page==="html-viewer"){
+ const preview=()=>{const frame=$("preview");if(!frame)return;frame.srcdoc=$("input").value;status("Preview updated in a sandboxed frame.");};
+ on("generate","click",preview);on("input","input",()=>{if($("live").checked)preview();});on("clear","click",()=>{$("input").value="";$("preview").srcdoc="";status("Cleared.");});
+}
+if(page==="fake-name-generator"){
+ const first=["Alex","Jordan","Taylor","Morgan","Casey","Riley","Jamie","Avery","Cameron","Drew","Robin","Sam","Quinn","Reese","Hayden","Skyler"],last=["Bennett","Carter","Brooks","Morgan","Hayes","Parker","Reed","Collins","Bailey","Foster","Gray","Rivera","Turner","Ward","Price","Cooper"];
+ on("generate","click",()=>{const n=Number($("count").value);if(!Number.isInteger(n)||n<1||n>100){status("Choose a number from 1 to 100.",true);return;}const pick=a=>a[Math.floor(Math.random()*a.length)];$("output").value=Array.from({length:n},()=>pick(first)+" "+pick(last)).join("\n");status(n+" fictional name(s) generated. These are sample names, not identity records.");});
+ on("copy","click",copy);on("clear","click",clear);
+}
+if(page==="favicon-generator"){
+ let pngUrl="";
+ const draw=()=>{const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d");x.fillStyle=$("bg").value;x.fillRect(0,0,256,256);x.fillStyle=$("fg").value;x.textAlign="center";x.textBaseline="middle";x.font="bold "+($("text").value.length>2?104:142)+"px Arial";x.fillText($("text").value.trim().slice(0,3)||"FT",128,133);c.toBlob(b=>{if(pngUrl)URL.revokeObjectURL(pngUrl);pngUrl=URL.createObjectURL(b);$("preview").src=pngUrl;$("download").disabled=false;status("Favicon preview generated.");},"image/png");};
+ on("generate","click",draw);on("text","input",()=>{});on("download","click",()=>{if(pngUrl){const a=document.createElement("a");a.href=pngUrl;a.download="favicon.png";a.click();}});draw();
+}
+if(page==="xml-sitemap-generator"){
+ on("generate","click",()=>{const urls=$("input").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!urls.length){status("Enter at least one absolute URL.",true);return;}const out=[];for(const u of urls){try{const x=new URL(u);if(!["http:","https:"].includes(x.protocol))throw Error();out.push("  <url><loc>"+esc(x.href)+"</loc></url>");}catch(e){status("Invalid URL: "+u,true);return;}}$("output").value='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+out.join("\n")+"\n</urlset>";status(urls.length+" URL(s) added.");});
+ on("copy","click",copy);on("clear","click",clear);
+}
+if(page==="pdf-merger"){
+ on("generate","click",async()=>{const files=Array.from($("files").files||[]);if(files.length<2){status("Select at least two PDF files.",true);return;}if(files.some(f=>f.type!=="application/pdf"&&!f.name.toLowerCase().endsWith(".pdf"))){status("Only PDF files are supported.",true);return;}const btn=$("generate");btn.disabled=true;status("Loading PDF engine…");try{if(!window.PDFLib){await new Promise((resolve,reject)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js";s.onload=resolve;s.onerror=reject;document.head.append(s);});}const merged=await PDFLib.PDFDocument.create();for(const f of files){const doc=await PDFLib.PDFDocument.load(await f.arrayBuffer());const pages=await merged.copyPages(doc,doc.getPageIndices());pages.forEach(p=>merged.addPage(p));}const bytes=await merged.save(),blob=new Blob([bytes],{type:"application/pdf"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="merged.pdf";a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);status("Merged "+files.length+" PDF files. Download started.");}catch(e){status("Could not merge these PDFs. Check that they are valid and not password-protected.",true);}finally{btn.disabled=false;}});
+}
+})();
