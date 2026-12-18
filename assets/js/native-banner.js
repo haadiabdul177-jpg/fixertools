@@ -64,9 +64,14 @@
       if (slot.parentNode) slot.parentNode.insertBefore(displaySlot, slot.nextSibling);
       else main.appendChild(displaySlot);
 
-      var optionsScript = document.createElement("script");
-      optionsScript.text = "var atOptions = {'key':'fbc4429bba4bd70cccf2564621e7f0ae','format':'iframe','height':250,'width':300,'params':{}};";
-      displayContainer.appendChild(optionsScript);
+      /* Set the Adsterra options directly; injected inline script tags are blocked by CSP. */
+      window.atOptions = {
+        key: "fbc4429bba4bd70cccf2564621e7f0ae",
+        format: "iframe",
+        height: 250,
+        width: 300,
+        params: {}
+      };
       var displayScript = document.createElement("script");
       displayScript.async = true;
       displayScript.setAttribute("data-cfasync", "false");
