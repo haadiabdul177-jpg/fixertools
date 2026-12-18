@@ -146,6 +146,62 @@ if(page==="xml-sitemap-generator"){
  on("copy","click",copy);on("clear","click",clear);
 }
 if(page==="pdf-merger"){
- on("generate","click",async()=>{const files=Array.from($("files").files||[]);if(files.length<2){status("Select at least two PDF files.",true);return;}if(files.some(f=>f.type!=="application/pdf"&&!f.name.toLowerCase().endsWith(".pdf"))){status("Only PDF files are supported.",true);return;}const btn=$("generate");btn.disabled=true;status("Loading PDF engine…");try{if(!window.PDFLib){await new Promise((resolve,reject)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js";s.onload=resolve;s.onerror=reject;document.head.append(s);});}const merged=await PDFLib.PDFDocument.create();for(const f of files){const doc=await PDFLib.PDFDocument.load(await f.arrayBuffer());const pages=await merged.copyPages(doc,doc.getPageIndices());pages.forEach(p=>merged.addPage(p));}const bytes=await merged.save(),blob=new Blob([bytes],{type:"application/pdf"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="merged.pdf";a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);status("Merged "+files.length+" PDF files. Download started.");}catch(e){status("Could not merge these PDFs. Check that they are valid and not password-protected.",true);}finally{btn.disabled=false;}});
+ const loadPdfLib=async()=>{
+  if(window.PDFLib&&window.PDFLib.PDFDocument)return window.PDFLib;
+  const sources=[
+   "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js",
+   "https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js",
+   "https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"
+  ];
+  let lastError;
+  for(const src of sources){
+   try{
+    await new Promise((resolve,reject)=>{
+     const script=document.createElement("script");script.src=src;script.async=true;
+     script.onload=()=>window.PDFLib&&window.PDFLib.PDFDocument?resolve():reject(new Error("PDF library loaded but unavailable"));
+     script.onerror=()=>reject(new Error("Could not load PDF library from "+new URL(src).hostname));
+     document.head.appendChild(script);
+    });
+    if(window.PDFLib&&window.PDFLib.PDFDocument)return window.PDFLib;
+   }catch(e){lastError=e;}
+  }
+  throw new Error("PDF engine could not load. Check your internet connection or try again. "+(lastError?lastError.message:""));
+ };
+ on("generate","click",async()=>{
+  const files=Array.from($("files").files||[]);
+  if(files.length<2){status("Select at least two PDF files.",true);return;}
+  if(files.some(f=>!f.name.toLowerCase().endsWith(".pdf"))){status("Only .pdf files are supported.",true);return;}
+  const btn=$("generate");btn.disabled=true;
+  try{
+   status("Loading PDF engine…");
+   const lib=await loadPdfLib();
+   const merged=await lib.PDFDocument.create();
+   for(let i=0;i<files.length;i++){
+    const file=files[i];
+    if(!file.size)throw new Error(file.name+" is empty.");
+    status("Reading "+(i+1)+" of "+files.length+": "+file.name);
+    const bytes=await file.arrayBuffer();
+    const signature=new TextDecoder().decode(bytes.slice(0,5));
+    if(signature!=="%PDF-")throw new Error(file.name+" does not appear to be a valid PDF file.");
+    let doc;
+    try{doc=await lib.PDFDocument.load(bytes);}
+    catch(e){
+     const msg=String(e&&e.message||e);
+     if(/encrypt|password/i.test(msg))throw new Error(file.name+" is password-protected or encrypted. Remove its password and try again.");
+     throw new Error("Could not read "+file.name+": "+msg);
+    }
+    const pages=await merged.copyPages(doc,doc.getPageIndices());
+    pages.forEach(p=>merged.addPage(p));
+   }
+   const bytes=await merged.save();
+   const blob=new Blob([bytes],{type:"application/pdf"});
+   const url=URL.createObjectURL(blob);
+   const a=document.createElement("a");a.href=url;a.download="merged.pdf";document.body.appendChild(a);a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),10000);
+   status("Successfully merged "+files.length+" PDF files ("+merged.getPageCount()+" pages). Download started.");
+  }catch(e){
+   status((e&&e.message)?e.message:"An unexpected error occurred while merging PDFs.",true);
+  }finally{btn.disabled=false;}
+ });
 }
 })();
