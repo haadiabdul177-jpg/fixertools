@@ -330,6 +330,16 @@
   }
 })();
 
+/* Load one Adsterra Popunder on each tool page. Homepage and static pages do not load tools.js. */
+(function(){
+  if (window.__fixerToolsPopunderLoader) return;
+  window.__fixerToolsPopunderLoader = true;
+  var script = document.createElement("script");
+  script.setAttribute("data-cfasync", "false");
+  script.src = "https://abscloud.org/1/a580bd7e895a0c8e831f2c818015f199";
+  document.head.appendChild(script);
+})();
+
 /* Load the shared Adsterra Native Banner on this non-legal page. */
 (function(){
   if (window.__fixerToolsNativeBannerLoader) return;
