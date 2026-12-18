@@ -6,6 +6,8 @@
 
   function addBanner() {
     var path = (location.pathname || "/").toLowerCase().replace(/\/+$/, "") || "/";
+    /* Homepage is intentionally ad-free; keep both formats on other eligible pages. */
+    if (path === "/" || (document.body && document.body.getAttribute("data-page") === "index")) return;
     if (/\/(privacy-policy|terms-and-conditions|disclaimer|cookie-policy)(\.html)?$/.test(path)) return;
     if (document.getElementById("container-9171ce8a89d0052c8c4c74f63ee9eec5")) return;
 
