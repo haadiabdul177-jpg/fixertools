@@ -143,3 +143,18 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", load, {once:true});
   else load();
 })();
+
+/* Load Adsterra Social Bar at the end of the page body. */
+(function(){
+  if (window.__fixerToolsSocialBarLoader) return;
+  window.__fixerToolsSocialBarLoader = true;
+  var load = function(){
+    if (document.querySelector('script[src="https://bauval.org/14/aab1a3cf789fd215a772fd0605ecce65"]')) return;
+    var script = document.createElement("script");
+    script.setAttribute("data-cfasync", "false");
+    script.src = "https://bauval.org/14/aab1a3cf789fd215a772fd0605ecce65";
+    document.body.appendChild(script);
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", load, {once:true});
+  else load();
+})();
