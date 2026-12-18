@@ -336,5 +336,44 @@ window.FIXERTOOLS = {
     { id: "uuid-generator", name: "UUID Generator", url: "/uuid-generator", category: "Developer Tools", description: "Generate random UUID version 4 identifiers, one at a time or in bulk.", keywords: ["uuid generator","guid generator","uuid v4","bulk uuid"], icon: "🆔", relatedTools: ["random-number-generator","password-generator"], status: "active" },
     { id: "svg-to-png-converter", name: "SVG to PNG Converter", url: "/svg-to-png-converter", category: "Image Tools", description: "Convert SVG vector images into downloadable PNG files with custom dimensions.", keywords: ["svg to png","convert svg to png","vector to png"], icon: "🖼️", relatedTools: ["image-format-converter","image-resizer"], status: "active" },
     { id: "image-resizer", name: "Image Resizer", url: "/image-resizer", category: "Image Tools", description: "Resize JPG, PNG and WebP images to custom pixel dimensions in your browser.", keywords: ["image resizer","resize image","photo resizer","image dimensions"], icon: "↔️", relatedTools: ["image-compressor","exact-kb-image-resizer"], status: "active" }
+    {
+      id: "invisible-character-generator", name: "Invisible Character Generator", url: "/invisible-character-generator", category: "Text Tools", description: "Insert zero-width and other invisible Unicode characters into text.", keywords: ["invisible character", "zero width space", "zero-width", "unicode", "blank character", "invisible text"], icon: "👻", relatedTools: ["word-counter", "case-converter", "text-reverser"], status: "active"
+    },
+    {
+      id: "text-to-binary-converter", name: "Text to Binary Converter", url: "/text-to-binary-converter", category: "Converters", description: "Convert text into UTF-8 binary bytes in your browser.", keywords: ["text to binary", "binary converter", "UTF-8", "text encoding", "ASCII binary"], icon: "0101", relatedTools: ["binary-to-text-converter", "base64-encoder-decoder", "url-encoder-decoder"], status: "active"
+    },
+    {
+      id: "binary-to-text-converter", name: "Binary to Text Converter", url: "/binary-to-text-converter", category: "Converters", description: "Decode space-separated binary bytes into readable UTF-8 text.", keywords: ["binary to text", "binary decoder", "UTF-8", "binary translator"], icon: "🔡", relatedTools: ["text-to-binary-converter", "base64-encoder-decoder", "url-encoder-decoder"], status: "active"
+    },
+    {
+      id: "keyword-density-checker", name: "Keyword Density Checker", url: "/keyword-density-checker", category: "Developer Tools", description: "Check word frequency and keyword density in a text sample.", keywords: ["keyword density", "word frequency", "SEO content checker", "keyword percentage"], icon: "📊", relatedTools: ["word-counter", "meta-tag-generator", "open-graph-generator"], status: "active"
+    },
+    {
+      id: "meta-tag-generator", name: "Meta Tag Generator", url: "/meta-tag-generator", category: "Developer Tools", description: "Generate an HTML title tag and common SEO meta tags.", keywords: ["meta tag generator", "SEO meta tags", "title tag", "meta description"], icon: "🏷️", relatedTools: ["open-graph-generator", "twitter-card-generator", "robots-txt-generator"], status: "active"
+    },
+    {
+      id: "open-graph-generator", name: "Open Graph Generator", url: "/open-graph-generator", category: "Developer Tools", description: "Create Open Graph tags for social sharing previews.", keywords: ["open graph", "OG tags", "Facebook meta tags", "social preview"], icon: "🌐", relatedTools: ["meta-tag-generator", "twitter-card-generator", "favicon-generator"], status: "active"
+    },
+    {
+      id: "twitter-card-generator", name: "Twitter Card Generator", url: "/twitter-card-generator", category: "Developer Tools", description: "Generate Twitter/X card metadata for link previews.", keywords: ["twitter card", "X card", "social meta tags", "link preview"], icon: "🐦", relatedTools: ["meta-tag-generator", "open-graph-generator"], status: "active"
+    },
+    {
+      id: "robots-txt-generator", name: "Robots.txt Generator", url: "/robots-txt-generator", category: "Developer Tools", description: "Create crawler access rules and an optional sitemap directive.", keywords: ["robots.txt", "robots file", "crawler rules", "search engine crawling"], icon: "🤖", relatedTools: ["xml-sitemap-generator", "meta-tag-generator"], status: "active"
+    },
+    {
+      id: "html-viewer", name: "HTML Viewer", url: "/html-viewer", category: "Developer Tools", description: "Preview HTML source in a restricted browser sandbox.", keywords: ["HTML viewer", "HTML preview", "HTML tester", "HTML sandbox"], icon: "</>", relatedTools: ["json-formatter", "url-encoder-decoder", "base64-encoder-decoder"], status: "active"
+    },
+    {
+      id: "fake-name-generator", name: "Fake Name Generator", url: "/fake-name-generator", category: "Other Tools", description: "Generate fictional sample names for mockups and test data.", keywords: ["fake name", "random name", "sample data", "fictional names", "test data"], icon: "🎭", relatedTools: ["random-number-generator", "lorem-ipsum-generator"], status: "active"
+    },
+    {
+      id: "favicon-generator", name: "Favicon Generator", url: "/favicon-generator", category: "Image Tools", description: "Create a simple square PNG favicon from text and custom colors.", keywords: ["favicon", "favicon generator", "website icon", "PNG icon"], icon: "🖼️", relatedTools: ["image-resizer", "image-format-converter", "image-compressor"], status: "active"
+    },
+    {
+      id: "xml-sitemap-generator", name: "XML Sitemap Generator", url: "/xml-sitemap-generator", category: "Developer Tools", description: "Build an XML sitemap from a list of absolute page URLs.", keywords: ["XML sitemap", "sitemap generator", "SEO sitemap", "urlset"], icon: "🗺️", relatedTools: ["robots-txt-generator", "meta-tag-generator"], status: "active"
+    },
+    {
+      id: "pdf-merger", name: "PDF Merger", url: "/pdf-merger", category: "Other Tools", description: "Combine multiple PDF files into one PDF in your browser.", keywords: ["merge PDF", "PDF merger", "combine PDF", "join PDF files"], icon: "📑", relatedTools: ["pdf-compressor", "image-to-pdf"], status: "active"
+    }
   ]
 };
