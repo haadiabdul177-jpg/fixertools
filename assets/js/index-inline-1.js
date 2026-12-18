@@ -136,7 +136,7 @@
   var load = function(){
     if (document.querySelector(".ft-native-ad")) return;
     var script = document.createElement("script");
-    script.src = "/assets/js/native-banner.js?v=20261218native1";
+    script.src = "/assets/js/native-banner.js?v=20261219native2";
     script.async = true;
     document.head.appendChild(script);
   };
