@@ -46,7 +46,7 @@
     }
 
     /* 300x250 display banner: exclude About, Contact and all legal pages. */
-    if (!/\\/(about|contact)(\\.html)?$/.test(path)) {
+    if (!/\/(about|contact)(\.html)?$/.test(path)) {
       var displaySlot = document.createElement("div");
       displaySlot.className = "ft-display-ad";
       displaySlot.setAttribute("aria-label", "Advertisement");
