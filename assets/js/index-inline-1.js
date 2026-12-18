@@ -72,7 +72,7 @@
     $('emptyState').style.display=visible.length?'none':'block';
     $('emptyState').textContent=view==='recent'?'Your recently used tools will appear here.':'No tools found. Try another search.';
   }
-  function setFilter(f){if(!filterButtons().some(b=>b.dataset.filter===f))f='All';activeFilter=f;filterButtons().forEach(b=>{const on=b.dataset.filter===f;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});render()}
+  function setFilter(f){if(!filterButtons().some(b=>b.dataset.filter===f))f='All';activeFilter=f;view='all';document.querySelectorAll('.library-view').forEach(b=>{const on=b.dataset.view==='all';b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});filterButtons().forEach(b=>{const on=b.dataset.filter===f;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});render()}
   function setQ(v){q=v.trim();render()}
   const showRes=on=>results.classList.toggle('show',on);
   function start(){
@@ -82,7 +82,7 @@
       [['All','All tools']].concat(built.names.filter(n=>TOOLS.some(t=>t.cat===n)).map(n=>[n,n])).forEach(([k,label])=>{const b=document.createElement('button');b.type='button';b.className='filter';b.dataset.filter=k;b.textContent=label;b.addEventListener('click',()=>setFilter(k));wrap.append(b)});
       topIn.placeholder='Search '+TOOLS.length+' tools: age, QR, JSON, BMI, PDF...';
     }else TOOLS=fromPage();
-    document.querySelectorAll('[data-jump]').forEach(link=>link.addEventListener('click',()=>setFilter(link.dataset.jump)));
+    document.querySelectorAll('[data-jump]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();if(topIn)topIn.value='';q='';showRes(false);setFilter(link.dataset.jump);$('tools').scrollIntoView({behavior:'smooth',block:'start'});}));
     document.querySelectorAll('[data-count]').forEach(el=>{const k=el.dataset.count,n=TOOLS.filter(t=>t.cat===k).length;el.textContent=n+(n===1?' tool':' tools')});
     document.querySelectorAll('.feature').forEach(el=>{const n=TOOLS.filter(t=>t.cat===el.dataset.jump).length;el.hidden=n===0;const count=el.querySelector('[data-count]');if(count)count.textContent=n+(n===1?' tool':' tools')});
     setFilter('All');
