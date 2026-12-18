@@ -45,6 +45,33 @@
       }
     }
 
+    /* 300x250 display banner: exclude About, Contact and all legal pages. */
+    if (!/\\/(about|contact)(\\.html)?$/.test(path)) {
+      var displaySlot = document.createElement("div");
+      displaySlot.className = "ft-display-ad";
+      displaySlot.setAttribute("aria-label", "Advertisement");
+      displaySlot.style.cssText = "box-sizing:border-box;width:100%;max-width:300px;min-height:250px;margin:20px auto;text-align:center;clear:both;overflow:hidden;";
+      var displayLabel = document.createElement("div");
+      displayLabel.textContent = "Advertisement";
+      displayLabel.style.cssText = "font:11px/1.4 Arial,sans-serif;color:#8993a3;letter-spacing:.04em;margin:0 0 6px;";
+      displaySlot.appendChild(displayLabel);
+      var displayContainer = document.createElement("div");
+      displayContainer.id = "container-fbc4429bba4bd70cccf2564621e7f0ae";
+      displayContainer.style.cssText = "width:300px;height:250px;max-width:100%;margin:0 auto;";
+      displaySlot.appendChild(displayContainer);
+      if (slot.parentNode) slot.parentNode.insertBefore(displaySlot, slot.nextSibling);
+      else main.appendChild(displaySlot);
+
+      var optionsScript = document.createElement("script");
+      optionsScript.text = "var atOptions = {'key':'fbc4429bba4bd70cccf2564621e7f0ae','format':'iframe','height':250,'width':300,'params':{}};";
+      displayContainer.appendChild(optionsScript);
+      var displayScript = document.createElement("script");
+      displayScript.async = true;
+      displayScript.setAttribute("data-cfasync", "false");
+      displayScript.src = "https://bauval.org/22/fbc4429bba4bd70cccf2564621e7f0ae";
+      displayContainer.appendChild(displayScript);
+    }
+
     var adScript = document.createElement("script");
     adScript.async = true;
     adScript.setAttribute("fetchpriority", "low");
