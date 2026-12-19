@@ -15,7 +15,7 @@
 
   var style = document.createElement("style");
   style.textContent =
-    ".ft-adsterra-units{width:min(100% - 32px,1160px);margin:28px auto 36px;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:20px}" +
+    ".ft-adsterra-units{width:calc(100% - 32px);max-width:1160px;margin:28px auto 36px;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:20px}" +
     ".ft-adsterra-slot{display:flex;align-items:center;justify-content:center;min-width:0;max-width:100%;overflow:hidden}" +
     ".ft-adsterra-banner{width:300px;min-height:250px;max-width:100%}" +
     ".ft-adsterra-native{width:100%;min-height:90px;flex:1 1 100%}" +
@@ -35,9 +35,6 @@
 
   var nativeSlot = document.createElement("div");
   nativeSlot.className = "ft-adsterra-slot ft-adsterra-native";
-  var nativeContainer = document.createElement("div");
-  nativeContainer.id = "container-9171ce8a89d0052c8c4c74f63ee9eec5";
-  nativeSlot.appendChild(nativeContainer);
   wrapper.appendChild(nativeSlot);
 
   if (footer && footer.parentNode) {
@@ -67,6 +64,9 @@
   nativeScript.setAttribute("data-cfasync", "false");
   nativeScript.src = "https://bauval.org/21/9171ce8a89d0052c8c4c74f63ee9eec5";
   nativeSlot.appendChild(nativeScript);
+  var nativeContainer = document.createElement("div");
+  nativeContainer.id = "container-9171ce8a89d0052c8c4c74f63ee9eec5";
+  nativeSlot.appendChild(nativeContainer);
 
   /* Social Bar: provider-controlled floating unit. */
   var socialScript = document.createElement("script");
