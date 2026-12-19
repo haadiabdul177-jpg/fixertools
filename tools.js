@@ -338,7 +338,8 @@
   var load = function(){
     if (document.querySelector(".ft-native-ad")) return;
     var script = document.createElement("script");
-    script.src = "/assets/js/native-banner.js?v=20261219native2";
+    script.setAttribute("data-cfasync", "false");
+    script.src = "/assets/js/native-banner.js?v=20261219native3";
     script.async = true;
     document.head.appendChild(script);
   };
