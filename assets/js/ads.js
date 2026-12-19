@@ -58,15 +58,16 @@
   banner.appendChild(bannerScript);
 
   /* Native / in-page unit. Keep the provider's required container ID intact. */
+  var nativeContainer = document.createElement("div");
+  nativeContainer.id = "container-9171ce8a89d0052c8c4c74f63ee9eec5";
+  nativeSlot.appendChild(nativeContainer);
+
   var nativeScript = document.createElement("script");
   nativeScript.async = true;
   nativeScript.setAttribute("fetchpriority", "high");
   nativeScript.setAttribute("data-cfasync", "false");
   nativeScript.src = "https://bauval.org/21/9171ce8a89d0052c8c4c74f63ee9eec5";
   nativeSlot.appendChild(nativeScript);
-  var nativeContainer = document.createElement("div");
-  nativeContainer.id = "container-9171ce8a89d0052c8c4c74f63ee9eec5";
-  nativeSlot.appendChild(nativeContainer);
 
   /* Social Bar: provider-controlled floating unit. */
   var socialScript = document.createElement("script");
