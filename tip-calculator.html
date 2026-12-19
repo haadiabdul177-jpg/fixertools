@@ -24,8 +24,53 @@
 <meta content="https://fixertools.online/logo.png" name="twitter:image"/>
 <meta content="FixerTools" property="og:site_name"/>
 <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebPage","name":"Tip Calculator","url":"https://fixertools.online/tip-calculator","description":"Calculate tip amount and total bill with splitting.","@author":"FixerTools"}
-  </script>
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Tip Calculator",
+      "url": "https://fixertools.online/tip-calculator",
+      "description": "Calculate tip amount and total bill with splitting.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "FixerTools"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://fixertools.online/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculators",
+          "item": "https://fixertools.online/#tools"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tip Calculator",
+          "item": "https://fixertools.online/tip-calculator"
+        }
+      ]
+    }
+  ]
+}
+</script>
 <script src="./tools-data.js" defer></script>
 <script src="./tools.js" defer></script>
 
