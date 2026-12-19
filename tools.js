@@ -346,7 +346,7 @@
   ];
   if (excluded.indexOf(path.toLowerCase()) !== -1) return;
   var s = document.createElement("script");
-  s.src = "/assets/js/ads.js?v=20261219a";
+  s.src = "/assets/js/ads.js?v=20261219b";
   s.async = false;
   s.setAttribute("data-ft-central-ads", "true");
   document.head.appendChild(s);
