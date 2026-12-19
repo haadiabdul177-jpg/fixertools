@@ -1,4 +1,13 @@
 User-agent: *
 Allow: /
 
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
 Sitemap: https://fixertools.online/sitemap.xml
