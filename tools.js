@@ -329,3 +329,18 @@
     init();
   }
 })();
+
+
+/* ---------- Central Adsterra loader (homepage + active tool pages only) ---------- */
+(function () {
+  "use strict";
+  if (window.__fixertoolsAdsLoaderAdded) return;
+  window.__fixertoolsAdsLoaderAdded = true;
+  var path = (location.pathname || "/").replace(/\\/+$/, "") || "/";
+  if (/^\\/(?:about|contact|disclaimer|privacy-policy|cookie-policy|terms-and-conditions|404)(?:\\.html)?$/i.test(path)) return;
+  var s = document.createElement("script");
+  s.src = "/assets/js/ads.js?v=20261219a";
+  s.async = false;
+  s.setAttribute("data-ft-central-ads", "true");
+  document.head.appendChild(s);
+})();
