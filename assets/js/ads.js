@@ -74,5 +74,6 @@
   socialScript.setAttribute("data-cfasync", "false");
   socialScript.src = "https://bauval.org/14/aab1a3cf789fd215a772fd0605ecce65";
   socialScript.async = true;
-  (document.head || document.body).appendChild(socialScript);
+  /* Adsterra requires the Social Bar snippet immediately before </body>. */
+  (document.body || document.documentElement).appendChild(socialScript);
 })();
