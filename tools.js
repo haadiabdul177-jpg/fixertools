@@ -336,13 +336,13 @@
   "use strict";
   if (window.__fixertoolsAdsLoaderAdded) return;
   window.__fixertoolsAdsLoaderAdded = true;
-  var path = location.pathname || "/";
-  while (path.length > 1 && path.charAt(path.length - 1) === "/") {
-    path = path.slice(0, -1);
-  }
+  var path = (location.pathname || "/")
+    .replace(/\/index\.html?$/i, "/")
+    .replace(/\.html?$/i, "")
+    .replace(/\/+$/, "") || "/";
   var excluded = [
     "/about", "/contact", "/disclaimer", "/privacy-policy",
-    "/cookie-policy", "/terms-and-conditions", "/404"
+    "/cookie-policy", "/terms-and-conditions", "/404", "/image-to-text"
   ];
   if (excluded.indexOf(path.toLowerCase()) !== -1) return;
   var s = document.createElement("script");
