@@ -17,7 +17,6 @@
   style.textContent =
     ".ft-adsterra-units{width:calc(100% - 32px);max-width:1160px;margin:28px auto 36px;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:20px}" +
     ".ft-adsterra-slot{display:flex;align-items:center;justify-content:center;min-width:0;max-width:100%;overflow:hidden}" +
-    ".ft-adsterra-banner{width:300px;min-height:250px;max-width:100%}" +
     ".ft-adsterra-native{width:100%;min-height:90px;flex:1 1 100%}" +
     "@media(max-width:640px){.ft-adsterra-units{width:100%;padding:0 12px;box-sizing:border-box;gap:16px}.ft-adsterra-native{min-height:90px}}";
   (document.head || document.documentElement).appendChild(style);
@@ -28,11 +27,6 @@
   wrapper.id = "ft-adsterra-units";
   wrapper.setAttribute("aria-label", "Advertisements");
 
-  var banner = document.createElement("div");
-  banner.className = "ft-adsterra-slot ft-adsterra-banner";
-  banner.id = "ft-adsterra-banner";
-  wrapper.appendChild(banner);
-
   var nativeSlot = document.createElement("div");
   nativeSlot.className = "ft-adsterra-slot ft-adsterra-native";
   wrapper.appendChild(nativeSlot);
@@ -42,20 +36,6 @@
   } else {
     document.body.appendChild(wrapper);
   }
-
-  /* Banner 300x250: define options before loading the provider script. */
-  window.atOptions = {
-    key: "fbc4429bba4bd70cccf2564621e7f0ae",
-    format: "iframe",
-    height: 250,
-    width: 300,
-    params: {}
-  };
-  var bannerScript = document.createElement("script");
-  bannerScript.setAttribute("data-cfasync", "false");
-  bannerScript.async = false;
-  bannerScript.src = "https://bauval.org/22/fbc4429bba4bd70cccf2564621e7f0ae";
-  banner.appendChild(bannerScript);
 
   /* Native / in-page unit. Create its target before loading the provider script. */
   var nativeContainer = document.createElement("div");
@@ -69,11 +49,4 @@
   nativeScript.src = "https://bauval.org/21/9171ce8a89d0052c8c4c74f63ee9eec5";
   nativeSlot.appendChild(nativeScript);
 
-  /* Social Bar: provider-controlled floating unit. */
-  var socialScript = document.createElement("script");
-  socialScript.setAttribute("data-cfasync", "false");
-  socialScript.src = "https://bauval.org/14/aab1a3cf789fd215a772fd0605ecce65";
-  socialScript.async = false;
-  /* Adsterra requires the Social Bar snippet immediately before </body>. */
-  (document.body || document.documentElement).appendChild(socialScript);
 })();
