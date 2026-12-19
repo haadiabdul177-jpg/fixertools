@@ -336,8 +336,15 @@
   "use strict";
   if (window.__fixertoolsAdsLoaderAdded) return;
   window.__fixertoolsAdsLoaderAdded = true;
-  var path = (location.pathname || "/").replace(/\\/+$/, "") || "/";
-  if (/^\\/(?:about|contact|disclaimer|privacy-policy|cookie-policy|terms-and-conditions|404)(?:\\.html)?$/i.test(path)) return;
+  var path = location.pathname || "/";
+  while (path.length > 1 && path.charAt(path.length - 1) === "/") {
+    path = path.slice(0, -1);
+  }
+  var excluded = [
+    "/about", "/contact", "/disclaimer", "/privacy-policy",
+    "/cookie-policy", "/terms-and-conditions", "/404"
+  ];
+  if (excluded.indexOf(path.toLowerCase()) !== -1) return;
   var s = document.createElement("script");
   s.src = "/assets/js/ads.js?v=20261219a";
   s.async = false;
