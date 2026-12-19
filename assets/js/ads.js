@@ -8,8 +8,8 @@
 
   if (window.__fixertoolsAdsterraLoaded) return;
 
-  var path = (location.pathname || "/").replace(/\\/+$/, "") || "/";
-  if (/^\\/(?:about|contact|disclaimer|privacy-policy|cookie-policy|terms-and-conditions|404)(?:\\.html)?$/i.test(path)) return;
+  var path = (location.pathname || "/").replace(/\/+$/, "") || "/";
+  if (/^\/(?:about|contact|disclaimer|privacy-policy|cookie-policy|terms-and-conditions|404)(?:\.html)?$/i.test(path)) return;
 
   window.__fixertoolsAdsterraLoaded = true;
 
