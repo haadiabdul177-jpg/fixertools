@@ -8,8 +8,8 @@
 
   if (window.__fixertoolsAdsterraLoaded) return;
 
-  var path = (location.pathname || "/").replace(/\/+$/, "") || "/";
-  if (/^\/(?:about|contact|disclaimer|privacy-policy|cookie-policy|terms-and-conditions|404)(?:\.html)?$/i.test(path)) return;
+  var path = (location.pathname || "/").replace(/\\/+$/, "") || "/";
+  if (/^\\/(?:about|contact|disclaimer|privacy-policy|cookie-policy|terms-and-conditions|404)(?:\\.html)?$/i.test(path)) return;
 
   window.__fixertoolsAdsterraLoaded = true;
 
@@ -43,7 +43,7 @@
     document.body.appendChild(wrapper);
   }
 
-  /* Banner 300x250: define its options before loading the provider script. */
+  /* Banner 300x250: define options before loading the provider script. */
   window.atOptions = {
     key: "fbc4429bba4bd70cccf2564621e7f0ae",
     format: "iframe",
@@ -53,11 +53,11 @@
   };
   var bannerScript = document.createElement("script");
   bannerScript.setAttribute("data-cfasync", "false");
-  bannerScript.src = "https://bauval.org/22/fbc4429bba4bd70cccf2564621e7f0ae";
   bannerScript.async = false;
+  bannerScript.src = "https://bauval.org/22/fbc4429bba4bd70cccf2564621e7f0ae";
   banner.appendChild(bannerScript);
 
-  /* Native / in-page unit. Keep the provider's required container ID intact. */
+  /* Native / in-page unit. Create its target before loading the provider script. */
   var nativeContainer = document.createElement("div");
   nativeContainer.id = "container-9171ce8a89d0052c8c4c74f63ee9eec5";
   nativeSlot.appendChild(nativeContainer);
