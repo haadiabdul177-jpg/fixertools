@@ -53,7 +53,7 @@
   };
   var bannerScript = document.createElement("script");
   bannerScript.setAttribute("data-cfasync", "false");
-  bannerScript.async = false;
+  bannerScript.async = true;
   bannerScript.src = "https://bauval.org/22/5f9e560de2c1299d5fe7345766ee3382";
   bannerSlot.appendChild(bannerScript);
 
