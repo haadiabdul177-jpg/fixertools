@@ -17,7 +17,6 @@
   style.textContent =
     ".ft-adsterra-units{width:calc(100% - 32px);max-width:1160px;margin:28px auto 36px;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:20px}" +
     ".ft-adsterra-slot{display:flex;align-items:center;justify-content:center;min-width:0;max-width:100%;overflow:hidden}" +
-    ".ft-adsterra-banner{width:320px;height:50px;max-width:100%}" +
     ".ft-adsterra-native{width:100%;min-height:90px;flex:1 1 100%}" +
     "@media(max-width:640px){.ft-adsterra-units{width:100%;padding:0 12px;box-sizing:border-box;gap:16px}.ft-adsterra-native{min-height:90px}}";
   (document.head || document.documentElement).appendChild(style);
@@ -37,25 +36,6 @@
   } else {
     document.body.appendChild(wrapper);
   }
-
-  /* Banner 320x50: define options before loading the provider script. */
-  var bannerSlot = document.createElement("div");
-  bannerSlot.className = "ft-adsterra-slot ft-adsterra-banner";
-  bannerSlot.id = "ft-adsterra-banner";
-  wrapper.insertBefore(bannerSlot, nativeSlot);
-
-  window.atOptions = {
-    key: "5f9e560de2c1299d5fe7345766ee3382",
-    format: "iframe",
-    height: 50,
-    width: 320,
-    params: {}
-  };
-  var bannerScript = document.createElement("script");
-  bannerScript.setAttribute("data-cfasync", "false");
-  bannerScript.async = true;
-  bannerScript.src = "https://bauval.org/22/5f9e560de2c1299d5fe7345766ee3382";
-  bannerSlot.appendChild(bannerScript);
 
   /* Native / in-page unit. Create its target before loading the provider script. */
   var nativeContainer = document.createElement("div");
